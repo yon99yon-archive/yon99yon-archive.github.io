@@ -195,7 +195,7 @@ body::before{background:linear-gradient(rgba(255,255,255,.52),rgba(255,255,255,.
 .grid{align-items:start}
 @media (min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cm,.meta,.inci p{text-align:start}
-.cm{text-wrap:pretty}
+.cm{text-wrap:pretty;white-space:pre-line}
 .lb{font-size:11.5px;margin:5px 0 0}
 .tx{position:relative}
 .meta{font-size:13px;opacity:.86}
@@ -355,7 +355,7 @@ function ingFlags(text){
   return [...out];
 }
 
-const TAGS=['정착','재구매','단종','비추'];
+const TAGS=['강추','추천','애매','불호','정착','재구매','단종','비추'];
 const NOTE='<p class="cr">© yon99yon · 무단 전재와 상업적 이용 금지 · 인용할 때는 출처 @yon99yon 표기</p>';
 const VIEW={},view=id=>VIEW[id]||(VIEW[id]={sub:'',sort:'',show:'',brand:'',ing:'',n:20});
 const INGC=new Map();

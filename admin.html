@@ -304,7 +304,7 @@ addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='
 /* ---------- 글쓰기 ---------- */
 const FIELDS={name:'f-name',url:'f-url',label:'f-label',comment:'f-comment',group:'f-group'};
 function fillCats(sel){$('f-cat').replaceChildren(...data.categories.map(c=>h('option',{value:c.id,text:c.name})));if(sel&&catOf(sel))$('f-cat').value=sel;fillGroups()}
-const TAGS=['정착','재구매','단종','비추'];
+const TAGS=['강추','추천','애매','불호','정착','재구매','단종','비추'];
 TAGS.forEach((t,i)=>$('f-tags').append(h('label',{class:'chk',for:'f-t'+i,style:'margin-top:0'},h('input',{type:'checkbox',id:'f-t'+i}),' '+t)));
 function fillGroups(){const c=catOf($('f-cat').value);const sb=$('f-sub'),keep=sb.value;sb.replaceChildren(h('option',{value:'',text:'없음'}),...((c&&c.subs)||[]).map(x=>h('option',{value:x,text:x})));sb.value=[...sb.options].some(o=>o.value===keep)?keep:'';$('f-groups').replaceChildren(...(c?c.groups:[]).map(g=>h('option',{value:g.name})))}
 $('f-cat').addEventListener('change',fillGroups);
@@ -332,7 +332,7 @@ function openForm(id){
   const dr=readDraft();if(dr&&dr.id===(id||''))applyDraft(dr);
   view('form');
 }
-const DK='review-archive-draft',DF=['f-cat','f-sub','f-name','f-url','f-comment','f-price','f-label','f-brand','f-group','f-inci','f-summary'],DC=['f-provided','f-bought','f-date','f-t0','f-t1','f-t2','f-t3'];
+const DK='review-archive-draft',DF=['f-cat','f-sub','f-name','f-url','f-comment','f-price','f-label','f-brand','f-group','f-inci','f-summary'],DC=['f-provided','f-bought','f-date','f-t0','f-t1','f-t2','f-t3','f-t4','f-t5','f-t6','f-t7'];
 function readDraft(){try{return JSON.parse(localStorage.getItem(DK)||'null')}catch(e){return null}}
 function clearDraft(){try{localStorage.removeItem(DK)}catch(e){}$('f-draft').hidden=true}
 function saveDraft(){const v={};DF.forEach(i=>v[i]=$(i).value);DC.forEach(i=>v[i]=$(i).checked);try{localStorage.setItem(DK,JSON.stringify({id:editing||'',v:v}))}catch(e){}}

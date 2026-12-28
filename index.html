@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Courier+Prime:wght@400;700&display=swap">
+<title>리뷰 아카이브</title>
+<meta name="description" content="@yon99yon의 화장품·향수 리뷰 아카이브">
+<meta property="og:type" content="website">
+<meta property="og:title" content="the review archive">
+<meta property="og:description" content="@yon99yon의 화장품·향수 리뷰 아카이브">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@yon99yon">
+<style>
+@font-face{font-family:Pretendard;font-weight:400;src:url(fonts/Pretendard-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Pretendard;font-weight:500;src:url(fonts/Pretendard-Medium.woff) format("woff");font-display:swap}
+@font-face{font-family:Pretendard;font-weight:600;src:url(fonts/Pretendard-SemiBold.woff) format("woff");font-display:swap}
+:root{--bg:#CFE8DD;--ink:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body,.tab,.sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-blend-mode:multiply}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:72px 20px 64px;text-align:center}
+h1{margin:0;font-size:clamp(44px,11vw,84px);font-weight:300;letter-spacing:-.045em;line-height:1}
+header p{margin:16px 0 0;font-size:11.5px;font-weight:500;letter-spacing:.24em}
+</style>
+<header>
+<h1>the review archive</h1>
+<p><a href="https://x.com/yon99yon" target="_blank" rel="noopener">CURATED BY @YON99YON</a></p>
+</header>
+<style>
+.stack{max-width:1100px;margin:0 auto;padding-top:44px;display:flex;flex-direction:column}
+.folder{position:relative;margin-top:-44px;filter:drop-shadow(0 -3px 5px rgba(40,40,60,.13))}
+.folder.open{order:9;z-index:9!important}
+.tab{position:relative;display:inline-flex;align-items:center;gap:10px;margin-left:var(--x);padding:13px 22px 13px;border:0;border-radius:16px 16px 0 0;background-color:var(--c);color:var(--fg);font:600 15px/1.2 Pretendard,sans-serif;letter-spacing:.02em;cursor:pointer}
+.tab::before,.tab::after{content:"";position:absolute;bottom:0;width:16px;height:16px}
+.tab::before{left:-16px;background:radial-gradient(circle at 0 0,transparent 15.5px,var(--c) 16px)}
+.tab::after{right:-16px;background:radial-gradient(circle at 100% 0,transparent 15.5px,var(--c) 16px)}
+.tab i{font-style:normal;font-size:11px;font-weight:500;opacity:.65}
+.tab:focus-visible{outline:2px solid var(--fg);outline-offset:-5px}
+.sheet{background-color:var(--c);color:var(--fg);min-height:40px;margin-top:-1px}
+.in{display:none;padding:26px 18px 46px}
+.folder.open .in{display:block}
+h2{margin:26px 0 12px;font-size:19px;font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2:first-child{margin-top:0}
+h2 span{font-size:10.5px;font-weight:500;letter-spacing:.16em;opacity:.7;white-space:nowrap}
+.intro{margin:0 0 14px;font-size:15px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:rgba(255,255,255,.62);display:flex;flex-direction:column;min-width:0}
+.ph{background:#fff;height:190px;display:flex;align-items:center;justify-content:center;padding:16px}
+.ph img{max-width:70%;max-height:100%;object-fit:contain}
+.tx{padding:14px 16px 16px}
+.lb{margin:0 0 6px;font-size:10.5px;font-weight:500;letter-spacing:.14em;opacity:.7}
+h3{margin:0;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.cm{margin:7px 0 0;font-size:15px;line-height:1.5}
+.meta{margin:10px 0 0;font-size:12.5px;line-height:1.5;opacity:.78}
+.meta span{display:block;font-size:10px;font-weight:500;letter-spacing:.14em;margin-bottom:2px}
+.empty{margin:0;font-size:15px;opacity:.8}
+.card a{color:inherit;text-decoration:none}
+.card h3 a:hover,.go a{text-decoration:underline;text-underline-offset:3px}
+.go{margin:12px 0 0;font-size:12.5px;font-weight:500}
+.inci{margin:10px 0 0;font-size:12.5px;line-height:1.55}
+.inci summary{cursor:pointer;font-size:10.5px;font-weight:500;letter-spacing:.14em;padding:4px 0}
+.inci summary i{font-style:normal;letter-spacing:0;opacity:.7;margin-left:6px}
+.inci p{margin:6px 0 0;opacity:.85}
+</style>
+<style>
+header{padding:22px 20px 70px}
+.corner{display:flex;justify-content:space-between;font:700 12px/1.35 "Courier Prime",monospace;letter-spacing:.12em;text-align:left;margin-bottom:64px}
+.corner span:last-child{text-align:right}
+h1{font-family:"Instrument Serif","Times New Roman",serif;font-weight:400;font-size:clamp(58px,15vw,150px);letter-spacing:-.055em;line-height:.9}
+header p{font:400 13px/1 "Courier Prime",monospace;letter-spacing:.34em;margin-top:22px}
+.tab{font:600 15px/1.2 Pretendard,sans-serif;padding:15px 30px 14px;border-radius:12px 12px 0 0;isolation:isolate}
+.tab::before,.tab::after{bottom:0;top:0;width:34px;height:auto;background:var(--c);background-image:inherit;z-index:-1}
+.tab::before{left:-15px;transform:skewX(-20deg);border-radius:12px 0 0 0}
+.tab::after{right:-15px;transform:skewX(20deg);border-radius:0 12px 0 0}
+.tab i{font:700 12px/1 "Courier Prime",monospace;letter-spacing:.08em;opacity:.75}
+.folder{filter:drop-shadow(0 -4px 6px rgba(30,30,50,.2))}
+h2{font-size:20px}
+h2 span,.lb,.meta span,.inci summary{font-family:"Courier Prime",monospace;font-weight:700}
+.grid{gap:22px 16px;padding-top:10px}
+.card{position:relative;background:var(--paper);color:var(--ink);box-shadow:0 8px 18px rgba(20,20,40,.18),0 1px 2px rgba(20,20,40,.2);transform:rotate(-.5deg)}
+.card:nth-child(2n){transform:rotate(.6deg)}
+.card:nth-child(3n){transform:rotate(-.2deg)}
+.card::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:20px;margin-left:-37px;background:rgba(197,154,211,.6);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ph{margin:16px 16px 0;height:176px;background:#fff;outline:1px solid var(--line);background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:7px 7px;background-repeat:no-repeat;background-position:-1px -1px,calc(100% + 1px) -1px,-1px calc(100% + 1px),calc(100% + 1px) calc(100% + 1px);outline-offset:0}
+.empty{font:400 14px/1.5 "Courier Prime",Pretendard,monospace}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.tools button{font:700 12px/1 "Courier Prime",Pretendard,monospace;letter-spacing:.06em;padding:9px 14px;border:1px solid #16130F;background:transparent;color:#16130F;cursor:pointer}
+.tools button[aria-pressed="true"]{background:#16130F;color:#fff}
+.foot{padding:34px 20px 48px;text-align:center}
+.foot button{font:700 11px/1 "Courier Prime",Pretendard,monospace;letter-spacing:.1em;padding:7px 12px;border:1px solid rgba(22,19,15,.45);background:transparent;color:#16130F;opacity:.55;cursor:pointer}
+.foot button[aria-pressed="true"]{background:#16130F;color:#fff;opacity:1}
+.foot button[hidden]{display:none}
+#st{font:500 13px/1.4 Pretendard,sans-serif;margin:10px 0 0}
+.tools button[hidden],#st[hidden]{display:none}
+body.editing .cm{outline:1px dashed #7B2A5C;outline-offset:3px;background:rgba(255,255,255,.6);cursor:text}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#B9E2D4 0%,#DDF0E8 42%,#EADDF3 100%);background-color:#fff}
+header{position:relative}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,#5A1A40 0 12px,#C59AD3 12px 24px)}
+header{padding-top:34px}
+h1{position:relative;display:inline-block;text-shadow:0 0 28px rgba(255,255,255,.75)}
+header{text-align:center}
+.stk{position:absolute;font:700 clamp(11px,2.2vw,17px)/1 "Courier Prime",monospace;letter-spacing:.06em;padding:.5em .7em;text-shadow:none;white-space:nowrap}
+.s1{left:18%;top:62%;background:#5A1A40;color:#fff;transform:rotate(-7deg)}
+.s2{right:6%;top:8%;background:#C59AD3;color:var(--ink);transform:rotate(5deg)}
+.folder.open .sheet{box-shadow:inset 0 0 90px rgba(255,255,255,.42)}
+.grid{counter-reset:c}
+.card{counter-increment:c;border-radius:3px}
+.ph{position:relative}
+.ph::after{content:counter(c,decimal-leading-zero) ".";position:absolute;left:-9px;top:-9px;padding:3px 7px 2px;background:#fff;border:1px solid var(--line);font:700 12px/1.2 "Courier Prime",monospace;color:var(--ink);box-shadow:-3px -3px 0 -2px var(--line),3px 3px 0 -2px var(--line)}
+.strip{max-width:1100px;margin:34px auto 0;display:flex;align-items:stretch;height:58px;background:#C59AD3;color:var(--ink)}
+.strip i{width:12px}.strip i:nth-child(1){background:var(--ink)}.strip i:nth-child(2){background:#5A1A40}.strip i:nth-child(3){background:#5E9DAF}
+.strip span{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 16px;font:700 clamp(17px,4.4vw,26px)/1 Pretendard,sans-serif;letter-spacing:-.02em}
+.strip small{font:700 10.5px/1 "Courier Prime",monospace;letter-spacing:.12em;margin-top:5px}
+.strip em{width:58px;background:#5A1A40;background-image:radial-gradient(circle,#E2D3EE 3.4px,transparent 4px);background-size:14px 14px;background-position:7px 7px}
+.tab,.sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .62 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.folder.open .sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 90px rgba(255,255,255,.36)}
+.folder{filter:drop-shadow(0 -1px 1px rgba(40,20,50,.28)) drop-shadow(0 -9px 12px rgba(40,20,50,.24))}
+.stack{filter:drop-shadow(0 18px 22px rgba(40,20,50,.22))}
+.card{box-shadow:0 14px 26px rgba(40,20,50,.26),0 2px 4px rgba(40,20,50,.22);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stk{box-shadow:2px 4px 8px rgba(40,20,50,.3)}
+.strip{box-shadow:0 10px 20px rgba(40,20,50,.22)}
+html{background:#CFE3DA}
+body{background:none;position:relative}
+body::before{content:"";position:fixed;inset:-20px;z-index:-1;background:url(img/bg.jpg) center/cover no-repeat}
+.tab,.sheet{background-image:url(img/paper.jpg);background-size:1100px auto;background-blend-mode:overlay}
+.tab::before,.tab::after{background-size:1100px auto;background-blend-mode:overlay}
+.card{background-image:url(img/paper.jpg);background-size:900px auto;background-blend-mode:overlay}
+.strip{background:#CBB0E3}.strip i:nth-child(2),.strip em{background-color:var(--plum)}.strip i:nth-child(3){background:#6FA3AE}
+header::before{background:repeating-linear-gradient(90deg,var(--plum) 0 12px,#CBB0E3 12px 24px)}
+header::before{display:none}
+header{padding-top:22px}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+body{touch-action:pan-y pinch-zoom}
+main,header,footer{max-width:100vw}
+header p a{color:inherit;text-decoration:underline;text-underline-offset:5px}
+.foot{padding:20px}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:rotate(0) translateY(-3px)}}
+</style>
+<main class="stack" id="stack"></main>
+<footer class="foot"></footer>
+<style>
+.cm,.intro,.meta,.inci p{text-align:justify}
+:root{--ink:#2A1030;--ink-2:#5B4760;--paper:#FCFBF8;--plum:#7A2F5C;--accent:#8E2A62;--line:#9B7DB5;--hl:#DCC6F0}
+header{display:flex;flex-direction:column;align-items:center;padding-bottom:clamp(12px,4svh,70px)}
+.foot{display:none}
+.fill{display:flex;flex-direction:column}
+.fill>.stack{flex:1 0 auto;width:100%}
+.folder>.tab{align-self:flex-start}
+.folder:last-of-type,.folder.open{flex:1 0 auto;display:flex;flex-direction:column}
+.folder:last-of-type>.sheet,.folder.open>.sheet{flex:1 0 auto}
+.stack:has(.folder.open) .folder:last-of-type:not(.open){flex:none}
+.measure>.stack,.measure .folder{flex:none!important}
+.corner{align-self:stretch;margin-bottom:clamp(14px,5svh,64px)}
+header h1{margin-top:auto}
+.find{display:flex;justify-content:center;align-items:center;gap:4px;margin:14px auto auto}
+.find button{width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--ink);border-radius:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font:400 22px/1 "Courier Prime",monospace}
+.find button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.find [hidden]{display:none}
+.find svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.find input{width:170px;font:400 16px/1.2 "Courier Prime",Pretendard,monospace;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;border-radius:0;outline:0;-webkit-appearance:none;appearance:none}
+.find input:focus{border-bottom-width:2px;padding-bottom:7px}
+.tab{font:400 26px/1 "Instrument Serif","Times New Roman",serif;letter-spacing:-.035em;padding-top:10px;padding-bottom:11px}
+.tab i{letter-spacing:.08em;align-self:center}
+@media (max-width:600px){.tab{font-size:24px;transform:translateX(calc(var(--x) * -1))}}
+.subs{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 4px}
+.subs button{font:500 13px/1.2 Pretendard,sans-serif;color:inherit;background:none;border:0;border-bottom:1px solid transparent;border-radius:0;padding:8px 0 5px;cursor:pointer;opacity:.74}
+.subs button[aria-pressed="true"]{opacity:1;font-weight:600;border-bottom-color:currentColor}
+.subs button:focus-visible,.cp:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 16px}
+.pick{position:relative;display:inline-flex;align-items:baseline;gap:5px;padding:7px 0;font:500 12px/1.2 Pretendard,sans-serif;cursor:pointer}
+.pick .k{font:700 11px/1.2 "Courier Prime",Pretendard,monospace;letter-spacing:.08em;opacity:.78}
+.pick .v::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 2px 5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);opacity:.7}
+.pick.set .v{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.pick:focus-within{outline:2px solid currentColor;outline-offset:2px}
+.bar option{color:var(--ink);background:#fff}
+.go i{font-style:normal;opacity:.5}
+.cp{color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.cpu{font:400 12px/1.2 "Courier Prime",monospace;color:inherit;background:transparent;border:1px solid currentColor;border-radius:0;padding:6px;width:100%;margin-top:6px}
+.src .tg{border-color:var(--ink);color:var(--ink)}
+.cr{margin:36px 0 0;font:700 11px/1.6 "Courier Prime",Pretendard,monospace;letter-spacing:.04em;opacity:.72;text-align:center}
+mark{color:inherit;background:linear-gradient(transparent 52%,var(--hl) 52%);padding:0 1px}
+.pr{margin:8px 0 0;font:500 12.5px/1.2 Pretendard,sans-serif}
+.pr span{font:700 11px/1.2 "Courier Prime",Pretendard,monospace;letter-spacing:.1em;opacity:.65;margin-right:6px}
+.folder.open>.tab{color:var(--on)}
+html{background:#EEF2EF}
+body::before{background:linear-gradient(rgba(255,255,255,.52),rgba(255,255,255,.52)),url(img/bg.jpg) center/cover no-repeat}
+.grid{align-items:start}
+@media (min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cm,.meta,.inci p{text-align:start}
+.cm{text-wrap:pretty}
+.lb{font-size:11.5px;margin:5px 0 0}
+.tx{position:relative}
+.meta{font-size:13px;opacity:.86}
+.meta span{font-size:11px}
+.inci{font-size:13px}
+.inci summary{font-size:11.5px}
+.inci p{opacity:.9}
+.tab i{font-size:12.5px;opacity:.82}
+.cp{position:absolute;right:6px;top:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;opacity:.62}
+.cp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cp.ok{opacity:1}
+.cp.ok::after{content:"복사됨";position:absolute;right:30px;top:8px;font:600 11.5px/1.3 Pretendard,sans-serif;white-space:nowrap;background:var(--ink);color:#fff;padding:2px 6px}
+.cp::before,.subs button::after,.pick::before,.go a::after{content:"";position:absolute;inset:-8px -5px}
+.subs button,.go a{position:relative}
+.more{display:block;margin:26px auto 0;font:600 13px/1.2 Pretendard,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:0;padding:13px 22px;cursor:pointer}
+#top{position:fixed;right:14px;bottom:14px;z-index:30;width:44px;height:44px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(40,20,50,.2)}
+#top[hidden]{display:none}
+#top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.find{flex-wrap:wrap}
+.find #qr{flex-basis:100%;width:auto;height:auto;min-height:44px;font:500 12.5px/1.2 Pretendard,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.find #qr:disabled{text-decoration:none;opacity:.75;cursor:default}
+.th{margin:0;display:flex;justify-content:flex-start;font-size:inherit;font-weight:inherit;letter-spacing:0}
+.folder>.th{align-self:flex-start;width:100%}
+.gh{margin:26px 0 12px;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.gh:first-child{margin-top:0}
+h4{margin:0;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.02em;text-wrap:balance;padding-right:30px}
+.card h4 a:hover{text-decoration:underline;text-underline-offset:3px}
+.folder{--dim:var(--fg);--dim:color-mix(in srgb,var(--fg) 72%,var(--c))}
+.card{--dim:var(--ink-2)}
+.card.np{--dim:var(--fg);--dim:color-mix(in srgb,var(--fg) 72%,var(--c))}
+.subs button,.pick .k,.tab i,.cr,.lb,.meta,.meta span,.inci p,.inci summary i,.pr span,.dt,.cp,.go i,.empty{opacity:1;color:var(--dim)}
+.subs button[aria-pressed="true"],.cp.ok{color:inherit}
+.folder.open>.th .tab i{color:inherit}
+.pick .v::after{opacity:1}
+h1{font-size:clamp(58px,15vw,96px);letter-spacing:-.02em;line-height:.95;text-shadow:none}
+body::before{background:url(img/bg.jpg) center/cover no-repeat}
+.card{background-image:none;background-blend-mode:normal;box-shadow:0 6px 14px rgba(40,20,50,.18),0 1px 2px rgba(40,20,50,.2)}
+.folder{filter:drop-shadow(0 -4px 6px rgba(40,20,50,.26))}
+.stack{filter:none}
+.folder.open .sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.card.np{background:none;box-shadow:none;transform:none!important;border-top:1px solid var(--dim);border-radius:0;color:var(--fg)}
+.card.np::before{content:none}
+.card.np .tx{padding:14px 0 6px}
+.card.np .cp{right:-6px}
+.card.np .src span{border-color:currentColor;color:inherit}
+.card.np .src .pv{background:var(--fg);color:var(--c)}
+.ph::after{content:none}
+.card.big h4{font-size:21px}
+.card.big .ph{height:230px}
+@media (min-width:600px){.card.big{grid-column:span 2;flex-direction:row}.card.big>a,.card.big>.ph{flex:0 0 42%}.card.big .ph{height:250px;margin-bottom:16px}.card.big .tx{flex:1;min-width:0}}
+.meta,.intro{text-wrap:pretty}
+.cr{white-space:nowrap;letter-spacing:0;font:500 11px/1.6 Pretendard,sans-serif;font-size:min(11px,2.66vw)}
+.src{margin:9px 0 0;display:flex;gap:6px;flex-wrap:wrap}
+.src span{font:600 11.5px/1 Pretendard,sans-serif;letter-spacing:.04em;padding:5px 8px;border:1px solid var(--plum);color:var(--plum)}
+.src .pv{background:var(--plum);color:#fff}
+.dt{margin:12px 0 0;font:700 11px/1.2 "Courier Prime",monospace;letter-spacing:.12em}
+.cm a.at{text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.card{scroll-margin-top:24px}
+.card.hit{outline:2px solid var(--plum);outline-offset:5px}
+.fail{margin:0;padding:30px 20px;text-align:center;font:400 14px/1.5 "Courier Prime",Pretendard,monospace}
+</style>
+<script>
+const stack=document.getElementById('stack');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const web=u=>/^https?:\/\//i.test(u||'')?u:'';
+const pic=u=>/^(https?:\/\/|img\/)/i.test(u||'')?u:'';
+let D={categories:[],reviews:[]},KEYS=[];
+function linkify(text,selfId){
+  let out='',i=0;text=String(text||'');
+  while(i<text.length){
+    const at=text.indexOf('@',i);
+    if(at<0){out+=esc(text.slice(i));break}
+    out+=esc(text.slice(i,at));
+    const rest=text.slice(at+1),low=rest.toLowerCase();
+    const hit=KEYS.find(k=>k.id!==selfId&&low.startsWith(k.key));
+    if(hit){out+='<a class="at" href="#r-'+esc(hit.id)+'">@'+esc(rest.slice(0,hit.key.length))+'</a>';i=at+1+hit.key.length}
+    else{out+='@';i=at+1}
+  }
+  return out;
+}
+function stamp(iso){
+  const d=new Date(iso);if(isNaN(d))return '';
+  const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+  return p.year+'.'+p.month+'.'+p.day+' '+p.hour+':'+p.minute;
+}
+/* ---------- 전성분 → 특성·추천 대상 초안 (성분 사전 대조, 140자 이내) ---------- */
+const SUM_CATS=[
+  ['hum','보습','수분 부족',/^글리세린$|^다이글리세린$|^베타인$|하이알루|히알루|판테놀|트레할로오스|솔비톨|자일리톨|에리스리톨|^유레아$|피씨에이|폴리글루타믹|사카라이드|만니톨|^glycerin$|^betaine$|hyaluron|panthenol|trehalose|sorbitol|xylitol|^urea$|sodiumpca|saccharide|mannitol/],
+  ['emo','유분','건조·당김',/씨오일$|열매오일$|커넬오일$|^카놀라오일$|호호바|버터$|스쿠알란|트라이글리세라이드|에틸헥사노에이트|아이소노나노에이트|옥틸도데칸올|폴리데센|트라이에틸헥사노인|카프릴릴에터|팔미테이트$|미리스테이트$|에스터$|식물성오일$|^(세틸|스테아릴|세테아릴|베헤닐|미리스틸)알코올$|seedoil$|kerneloil$|fruitoil$|jojoba|butter$|squalane|triglyceride|octyldodecanol|dicaprylylether|^(cetyl|stearyl|cetearyl|behenyl|myristyl)alcohol$/],
+  ['occ','밀폐','건조·당김',/미네랄오일|페트롤라툼|바세린|메티콘$|왁스$|라놀린|파라핀|폴리아이소부텐|mineraloil|petrolatum|methicone$|wax$|lanolin|paraffin/],
+  ['bar','장벽','장벽 약한 피부',/세라마이드|콜레스테롤|피토스핑고신|피토스테롤|ceramide|cholesterol|phytosphingosine|phytosterol/],
+  ['soo','진정','민감·붉은기',/병풀|마데카소사이드|아시아티코사이드|마데카식|아시아틱|알란토인|글리시리제이트|비사보롤|약모밀|캐모마일꽃(수|추출물)|알로에|구아이아줄렌|글루칸|판테놀|징크글루코네이트|센텔라|centella|madecassoside|asiaticoside|allantoin|glycyrrhizate|bisabolol|aloe|guaiazulene|glucan|panthenol|zincgluconate|thermalspringwater/],
+  ['exf','각질 케어','각질·결',/글라이콜릭애씨드|락틱애씨드|만델릭애씨드|^살리실릭애씨드$|베타인살리실레이트|카프릴로일살리실릭|글루코노락톤|락토바이오닉|glycolicacid|lacticacid|mandelicacid|^salicylicacid$|gluconolactone|lactobionic/],
+  ['bri','톤','칙칙한 톤',/나이아신아마이드|아스코빅|아스코빌|알부틴|트라넥사믹|글루타티온|niacinamide|ascorb|arbutin|tranexamic|glutathione/],
+  ['firm','탄력','탄력·잔주름',/펩타이드|레티놀|레티날$|레티닐|^아데노신$|바쿠치올|peptide|retinol|retinal$|retinyl|^adenosine$|bakuchiol/],
+  ['aox','항산화','',/토코페롤|토코페릴|유비퀴논|페룰릭|레스베라트롤|카르노신|tocopher|ubiquinone|ferulic|resveratrol|carnosine/],
+  ['seb','피지 흡착','지성·모공',/카올린|벤토나이트|일라이트|^탈크$|숯|차콜|징크피씨에이|kaolin|bentonite|illite|^talc$|charcoal|zincpca/],
+  ['uv','자외선 차단','',/징크옥사이드|티타늄디옥사이드|메톡시신나메이트|트라이아진|트라이아존|에틸헥실살리실레이트|호모살레이트|옥토크릴렌|다이벤조일메탄|zincoxide|titaniumdioxide|methoxycinnamate|triazine|triazone|homosalate|octocrylene|avobenzone/],
+  ['surf','세정','',/라우레스설페이트|라우릴설페이트|.베타인$|이세티오네이트|코코일글루타메이트|코코일글라이시네이트|타우레이트$|사코시네이트$|^(미리스틱|라우릭)애씨드$|lauryl?(eth)?sulfate|.betaine$|isethionate|taurate$|sarcosinate$/]
+];
+const SUM_WARN=[
+  ['향료',/^향료$|fragrance|^parfum/],
+  ['에센셜오일',/(라벤더|라반딘|베르가모트|로즈마리잎?|오렌지(꽃|껍질)?|레몬(껍질)?|자몽(껍질)?|유칼립투스잎?|티트리잎?|광곽향|패출리|살비아|클레리|연필향나무|시더우드|제라늄|일랑일랑|캐모마일꽃|페퍼민트|박하|라임|만다린|네롤리|다마스크장미꽃|장미꽃)오일$|리모넨|리날룰|시트로넬올|제라니올|시트랄|(lavender|bergamot|rosemary|orange|lemon|eucalyptus|teatree|patchouli|geranium|peppermint).*oil$|limonene|linalool|citronellol|geraniol|citral/],
+  ['알코올',/^(변성)?알코올$|^에탄올$|^alcohol(denat\.?)?$|^ethanol$/],
+  ['쿨링 성분',/멘톨|멘탄카복사마이드|멘틸락테이트|캄파|menthol|menthylactate|camphor/]
+];
+const SUM_ALIAS=[[/하이알루|히알루|hyaluron/,'히알루론산'],[/세라마이드|ceramide/,'세라마이드'],[/펩타이드|peptide/,'펩타이드'],[/글리시리제이트|glycyrrhizate/,'감초산'],[/글루칸|glucan/,'베타글루칸'],[/토코페릴|토코페롤|tocopher/,'비타민E'],[/트라이글리세라이드|triglyceride/,'MCT'],[/약모밀/,'어성초'],[/아스코빅|아스코빌|ascorb/,'비타민C'],[/thermalspringwater/,'온천수'],[/(.+)(씨|열매|커넬)오일$/,'$1오일'],[/(.+)(잎|꽃|뿌리)?추출물$/,'$1']];
+function sumName(raw,key){for(const [re,a] of SUM_ALIAS)if(re.test(key))return a.includes('$')?key.replace(re,a):a;return raw}
+function summarize(text){
+  const list=String(text||'').replace(/\([^)]*\)/g,'').replace(/(\d),(\d)/g,'$1\u201a$2').split(/[,，、\n]+/).map(s=>s.replace(/\u201a/g,',').trim()).filter(Boolean);
+  if(list.length<3)return '';
+  const keys=list.map(s=>s.toLowerCase().replace(/\s+/g,'')),line=keys.findIndex(k=>/페녹시에탄올|phenoxyethanol/.test(k));
+  const w=i=>(line>=0&&i>line)?1:i<5?3:i<15?2:1;
+  const isWarn=k=>SUM_WARN.some(x=>x[1].test(k));
+  const found={};
+  keys.forEach((k,i)=>{
+    SUM_CATS.forEach(([id,name,who,re])=>{
+      if(!re.test(k))return;
+      if(id==='emo'&&(isWarn(k)||/미네랄오일|mineraloil/.test(k)))return;
+      if(id==='exf'&&i>=8&&!/살리실|salicyl/.test(k))return;
+      if(id==='surf'&&i>=8)return;
+      const f=found[id]||(found[id]={id:id,name:name,who:who,score:0,sum:0,reps:[],keys:[]});
+      f.n=(f.n||0)+1;f.max=Math.max(f.max||0,w(i));f.score=f.max+Math.min(.6,.3*(f.n-1));f.sum+=w(i);f.keys.push(k);const n=sumName(list[i],k);if(!f.reps.includes(n))f.reps.push(n);
+    });
+  });
+  if(found.surf&&found.surf.reps.length<2)delete found.surf;
+  if(found.exf){const k=found.exf.keys.join(',');const t=[/글루코노락톤|락토바이오닉|gluconolactone|lactobionic/.test(k)&&'PHA',/글라이콜릭|락틱애씨드|만델릭|glycolic|lacticacid|mandelic/.test(k)&&'AHA',/살리실|salicyl/.test(k)&&'BHA'].filter(Boolean);if(t.length)found.exf.name='각질 케어('+t.join('·')+')'}
+  const cats=Object.values(found).sort((a,b)=>b.score-a.score);
+  if(!cats.length)return '';
+  const warns=SUM_WARN.filter(x=>keys.some(k=>x[1].test(k))).map(x=>x[0]);
+  const rich=((found.emo||{}).sum||0)+((found.occ||{}).sum||0);
+  const lead=cats[0],strong=cats.slice(1).filter(c=>c.score>=2),aux=(strong.length?strong:cats.slice(1,2)).slice(0,3);
+  const who=[...new Set(cats.slice(0,3).map(c=>c.who).filter(Boolean))].slice(0,2);
+  const build=o=>{
+    const p=[lead.reps.slice(0,o.reps).join('·')+' 중심 '+lead.name+'.'];
+    if(aux.length&&o.aux)p.push(aux.slice(0,o.aux).map(c=>c.name+(o.auxRep&&c.id!=='exf'?'('+c.reps[0]+')':'')).join(', ')+' 보조.');
+    if(o.tex)p.push(rich>=6?'유분감 있는 제형.':rich===0?'유분 없는 수분 제형.':'유분 가벼운 제형.');
+    p.push(warns.length?warns.join('·')+' 포함.':'향료·알코올 없음.');
+    if(who.length)p.push(who.join(', ')+' 추천.'+(warns.length&&who.some(x=>/민감|장벽/.test(x))?' 향 민감하면 주의.':''));
+    return p.join(' ');
+  };
+  const tries=[{reps:2,aux:3,auxRep:1,tex:1},{reps:2,aux:2,auxRep:1,tex:1},{reps:2,aux:2,auxRep:0,tex:1},{reps:2,aux:2,auxRep:0,tex:0},{reps:1,aux:1,auxRep:0,tex:0},{reps:1,aux:0,auxRep:0,tex:0}];
+  for(const o of tries){const s=build(o);if(s.length<=140)return s}
+  return build(tries[5]).slice(0,140);
+}
+const ING_OPTS=[['nofrag','향료 없음'],['noalc','알코올 없음'],['exf','각질 케어'],['soo','진정'],['bar','장벽'],['hum','보습'],['bri','톤'],['firm','탄력'],['seb','피지 흡착'],['uv','자외선 차단']];
+function ingFlags(text){
+  const list=String(text||'').replace(/\([^)]*\)/g,'').replace(/(\d),(\d)/g,'$1\u201a$2').split(/[,，、\n]+/).map(s=>s.trim()).filter(Boolean);
+  if(list.length<3)return [];
+  const keys=list.map(s=>s.toLowerCase().replace(/\s+/g,'')),line=keys.findIndex(k=>/페녹시에탄올|phenoxyethanol/.test(k)),out=new Set();
+  keys.forEach((k,i)=>{
+    if((line>=0&&i>line)||i>=15)return;
+    SUM_CATS.forEach(([id,,,re])=>{if(id==='surf'||!re.test(k))return;if(id==='exf'&&i>=8&&!/살리실|salicyl/.test(k))return;out.add(id)});
+  });
+  const w=SUM_WARN.map(x=>keys.some(k=>x[1].test(k)));
+  if(!w[0]&&!w[1])out.add('nofrag');if(!w[2])out.add('noalc');
+  return [...out];
+}
+
+const TAGS=['정착','재구매','단종','비추'];
+const NOTE='<p class="cr">© yon99yon · 무단 전재와 상업적 이용 금지 · 인용할 때는 출처 @yon99yon 표기</p>';
+const VIEW={},view=id=>VIEW[id]||(VIEW[id]={sub:'',sort:'',show:'',brand:'',ing:'',n:20});
+const INGC=new Map();
+function ING(r){const t=(r.inci||{}).text||'';const k=r.id+':'+t.length;if(!INGC.has(k))INGC.set(k,ingFlags(t));return INGC.get(k)}
+const hasShow=(r,k)=>k==='provided'?!!r.provided:k==='bought'?!!r.bought:(r.tags||[]).includes(k.slice(2));
+function folderBody(c){
+  const all=D.reviews.filter(r=>r.cat===c.id),v=view(c.id),subs=c.subs||[];
+  if(!all.length&&!subs.length)return '<p class="empty">아직 넣은 리뷰 없음</p>'+NOTE;
+  let h='';
+  if(!subs.includes(v.sub))v.sub='';
+  if(subs.length)h+='<div class="subs" role="group" aria-label="세부 분류">'+['',...subs].map(x=>'<button type="button" data-sub="'+esc(x)+'" aria-pressed="'+(v.sub===x)+'">'+esc(x||'전체보기')+'</button>').join('')+'</div>';
+  const brands=[...new Set(all.map(r=>r.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+  const fl=new Set();all.forEach(r=>ING(r).forEach(f=>fl.add(f)));
+  const shows=[['provided','제품제공'],['bought','직접구매'],...TAGS.map(t=>['t:'+t,t])].filter(o=>all.some(r=>hasShow(r,o[0])));
+  const sel=(key,label,opts)=>{
+    if(!opts.some(o=>o[0]===v[key]))v[key]='';
+    const cur=(opts.find(o=>o[0]===v[key])||opts[0]||['',''])[1];
+    return opts.length<2?'':'<label class="pick'+(v[key]?' set':'')+'"><span class="k">'+label+'</span><span class="v">'+esc(cur)+'</span><select data-view="'+key+'" aria-label="'+label+'">'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(v[key]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></label>';
+  };
+  if(all.length>1)h+='<div class="bar">'+sel('sort','정렬',[['','기본순'],['new','최신순'],['abc','가나다순']])+sel('show','모아 보기',[['','전체'],...shows])+sel('brand','브랜드',[['','전체'],...brands.map(b=>[b,b])])+sel('ing','성분',[['','전체'],...ING_OPTS.filter(o=>fl.has(o[0]))])+'</div>';
+  let rs=all.filter(r=>(!v.sub||r.sub===v.sub)&&(!v.show||hasShow(r,v.show))&&(!v.brand||r.brand===v.brand)&&(!v.ing||ING(r).includes(v.ing)));
+  if(v.sort==='new')rs=rs.map((r,i)=>[r,i]).sort((a,b)=>(Date.parse(b[0].created)||0)-(Date.parse(a[0].created)||0)||b[1]-a[1]).map(x=>x[0]);
+  if(v.sort==='abc')rs=rs.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'ko'));
+  const total=rs.length;rs=rs.slice(0,v.n||20);
+  const plain=!v.sub&&!v.sort&&!v.show&&!v.brand&&!v.ing,names=(c.groups||[]).map(g=>g.name);
+  if(!rs.length)h+='<p class="empty">'+(all.length?'맞는 리뷰 없음':'아직 넣은 리뷰 없음')+'</p>';
+  else if(!plain)h+='<div class="grid">'+rs.map(r=>card(r)).join('\n')+'</div>';
+  else{
+    const loose=rs.filter(r=>!r.group||!names.includes(r.group));
+    if(loose.length)h+='<div class="grid">'+loose.map(r=>card(r)).join('\n')+'</div>';
+    (c.groups||[]).forEach(g=>{
+      const gr=rs.filter(r=>r.group===g.name);if(!gr.length)return;
+      h+='<h3 class="gh">'+esc(g.name)+'</h3>'+(g.intro?'<p class="intro">'+esc(g.intro)+'</p>':'')+'<div class="grid">'+gr.map(r=>card(r)).join('\n')+'</div>';
+    });
+  }
+  if(total>rs.length)h+='<button type="button" class="more" data-more>더 보기 · '+(total-rs.length)+'개 남음</button>';
+  return h+NOTE;
+}
+function refresh(id){const c=D.categories.find(x=>x.id===id),f=document.getElementById(id);if(c&&f)f.querySelector('.in').innerHTML=folderBody(c)}
+function track(name,id){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name+'/'+id,title:name+' '+id,event:true})}catch(e){}}
+function rich(text,selfId){
+  return String(text||'').split('==').map((part,i,arr)=>{const t=linkify(part,selfId);return i%2&&i<arr.length-1&&part.trim()?'<mark>'+t+'</mark>':(i%2?'=='+t:t)}).join('');
+}
+function card(r,found){
+  const u=web(r.url),im=pic(r.img),a=u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">':'',z=u?'</a>':'';
+  const tg=(r.tags||[]).filter(t=>TAGS.includes(t));
+  let h='<article class="card'+(im?'':' np')+(im&&tg.includes('정착')?' big':'')+'"'+(found?'':' id="r-'+esc(r.id)+'"')+'>';
+  const lb=found?[(D.categories.find(c=>c.id===r.cat)||{}).name,r.label].filter(Boolean).join(' · '):r.label;
+  if(im)h+=a+'<div class="ph"><img src="'+esc(im)+'" alt="'+esc(r.name)+' 제품 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>'+z;
+  h+='<div class="tx">';
+  h+='<h4>'+a+esc(r.name)+z+'</h4>';
+  if(lb)h+='<p class="lb">'+esc(lb)+'</p>';
+  if(r.provided||r.bought||tg.length)h+='<p class="src">'+(r.provided?'<span class="pv">제품제공</span>':'')+(r.bought?'<span>직접구매</span>':'')+tg.map(t=>'<span class="tg">'+esc(t)+'</span>').join('')+'</p>';
+  if(r.price)h+='<p class="pr"><span>정가</span>'+esc(r.price)+'</p>';
+  if(r.comment)h+='<p class="cm">'+rich(r.comment,r.id)+'</p>';
+  const sm=r.summary!=null?r.summary:(r.meta&&r.meta.text)||'';
+  if(sm)h+='<p class="meta"><span>특성 · 추천 대상</span>'+rich(sm,r.id)+'</p>';
+  if(r.inci&&r.inci.text)h+='<details class="inci"><summary>전성분</summary><p>'+esc(r.inci.text)+'</p></details>';
+  const go=[];
+  if(u)go.push(a+'공홈에서 보기 ↗'+z);
+  if(go.length)h+='<p class="go">'+go.join('<i> · </i>')+'</p>';
+  if(r.showDate&&r.updated)h+='<p class="dt">수정 '+esc(stamp(r.updated))+'</p>';
+  h+='<button type="button" class="cp" data-id="'+esc(r.id)+'" aria-label="'+esc(r.name)+' 리뷰 링크 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>';
+  return h+'</div></article>';
+}
+function render(){
+  KEYS=[];
+  D.reviews.forEach(r=>{const n=String(r.name||'').trim().toLowerCase();if(!n)return;KEYS.push({key:n,id:r.id});const t=n.replace(/\s+/g,'');if(t!==n)KEYS.push({key:t,id:r.id})});
+  KEYS.sort((a,b)=>b.key.length-a.key.length);
+  stack.innerHTML=D.categories.map((c,i)=>{
+    const rs=D.reviews.filter(r=>r.cat===c.id),body=folderBody(c);
+    const id=esc(c.id);
+    return '<section class="folder" id="'+id+'" style="--c:'+esc(c.c)+';--fg:'+esc(c.fg)+';--x:'+esc(c.x)+';--on:'+(String(c.fg).toUpperCase()==='#FFFFFF'?'#FFFFFF':'var(--accent)')+';z-index:'+(i+1)+'">\n<h2 class="th"><button class="tab" type="button" aria-expanded="false" aria-controls="'+id+'-sheet">'+esc(c.name)+'<i>'+String(rs.length).padStart(2,'0')+'</i></button></h2>\n<div class="sheet" id="'+id+'-sheet"><div class="in">'+body+'</div></div>\n</section>';
+  }).join('\n');
+}
+const folders=()=>[...stack.querySelectorAll('.folder')];
+let lastId='';
+function show(id,scroll){
+  if(id!=='find')lastId=id;
+  folders().forEach(f=>{const on=f.id===id;f.classList.toggle('open',on);f.querySelector('.tab').setAttribute('aria-expanded',on)});
+  if(scroll)stack.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){location.hash=h}}
+function goReview(id){
+  const r=D.reviews.find(x=>x.id===id);if(!r)return false;
+  show(r.cat,false);
+  if(!document.getElementById('r-'+id)){VIEW[r.cat]=null;refresh(r.cat)}
+  if(!document.getElementById('r-'+id)){view(r.cat).n=1e9;refresh(r.cat)}
+  const el=document.getElementById('r-'+id);if(!el)return false;
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+  el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),2200);
+  return true;
+}
+stack.addEventListener('click',e=>{
+  const at=e.target.closest('a.at');
+  if(at){e.preventDefault();const id=at.getAttribute('href').slice(3);setHash('r-'+id);goReview(id);return}
+  const sb=e.target.closest('[data-sub]');
+  if(sb){const f=sb.closest('.folder');view(f.id).sub=sb.dataset.sub;view(f.id).n=20;refresh(f.id);return}
+  const mr=e.target.closest('[data-more]');
+  if(mr){const f=mr.closest('.folder');view(f.id).n=(view(f.id).n||20)+20;refresh(f.id);return}
+  const cp=e.target.closest('.cp');
+  if(cp){
+    const url=location.href.split('#')[0]+'#r-'+cp.dataset.id;
+    track('copy',cp.dataset.id);
+    const ok=()=>{cp.classList.add('ok');setTimeout(()=>cp.classList.remove('ok'),1800)};
+    const manual=()=>{const tx=cp.closest('.tx');if(!tx||cp.classList.contains('ok')||tx.querySelector('.cpu'))return;const i=document.createElement('input');i.className='cpu';i.readOnly=true;i.value=url;i.setAttribute('aria-label','리뷰 링크. 길게 눌러 복사');tx.appendChild(i);i.focus();i.select()};
+    let p=null;try{p=navigator.clipboard.writeText(url)}catch(x){}
+    if(p&&p.then){p.then(ok,manual);setTimeout(manual,1200)}else manual();
+    return;
+  }
+  const out=e.target.closest('.go a');if(out){const cd=out.closest('.card');track('shop',cd&&cd.id?cd.id.slice(2):'')}
+  const tab=e.target.closest('.tab');if(!tab)return;
+  const f=tab.closest('.folder');
+  if(f.classList.contains('open')){show('',false);try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}return}
+  setHash(f.id);show(f.id,true);track('tab',f.id);
+});
+stack.addEventListener('change',e=>{const sl=e.target.closest('select[data-view]');if(!sl)return;const f=sl.closest('.folder');view(f.id)[sl.dataset.view]=sl.value;view(f.id).n=20;refresh(f.id)});
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  if(id.startsWith('r-')&&goReview(id.slice(2)))return true;
+  if(folders().some(f=>f.id===id)){show(id,false);return true}
+  return false;
+}
+addEventListener('hashchange',route);
+/* ---------- 검색: 띄어쓰기·오타·초성·브랜드 한영·분류어 허용 ---------- */
+const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],JONG=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[^0-9a-z가-힣ㄱ-ㅎ]+/g,'');
+const syl=ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?[CHO[Math.floor(c/588)],JUNG[Math.floor(c%588/28)],JONG[c%28]]:null};
+const jamo=s=>[...s].map(ch=>{const x=syl(ch);return x?x.join(''):ch}).join('');
+const cho=s=>[...s].map(ch=>{const x=syl(ch);return x?x[0]:ch}).join('');
+function near(n,h){
+  let prev=new Array(h.length+1).fill(0),best=n.length;
+  for(let i=1;i<=n.length;i++){const cur=[i];for(let j=1;j<=h.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(n[i-1]===h[j-1]?0:1));prev=cur}
+  for(const v of prev)if(v<best)best=v;
+  return best;
+}
+const BRANDS=[['디올','dior'],['샤넬','chanel'],['발렌티노','valentino'],['바이레도','byredo'],['베르사체','versace'],['시슬리','sisley'],['펜할리곤스','penhaligons'],['캐롤리나헤레라','carolinaherrera'],['에스테덤','esthederm'],['바이오더마','bioderma'],['아벤느','avene'],['달팡','darphin'],['스킨푸드','skinfood'],['구달','goodal'],['에타퓨르','etatpur'],['라로슈포제','larocheposay'],['에스티로더','esteelauder'],['랑콤','lancome'],['겔랑','guerlain'],['입생로랑','ysl'],['톰포드','tomford'],['조말론','jomalone'],['딥티크','diptyque'],['아쿠아디파르마','acquadiparma'],['에르메스','hermes'],['나스','nars'],['클리오','clio'],['에스쁘아','espoir'],['헤라','hera'],['설화수','sulwhasoo'],['이니스프리','innisfree'],['라네즈','laneige'],['닥터자르트','drjart'],['유리아쥬','uriage'],['아비브','abib'],['토리든','torriden'],['라운드랩','roundlab'],['아누아','anua'],['밀본','milbon'],['오주아','aujua'],['키엘','kiehls'],['클라랑스','clarins'],['록시땅','loccitane'],['이솝','aesop'],['르라보','lelabo'],['프레데릭말','fredericmalle'],['메종마르지엘라','maisonmargiela'],['오히쉬','ohiohoo']];
+const SYN=[['필링','각질','aha','bha','pha','스크럽'],['수분','보습','히알루'],['진정','수딩','시카','병풀','쿨다운'],['크림','밤','cream','balm'],['세럼','에센스','앰플','serum'],['마스크','팩','mask'],['향수','퍼퓸','perfume','parfum'],['미백','톤업','나이아신'],['장벽','세라마이드'],['클렌징','클렌저','세안'],['로즈','장미','rose'],['선크림','자외선','선케어','spf'],['스킨케어','skincare','기초'],['메이크업','makeup','화장','색조'],['헤어','hair'],['바디','body'],['도구','툴','tool'],['기타','etc'],['아티클','글','articles']];
+function variants(t){
+  const out=[[t,1]];
+  if(t.length>=2)BRANDS.forEach(([a,b])=>{if(a.includes(t)||t.includes(a))out.push([b,1]);else if(b.includes(t)||t.includes(b))out.push([a,1])});
+  SYN.forEach(g=>{if(g.includes(t))g.forEach(x=>x!==t&&out.push([x,.6]))});
+  return out;
+}
+let INDEX=[];
+function buildIndex(){
+  INDEX=D.reviews.map(r=>{
+    const c=D.categories.find(x=>x.id===r.cat)||{};
+    const f=(v,w,fz)=>{const n=norm(v);return {n:n,j:fz?jamo(n):'',c:fz?cho(n):'',w:w,fz:fz}};
+    return {r:r,fields:[f(r.name,5,1),f(r.label,4,1),f(r.brand,4,1),f(r.sub,3,1),f((r.tags||[]).join(' '),3,0),f(r.group,3,1),f(c.name,3,1),f(r.summary!=null?r.summary:(r.meta||{}).text,2,0),f(r.comment,2,0),f((r.provided?'제품제공 협찬 ':'')+(r.bought?'직접구매 내돈내산':''),3,0),f((r.inci||{}).text,1,0)]};
+  });
+}
+function hit(t,k,fields){
+  let best=0;const tj=jamo(t),allow=tj.length<5?0:tj.length<12?1:2,isCho=/^[ㄱ-ㅎ]{2,}$/.test(t);
+  for(const f of fields){
+    if(!f.n)continue;let s=0;
+    if(f.n.includes(t))s=f.w*(f.n.startsWith(t)?1.2:1);
+    else if(f.fz){
+      if(f.j.includes(tj))s=f.w*.9;
+      else if(isCho&&f.c.includes(t))s=f.w*.7;
+      else if(allow&&near(tj,f.j)<=allow)s=f.w*.5;
+      else if(t.length>=3)for(let i=1;i<t.length&&!s;i++){const at=f.n.indexOf(t.slice(0,i));if(at>=0&&f.n.indexOf(t.slice(i),at+i)>=0)s=f.w*.6}
+    }
+    if(s*k>best)best=s*k;
+  }
+  return best;
+}
+function search(q){
+  const toks=q.split(/\s+/).map(norm).filter(Boolean);if(!toks.length)return [];
+  const out=[];
+  INDEX.forEach(x=>{
+    let total=0;
+    for(const t of toks){let b=0;for(const [v,k] of variants(t)){const s=hit(v,k,x.fields);if(s>b)b=s}if(!b)return;total+=b}
+    out.push([total,x.r]);
+  });
+  return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+}
+document.querySelector('header').insertAdjacentHTML('beforeend','<div class="find"><button type="button" id="qb" aria-label="리뷰 검색" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="검색어" hidden><button type="button" id="qx" aria-label="검색어 지우기" hidden>×</button><button type="button" id="qr" hidden></button></div>');
+const qr=document.getElementById('qr');qr.addEventListener('click',()=>{const f=document.getElementById('find');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})});
+const qEl=document.getElementById('q'),qx=document.getElementById('qx'),qb=document.getElementById('qb');
+function openFind(on){qEl.hidden=!on;qb.setAttribute('aria-expanded',on);if(on)qEl.focus()}
+qb.addEventListener('click',()=>{if(qEl.hidden)openFind(true);else if(qEl.value.trim())qEl.focus();else openFind(false)});
+qEl.addEventListener('blur',()=>{if(!qEl.value.trim())setTimeout(()=>{if(document.activeElement!==qEl&&document.activeElement!==qb)openFind(false)},150)});
+function renderFind(){
+  buildIndex();
+  const old=document.getElementById('find'),wasOpen=old&&old.classList.contains('open');if(old)old.remove();
+  const q=qEl.value.trim();qx.hidden=!q;qr.hidden=true;
+  if(!q){if(wasOpen)show(lastId,false);return}
+  const res=search(q);
+  const body=res.length?'<div class="grid">'+res.map(r=>card(r,true)).join('\n')+'</div>':'<p class="empty">맞는 리뷰 없음</p>';
+  stack.insertAdjacentHTML('beforeend','<section class="folder" id="find" style="--c:var(--paper);--fg:var(--ink);--on:var(--accent);--x:30%;z-index:'+(D.categories.length+1)+'">\n<h2 class="th"><button class="tab" type="button" aria-expanded="false" aria-controls="find-sheet">검색<i>'+String(res.length).padStart(2,'0')+'</i></button></h2>\n<div class="sheet" id="find-sheet"><div class="in">'+body+'</div></div>\n</section>');
+  show('find',false);
+  qr.hidden=false;qr.textContent=res.length?'결과 '+res.length+'개 보기 ↓':'맞는 리뷰 없음';qr.disabled=!res.length;
+}
+let qt=0;
+qEl.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(renderFind,140)});
+qEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(qt);renderFind();qEl.blur();if(qEl.value.trim())stack.scrollIntoView({block:'start',behavior:'smooth'})}});
+qx.addEventListener('click',()=>{qEl.value='';renderFind();openFind(false)});
+/* 첫 화면: 제목 + 닫힌 파일철이 화면 높이에 맞게 */
+const head=document.querySelector('header');
+function fit(){
+  const wrap=head.parentNode;wrap.classList.add('fill','measure');
+  const open=stack.querySelector('.folder.open');if(open)open.classList.remove('open');
+  const h=stack.offsetHeight;if(open)open.classList.add('open');
+  wrap.classList.remove('measure');
+  const wt=wrap===document.body?0:wrap.getBoundingClientRect().top+scrollY,top=head.getBoundingClientRect().top+scrollY;
+  wrap.style.minHeight=Math.max(0,innerHeight-wt)+'px';
+  head.style.minHeight=Math.max(0,innerHeight-top-h)+'px';
+}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+const topB=document.createElement('button');topB.type='button';topB.id='top';topB.hidden=true;topB.setAttribute('aria-label','맨 위로');topB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>';
+head.parentNode.appendChild(topB);
+topB.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+addEventListener('scroll',()=>{topB.hidden=scrollY<600},{passive:true});
+function boot(){
+  fetch('data/reviews.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    D=d;render();
+    route();renderFind();fit();
+    const gc=D.settings&&D.settings.goat;
+    if(gc&&/^[a-z0-9-]+$/i.test(gc)&&!document.getElementById('gc')){const sc=document.createElement('script');sc.id='gc';sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.setAttribute('data-goatcounter','https://'+gc+'.goatcounter.com/count');document.body.appendChild(sc)}
+  }).catch(()=>{stack.innerHTML='<p class="fail">리뷰를 불러오지 못함. 새로고침 필요</p>'});
+}
+addEventListener('archive-reload',boot);boot();
+</script>
+</body>
+</html>

@@ -152,17 +152,17 @@ body .card.np .src .pv{background:none;color:inherit;opacity:1;font-weight:700}
 body .card .src span+span::before{content:"·";margin:0 5px;font-weight:400;opacity:.7}
 /* 글 창: 파일철에서 꺼낸 종이 */
 #pm .pmc{padding:0;border-radius:0;background:transparent}
-#pm .pmh{align-items:flex-end;margin:0;padding:0 4px 0 14px}
+#pm .pmh{align-items:flex-end;margin:0;padding:0 4px 0 14px;position:relative;z-index:2}
 #pm .pmk{display:inline-flex;align-items:baseline;gap:4px;margin-right:auto;padding:13px 24px 11px;border-radius:12px 12px 0 0;background-color:var(--c);color:var(--fg);font:600 15px/1.1 Pretendard,sans-serif;background-image:url(img/paper.jpg);background-size:1100px auto;background-blend-mode:overlay}
 #pm .pmk i{color:inherit;opacity:.75}
 #pm .pmh .pmn,#pm .pmh .pmx{color:#fff}
-#pm .pmb{position:relative;border-top:9px solid var(--c);background-color:var(--paper);background-image:url(img/paper.jpg);background-size:900px auto;background-blend-mode:overlay;padding:22px 14px 30px;min-height:62svh}
+#pm .pmb{position:relative;z-index:1;border-top:9px solid var(--c);background-color:var(--paper);background-image:url(img/paper.jpg);background-size:900px auto;background-blend-mode:overlay;padding:34px 14px 30px;min-height:62svh}
 #pm .card,#pm .card .tx{position:static;background:none}
 #pm .card::before{display:none}
-#pm .cp,#pm .card.np .cp{position:absolute;top:-31px;right:26px;width:34px;height:56px;opacity:1;color:#77717f;transform:rotate(-38deg);filter:drop-shadow(0 1px 1px rgba(30,10,34,.35))}
-#pm .cp svg{width:34px;height:44px;stroke-width:1.7}
-#pm .cp.ok{color:var(--plum)}
-#pm .cp.ok::after{right:34px;top:30px;transform:rotate(38deg);transform-origin:100% 50%}
+#pm .cp,#pm .card.np .cp{position:absolute;top:-24px;right:20px;width:46px;height:74px;opacity:1;color:var(--accent);transform:rotate(-38deg);filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 2px rgba(30,10,34,.4))}
+#pm .cp svg{width:46px;height:60px;stroke-width:2.3}
+#pm .cp.ok{color:var(--ink)}
+#pm .cp.ok::after{right:46px;top:40px;transform:rotate(38deg);transform-origin:100% 50%}
 /* 칩 → 각진 색인 라벨 */
 .o1 .subs button,.o1 .pick{border:0;border-radius:0;background:color-mix(in srgb,currentColor 13%,transparent);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);padding:8px 15px 7px}
 .o1 .subs button[aria-pressed="true"]{background:var(--fg);color:var(--c)}

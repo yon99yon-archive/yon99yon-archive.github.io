@@ -135,16 +135,23 @@
    "name": "달팡 스킨 매트 퓨리파잉 아로마틱 클레이 마스크",
    "url": "https://www.darphin.com/product/8504/21552/skincare/category/special-care/skin-mat-purifying-aromatic-clay-mask/clay-mask-with-essential-oils-to-purify-and-absorb-excess-oil",
    "img": "img/darphin.jpg",
-   "comment": "라곰처럼 질척하지도 한율처럼 쫙 빼지도 않아서 겨울에 딱 좋음. 향이 세긴 함",
+   "comment": "라곰처럼 질척하지도 한율처럼 쫙 빼지도 않아서 겨울에 딱 좋음. 향이 세긴 함. 가격값을 하나? 싶긴 한데 그래도 애매해서 잘 씀.",
    "inci": {
-    "text": ""
+    "text": "WaterAquaEau, Talc, Illite, Glyceryl Stearate, Peg-100 Stearate, Isopropyl Palmitate, Myreth-3 Myristate, Stearic Acid, Palmitic Acid, Diethylhexylcyclohexane, Propanediol, Aloe Barbadensis Leaf Juice, Rosa Damascena (Rose) Flower Water, Citrus Limon (Lemon) Peel Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Algae Extract, Lavandula Angustifolia (Lavender) Oil, Cupressus Sempervirens (Evergreen Cypress), Glycyrrhetinic Acid, Butylene Glycol, Sodium Pca, Caprylyl Glycol, Hectorite, Fragrance (Parfum), Hexylene Glycol, Sodium Hydroxide, Caffeine, Tetrasodium Edta, Phenoxyethanol, Limonene, Linalool, Benzyl Salicylate, Hydroxycitronellal, Butylphenyl Methylpropional, Hexyl Cinnamal, Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde, Titanium Dioxide (Ci 77891)"
    },
-   "summary": "탈크 2번째, 일라이트 3번째. 바로 뒤가 유화제와 에몰리언트(아이소프로필팔미테이트 등). 알로에잎즙, 장미꽃수",
+   "summary": "Talc·Illite 중심 피지 흡착. 진정, 유분 보조. 유분 가벼운 제형. 향료·에센셜오일 포함. 지성·모공, 민감·붉은기 추천. 향 민감하면 주의.",
    "sub": "클렌징",
    "brand": "DARPHIN",
    "created": "2026-12-27T03:01:00.000Z",
-   "tags": [],
-   "bought": true
+   "tags": [
+    "애매",
+    "단종"
+   ],
+   "bought": true,
+   "price": "82,500원",
+   "showDate": true,
+   "provided": false,
+   "updated": "2026-12-30T15:35:47.482Z"
   },
   {
    "id": "r03",

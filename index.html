@@ -562,15 +562,22 @@ qEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearT
 qx.addEventListener('click',()=>{qEl.value='';renderFind();openFind(false)});
 /* 첫 화면: 제목 + 닫힌 파일철이 화면 높이에 맞게 */
 const head=document.querySelector('header');
+let fitW=0;
 function fit(){
+  const open=stack.querySelector('.folder.open');
+  /* 탭이 열려 있고 폭이 그대로면(폰 주소창이 접히고 펴질 때) 다시 재지 않음: 재는 동안 페이지가 접혀 스크롤이 맨 위로 튐 */
+  if(open&&fitW===innerWidth)return;
+  fitW=innerWidth;const keepY=scrollY;
   const wrap=head.parentNode;wrap.classList.add('fill','measure');
-  const open=stack.querySelector('.folder.open');if(open)open.classList.remove('open');
+  if(open)open.classList.remove('open');
   const h=stack.offsetHeight;if(open)open.classList.add('open');
   wrap.classList.remove('measure');
   const wt=wrap===document.body?0:wrap.getBoundingClientRect().top+scrollY,top=head.getBoundingClientRect().top+scrollY;
   wrap.style.minHeight=Math.max(0,innerHeight-wt)+'px';
   head.style.minHeight=Math.max(0,innerHeight-top-h)+'px';
+  if(open&&Math.abs(scrollY-keepY)>1)scrollTo(0,keepY);
 }
+window.yonFit=fit;
 addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 const topB=document.createElement('button');topB.type='button';topB.id='top';topB.hidden=true;topB.setAttribute('aria-label','맨 위로');topB.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>';
 head.parentNode.appendChild(topB);
@@ -613,6 +620,7 @@ header p,header p a,.find button,.find #qr{color:#fff}
 <script>
 (function(){var st=document.getElementById('stack'),de=document.documentElement;
 function lock(){var home=!st.querySelector('.folder.open');de.classList.remove('home');
+  if(home&&window.yonFit)window.yonFit();
   if(home&&de.scrollHeight<=innerHeight+2){scrollTo(0,0);de.classList.add('home')}}
 document.getElementById('home').addEventListener('click',function(e){e.preventDefault();var o=st.querySelector('.folder.open');if(o)o.querySelector('.tab').click();var q=document.getElementById('q');if(q&&q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}))}try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}scrollTo(0,0)});
 new MutationObserver(function(){requestAnimationFrame(lock)}).observe(st,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});

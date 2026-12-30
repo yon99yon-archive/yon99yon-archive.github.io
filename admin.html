@@ -780,28 +780,34 @@ function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j
 function accName(t){t=String(t||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();if(!t)return '';if(ACC[t])return ACC[t];let best='',bd=9;for(const k in ACC){const x=lev(t,k);if(x<bd){bd=x;best=k}}return bd<=Math.max(1,Math.floor(best.length/4))?ACC[best]:t}
 function accBars(cv){
   const W=cv.width,H=cv.height,D=cv.getContext('2d').getImageData(0,0,W,H).data;
-  const P=(x,y)=>{const i=(y*W+x)*4;return [D[i],D[i+1],D[i+2]]},d=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),Math.abs(a[2]-b[2])),wh=c=>Math.min(c[0],c[1],c[2])>=250;
+  const P1=(x,y)=>{const i=(Math.max(0,Math.min(H-1,y))*W+Math.max(0,Math.min(W-1,x)))*4;return [D[i],D[i+1],D[i+2]]},P=(x,y)=>{const a=P1(x,y),b=P1(x-2,y),c=P1(x+2,y),e=P1(x,y-2),f=P1(x,y+2);return [(a[0]+b[0]+c[0]+e[0]+f[0])/5,(a[1]+b[1]+c[1]+e[1]+f[1])/5,(a[2]+b[2]+c[2]+e[2]+f[2])/5]},d=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),Math.abs(a[2]-b[2])),wh=c=>Math.min(c[0],c[1],c[2])>=250;
   const cand=[];
   for(let x=2;x<W-20;x+=3){let run=0,m=0,ms=0;for(let y=0;y<H;y++){if(!wh(P(x,y))){run++;if(run>m){m=run;ms=y-run+1}}else run=0}if(m>H*.08)cand.push([m,x,ms])}
-  cand.sort((a,b)=>b[0]-a[0]);
-  for(const [m,x0,ys] of cand){
+  cand.sort((a,b)=>b[0]-a[0]);let best=[],seen={};
+  for(const [m,x0,ys] of cand.slice(0,160)){
     let L=x0;const ym=ys+(m>>1);while(L>0&&!wh(P(L-1,ym)))L--;
     let ok=0;for(let y=ys+4;y<ys+m-4;y++)if((L<3||wh(P(L-3,y)))&&!wh(P(Math.min(W-1,L+4),y)))ok++;
     if(ok<(m-8)*.9)continue;
+    if(seen[L+'_'+ys+'_'+m])continue;seen[L+'_'+ys+'_'+m]=1;
     const xs=Math.min(W-1,L+14),cut=[ys];let run=[];
     for(let y=ys+4;y<ys+m-4;y++){if(d(P(xs,y+3),P(xs,y-3))>12)run.push(y);else if(run.length){cut.push((run[0]+run[run.length-1])>>1);run=[]}}
     cut.push(ys+m);
+    let segs=[];for(let i=0;i+1<cut.length;i++)if(cut[i+1]-cut[i]>=Math.max(12,H*.012))segs.push([cut[i],cut[i+1]]);
+    if(segs.length<2)continue;
+    const hs=segs.map(g=>g[1]-g[0]).sort((a,b)=>a-b),md=hs[(hs.length-1)>>1];
+    segs=segs.flatMap(([s,e])=>{const k=Math.round((e-s)/md);if(k<2)return [[s,e]];const o=[];for(let j=0;j<k;j++)o.push([Math.round(s+(e-s)*j/k),Math.round(s+(e-s)*(j+1)/k)]);return o});
     const out=[];
-    for(let i=0;i+1<cut.length;i++){const s=cut[i],e=cut[i+1];if(e-s<Math.max(12,H*.012))continue;
+    for(const [s,e] of segs){
+      if(Math.abs(e-s-md)>md*.35)continue;
       const c=P(xs,(s+e)>>1);if(d(P(xs,s+Math.round((e-s)*.25)),P(xs,s+Math.round((e-s)*.75)))>10)continue;
       let w=0;for(const f of [.1,.16,.86,.9]){const yy=s+Math.round((e-s)*f);let x=xs,miss=0,hit=0,last=xs;while(x<W&&miss<40){const q=P(x,yy);if(d(q,c)>14||wh(q)){miss++;hit=0}else{hit++;if(hit>=6){last=x;miss=0}}x++}w=Math.max(w,last+1-L)}
       if(w<20)continue;
       const k=document.createElement('canvas'),sw=Math.max(40,w-12),sh=Math.max(8,e-s-10),z=Math.max(2,Math.ceil(64/sh));k.width=sw*z;k.height=sh*z;k.getContext('2d').drawImage(cv,L+6,s+5,sw,sh,0,0,k.width,k.height);
       out.push({w:w,cv:k,h:e-s})}
-    const hs=out.map(o=>o.h).sort((a,b)=>a-b),md=hs[hs.length>>1];
-    if(out.length>=3&&out.every(o=>Math.abs(o.h-md)<=md*.25))return out;
+    const cover=out.reduce((t,o)=>t+o.h,0),desc=out.every((o,i)=>!i||o.w<=out[i-1].w*1.04),wide=out.every(o=>o.w>=o.h*2.5);
+    if(out.length>=3&&cover>=m*.85&&desc&&wide&&out.length>best.length)best=out;
   }
-  return [];
+  return best;
 }
 let tessP=null;
 function tess(){if(window.Tesseract)return Promise.resolve(window.Tesseract);return tessP||(tessP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{tessP=null;no(new Error('load'))};document.head.appendChild(s)}))}

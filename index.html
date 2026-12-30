@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Courier+Prime:wght@400;700&display=swap">
-<title>리뷰 아카이브</title>
+<title>YONchive</title>
 <meta name="description" content="@yon99yon의 화장품·향수 리뷰 아카이브">
 <meta property="og:type" content="website">
-<meta property="og:title" content="the review archive">
+<meta property="og:title" content="YONchive">
 <meta property="og:description" content="@yon99yon의 화장품·향수 리뷰 아카이브">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@yon99yon">
@@ -29,8 +29,8 @@ h1{margin:0;font-size:clamp(44px,11vw,84px);font-weight:300;letter-spacing:-.045
 header p{margin:16px 0 0;font-size:11.5px;font-weight:500;letter-spacing:.24em}
 </style>
 <header>
-<h1>the review archive</h1>
-<p><a href="https://x.com/yon99yon" target="_blank" rel="noopener">CURATED BY @YON99YON</a></p>
+<h1><img src="img/logo.png" alt="YONchive" width="2107" height="407"></h1>
+<p><a href="https://x.com/yon99yon" target="_blank" rel="noopener">review archive curated by @yon99yon</a></p>
 </header>
 <style>
 .stack{max-width:1100px;margin:0 auto;padding-top:44px;display:flex;flex-direction:column}
@@ -428,7 +428,7 @@ function render(){
   stack.innerHTML=D.categories.map((c,i)=>{
     const rs=D.reviews.filter(r=>r.cat===c.id),body=folderBody(c);
     const id=esc(c.id);
-    return '<section class="folder" id="'+id+'" style="--c:'+esc(c.c)+';--fg:'+esc(c.fg)+';--x:'+esc(c.x)+';--on:'+(String(c.fg).toUpperCase()==='#FFFFFF'?'#FFFFFF':'var(--accent)')+';z-index:'+(i+1)+'">\n<h2 class="th"><button class="tab" type="button" aria-expanded="false" aria-controls="'+id+'-sheet">'+esc(c.name)+'<i>'+String(rs.length).padStart(2,'0')+'</i></button></h2>\n<div class="sheet" id="'+id+'-sheet"><div class="in">'+body+'</div></div>\n</section>';
+    return '<section class="folder" id="'+id+'" style="--c:'+esc(c.c)+';--fg:'+esc(c.fg)+';--x:'+esc(c.x)+';--on:'+(String(c.fg).toUpperCase()==='#FFFFFF'?'#FFFFFF':'var(--accent)')+';z-index:'+(i+1)+'">\n<h2 class="th"><button class="tab" type="button" aria-expanded="false" aria-controls="'+id+'-sheet">'+esc(c.name)+(rs.length?'<i>'+String(rs.length).padStart(2,'0')+'</i>':'')+'</button></h2>\n<div class="sheet" id="'+id+'-sheet"><div class="in">'+body+'</div></div>\n</section>';
   }).join('\n');
 }
 const folders=()=>[...stack.querySelectorAll('.folder')];
@@ -580,5 +580,26 @@ function boot(){
 }
 addEventListener('archive-reload',boot);boot();
 </script>
-</body>
+<style>
+/* YONchive 첫 화면 */
+html{background:#34102B;overscroll-behavior:none}
+html.home,html.home body{overflow:hidden;height:100%}
+body::before{background:#34102B url(img/bg0.jpg) center top/cover no-repeat}
+header{padding:0 16px 4px}
+header h1{margin:clamp(28px,calc(21.5svh - 44px),220px) 0 0;font-size:0;line-height:0;filter:drop-shadow(0 2px 12px rgba(20,6,24,.35))}
+header h1 img{display:block;width:min(84vw,560px);height:auto}
+header p{margin-top:clamp(10px,calc(9svh - 36px),64px);font:500 10.5px/1 Pretendard,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+header p,header p a,.find button,.find #qr{color:#fff}
+.find{margin-top:0}
+.find input{color:#fff;border-bottom-color:#fff}
+.find input::placeholder{color:rgba(255,255,255,.75)}
+.find button:focus-visible{outline-color:#fff}
+</style>
+<script>
+(function(){var st=document.getElementById('stack'),de=document.documentElement;
+function lock(){var home=!st.querySelector('.folder.open');de.classList.remove('home');
+  if(home&&de.scrollHeight<=innerHeight+2){scrollTo(0,0);de.classList.add('home')}}
+new MutationObserver(function(){requestAnimationFrame(lock)}).observe(st,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+addEventListener('resize',function(){setTimeout(lock,60)});addEventListener('load',function(){setTimeout(lock,60)});setTimeout(lock,400)})();
+</script></body>
 </html>

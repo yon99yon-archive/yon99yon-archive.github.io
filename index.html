@@ -137,6 +137,13 @@ body,.tab,.sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 /* 작은 글자: 브랜드명은 고딕, 최소 11px */
 .tile .tb{font:600 11px/1.25 Pretendard,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 .o2 .tt{font-size:11px}
+/* 제품제공·직접구매·평가: 어디서나 글자 한 줄 */
+.card .src.src{gap:0}
+body .card .src span,body .card.np .src span{border:0;padding:0;background:none;font:500 12.5px/1.3 Pretendard,sans-serif;letter-spacing:-.01em;color:var(--ink-2)}
+body .card.np .src span{color:inherit;opacity:.82}
+body .card .src .pv{background:none;color:var(--plum);font-weight:700}
+body .card.np .src .pv{background:none;color:inherit;opacity:1;font-weight:700}
+body .card .src span+span::before{content:"·";margin:0 5px;font-weight:400;opacity:.7}
 /* 칩 → 각진 색인 라벨 */
 .o1 .subs button,.o1 .pick{border:0;border-radius:0;background:color-mix(in srgb,currentColor 13%,transparent);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);padding:8px 15px 7px}
 .o1 .subs button[aria-pressed="true"]{background:var(--fg);color:var(--c)}
@@ -504,7 +511,7 @@ function hx(c,rs,v){
   if(v.sub)return '<div class="vl">'+rs.map(tile).join('')+'</div>';
   if(!subs)return row(rs);
   let h='';const rest=rs.filter(r=>!subs.includes(r.sub));
-  subs.forEach(x=>{const g=rs.filter(r=>r.sub===x);if(g.length)h+='<h3 class="rh">'+esc(x)+' <i>'+g.length+'</i>'+(g.length>3?'<button type="button" class="ra" data-sub="'+esc(x)+'">전체 보기</button>':'')+'</h3>'+row(g)});
+  subs.forEach(x=>{const g=rs.filter(r=>r.sub===x);if(g.length)h+='<h3 class="rh">'+esc(x)+' <i>'+g.length+'</i>'+(g.length>3?'<button type="button" class="ra" data-sub="'+esc(x)+'">목록으로</button>':'')+'</h3>'+row(g)});
   if(rest.length)h+='<h3 class="rh">그 밖 <i>'+rest.length+'</i></h3>'+row(rest);
   return h;
 }
@@ -522,11 +529,12 @@ function folderBody(c){
     const cur=(opts.find(o=>o[0]===v[key])||opts[0]||['',''])[1];
     return opts.length<2?'':'<label class="pick'+(v[key]?' set':'')+'"><span class="k">'+label+'</span><span class="v">'+esc(cur)+'</span><select data-view="'+key+'" aria-label="'+label+'">'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(v[key]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></label>';
   };
-  if(all.length>1)h+='<div class="bar">'+sel('sort','정렬',[['','랜덤'],['new','최신순'],['abc','가나다순']])+sel('show','모아 보기',[['','전체'],...shows])+sel('brand','브랜드',[['','전체'],...brands.map(b=>[b,b])])+sel('ing','성분',[['','전체'],...ING_OPTS.filter(o=>fl.has(o[0]))])+'</div>';
+  if(all.length>1)h+='<div class="bar">'+sel('sort','정렬',v.sub?[['','가나다순'],['new','최신순'],['rand','랜덤']]:[['','랜덤'],['new','최신순'],['abc','가나다순']])+sel('show','모아 보기',[['','전체'],...shows])+sel('brand','브랜드',[['','전체'],...brands.map(b=>[b,b])])+sel('ing','성분',[['','전체'],...ING_OPTS.filter(o=>fl.has(o[0]))])+'</div>';
   let rs=all.filter(r=>(!v.sub||r.sub===v.sub)&&(!v.show||hasShow(r,v.show))&&(!v.brand||r.brand===v.brand)&&(!v.ing||ING(r).includes(v.ing)));
   if(v.sort==='new')rs=rs.map((r,i)=>[r,i]).sort((a,b)=>(Date.parse(b[0].created)||0)-(Date.parse(a[0].created)||0)||b[1]-a[1]).map(x=>x[0]);
   if(v.sort==='abc')rs=rs.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'ko'));
-  if(v.sort==='rand'||(MODE!=='v'&&!v.sort))rs=rs.slice().sort((a,b)=>ord(a.id)-ord(b.id));
+  if(v.sort==='rand'||(!v.sort&&!v.sub))rs=rs.slice().sort((a,b)=>ord(a.id)-ord(b.id));
+  else if(!v.sort)rs=rs.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'ko'));
   const total=rs.length;rs=MODE==='v'?rs.slice(0,v.n||20):rs;
   const plain=MODE==='v'&&!v.sub&&!v.sort&&!v.show&&!v.brand&&!v.ing,names=(c.groups||[]).map(g=>g.name);
   if(!rs.length)h+='<p class="empty">'+(all.length?'맞는 리뷰 없음':'아직 넣은 리뷰 없음')+'</p>';
@@ -568,7 +576,7 @@ function card(r,found){
   const go=[];
   if(u)go.push(a+'구매처 보기 ↗'+z);
   if(go.length)h+='<p class="go">'+go.join('<i> · </i>')+'</p>';
-  if(r.showDate&&r.updated)h+='<p class="dt">수정 '+esc(stamp(r.updated))+'</p>';
+  {const cd=r.created?stamp(r.created).slice(0,10):'',ud=r.showDate&&r.updated?stamp(r.updated):'';if(cd||ud)h+='<p class="dt">'+[cd&&'작성 '+esc(cd),ud&&'수정 '+esc(ud)].filter(Boolean).join(' · ')+'</p>'}
   h+='<button type="button" class="cp" data-id="'+esc(r.id)+'" aria-label="'+esc(r.name)+' 리뷰 링크 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>';
   return h+'</div></article>';
 }
@@ -603,7 +611,7 @@ const onStack=e=>{
   const at=e.target.closest('a.at');
   if(at){e.preventDefault();const id=at.getAttribute('href').slice(3);setHash('r-'+id);goReview(id);return}
   const sb=e.target.closest('[data-sub]');
-  if(sb){const f=sb.closest('.folder');view(f.id).sub=sb.dataset.sub;view(f.id).n=20;refresh(f.id);return}
+  if(sb){const f=sb.closest('.folder');view(f.id).sub=sb.dataset.sub;view(f.id).n=20;view(f.id).sort='';refresh(f.id);return}
   const mr=e.target.closest('[data-more]');
   if(mr){const f=mr.closest('.folder');view(f.id).n=(view(f.id).n||20)+20;refresh(f.id);return}
   const cp=e.target.closest('.cp');

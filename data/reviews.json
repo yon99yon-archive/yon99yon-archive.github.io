@@ -1160,19 +1160,24 @@
    "label": "클렌징 · DERMA FACTORY",
    "brand": "DERMA FACTORY",
    "name": "더마팩토리 어성초 클렌징워터",
-   "url": "",
-   "img": "",
-   "comment": "20통 넘게 사용. 촉촉하고 부드럽게 지워지면서 산뜻",
+   "url": "https://brand.naver.com/dermafactory/products/449420927",
+   "img": "img/p009-myaee8l7.png",
+   "comment": "20통 넘게 사용. 촉촉하고 부드럽게 지워지면서 산뜻함. 눈도 안 따갑고... 이거 단종되면 어쩌지.",
    "inci": {
-    "text": ""
+    "text": "약모밀수(92.17%), 글리세린, 1,2-산다이올, 부틸렌글라이콜, C12-14알케스-12, 에틸헥실글리세린, 다이소듐이디티에이, 알란토인, 베타인, 판테놀, 트레할로오스"
    },
-   "summary": "",
+   "summary": "어성초·알란토인 중심 진정. 보습(글리세린) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 민감·붉은기, 수분 부족 추천.",
    "tags": [
-    "추천"
+    "강추",
+    "정착",
+    "재구매"
    ],
-   "price": "",
+   "price": "6,200원",
    "created": "2026-12-28T16:00:08Z",
-   "bought": true
+   "bought": true,
+   "showDate": false,
+   "provided": false,
+   "updated": "2026-12-30T17:17:32.881Z"
   },
   {
    "id": "p010",

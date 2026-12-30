@@ -159,6 +159,10 @@ body .card .src span+span::before{content:"·";margin:0 5px;font-weight:400;opac
 #pm .pmb{position:relative;z-index:1;border-top:9px solid var(--c);background-color:var(--paper);background-image:url(img/paper.jpg);background-size:900px auto;background-blend-mode:overlay;padding:34px 14px 30px;min-height:62svh}
 #pm .card,#pm .card .tx{position:static;background:none}
 #pm .card::before{display:none}
+#pm .card.np{color:var(--ink);--dim:var(--ink-2);border-top:0}
+#pm .card.np .tx{padding:0 0 6px}
+body #pm .card.np .src span{color:var(--ink-2);opacity:1}
+body #pm .card.np .src .pv{color:var(--plum)}
 #pm .cp,#pm .card.np .cp{position:absolute;top:-30px;right:50px;width:26px;height:58px;opacity:1;transform:rotate(40deg);filter:none}
 #pm .cp svg{width:26px;height:58px;stroke-linecap:round;stroke-linejoin:round;fill:none;overflow:visible}
 #pm .cp.ok svg{filter:brightness(1.1) drop-shadow(0 0 3px var(--accent))}

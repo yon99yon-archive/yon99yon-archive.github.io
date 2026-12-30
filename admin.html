@@ -689,7 +689,7 @@ const SUM_CATS=[
   ['occ','밀폐','건조·당김',/미네랄오일|페트롤라툼|바세린|메티콘$|왁스$|라놀린|파라핀|폴리아이소부텐|mineraloil|petrolatum|methicone$|wax$|lanolin|paraffin/],
   ['bar','장벽','장벽 약한 피부',/세라마이드|콜레스테롤|피토스핑고신|피토스테롤|ceramide|cholesterol|phytosphingosine|phytosterol/],
   ['soo','진정','민감·붉은기',/병풀|마데카소사이드|아시아티코사이드|마데카식|아시아틱|알란토인|글리시리제이트|비사보롤|약모밀|캐모마일꽃(수|추출물)|알로에|구아이아줄렌|글루칸|판테놀|징크글루코네이트|센텔라|centella|madecassoside|asiaticoside|allantoin|glycyrrhizate|bisabolol|aloe|guaiazulene|glucan|panthenol|zincgluconate|thermalspringwater/],
-  ['exf','각질 케어','각질·결',/글라이콜릭애씨드|락틱애씨드|만델릭애씨드|^살리실릭애씨드$|베타인살리실레이트|카프릴로일살리실릭|글루코노락톤|락토바이오닉|glycolicacid|lacticacid|mandelicacid|^salicylicacid$|gluconolactone|lactobionic/],
+  ['exf','각질 케어','각질·결',/글라이콜릭애씨드|락틱애씨드|만델릭애씨드|^시트릭애씨드$|^citricacid$|^살리실릭애씨드$|베타인살리실레이트|카프릴로일살리실릭|글루코노락톤|락토바이오닉|glycolicacid|lacticacid|mandelicacid|^salicylicacid$|gluconolactone|lactobionic/],
   ['bri','톤','칙칙한 톤',/나이아신아?마이드|아스코빅|아스코빌|알부틴|트라넥사믹|글루타티온|niacinamide|ascorb|arbutin|tranexamic|glutathione/],
   ['firm','탄력','탄력·잔주름',/펩타이드|레티놀|레티날$|레티닐|^아데노신$|바쿠치올|peptide|retinol|retinal$|retinyl|^adenosine$|bakuchiol/],
   ['aox','항산화','',/토코페롤|토코페릴|유비퀴논|페룰릭|레스베라트롤|카르노신|tocopher|ubiquinone|ferulic|resveratrol|carnosine/],
@@ -719,19 +719,20 @@ function summarize(text){
   const keys=list.map(s=>s.toLowerCase().replace(/\s+/g,'')),line=keys.findIndex(k=>/페녹시에탄올|phenoxyethanol/.test(k));
   const w=i=>(line>=0&&i>line)?1:i<5?3:i<15?2:1;
   const isWarn=k=>SUM_WARN.some(x=>x[1].test(k));
-  const found={};
+  const found={},citPct=+((String(text).match(/(?:시트릭\s*애씨드|citric\s*acid)\s*\(\s*(\d+(?:\.\d+)?)\s*%/i)||[])[1]||0);
   keys.forEach((k,i)=>{
     SUM_CATS.forEach(([id,name,who,re])=>{
       if(!re.test(k))return;
       if(id==='emo'&&(isWarn(k)||/미네랄오일|mineraloil/.test(k)))return;
       if(id==='exf'&&i>=8&&!/살리실|salicyl/.test(k))return;
+      if(id==='exf'&&/^시트릭애씨드$|^citricacid$/.test(k)&&!(i<4||citPct>=3))return;
       if(id==='surf'&&i>=8)return;
       const f=found[id]||(found[id]={id:id,name:name,who:who,score:0,sum:0,reps:[],keys:[]});
       f.n=(f.n||0)+1;f.max=Math.max(f.max||0,w(i));f.score=f.max+Math.min(.6,.3*(f.n-1));f.sum+=w(i);f.keys.push(k);const n=sumName(list[i],k);if(!f.reps.includes(n))f.reps.push(n);
     });
   });
   if(found.surf&&found.surf.reps.length<2)delete found.surf;
-  if(found.exf){const k=found.exf.keys.join(',');const t=[/글루코노락톤|락토바이오닉|gluconolactone|lactobionic/.test(k)&&'PHA',/글라이콜릭|락틱애씨드|만델릭|glycolic|lacticacid|mandelic/.test(k)&&'AHA',/살리실|salicyl/.test(k)&&'BHA'].filter(Boolean);if(t.length)found.exf.name='각질 케어('+t.join('·')+')'}
+  if(found.exf){const k=found.exf.keys.join(',');const t=[/글루코노락톤|락토바이오닉|gluconolactone|lactobionic/.test(k)&&'PHA',/글라이콜릭|락틱애씨드|만델릭|시트릭애씨드|glycolic|lacticacid|mandelic|citricacid/.test(k)&&'AHA',/살리실|salicyl/.test(k)&&'BHA'].filter(Boolean);if(t.length)found.exf.name='각질 케어('+t.join('·')+')'}
   const cats=Object.values(found).sort((a,b)=>b.score-a.score);
   if(!cats.length){
     const top=list.filter((x,i)=>!/^(정제수|물|water|aqua|eau)$/.test(keys[i])&&!/water.*aqua/.test(keys[i])).slice(0,3),w0=SUM_WARN.filter(x=>keys.some(k=>x[1].test(k))).map(x=>x[0]);

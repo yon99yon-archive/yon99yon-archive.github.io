@@ -1107,19 +1107,24 @@
    "label": "클렌징 · ZEROID",
    "brand": "ZEROID",
    "name": "제로이드 더마뉴얼 클렌징젤",
-   "url": "",
+   "url": "https://www.zeroid.co.kr/web/product/product_detail.asp?idx=334",
    "img": "",
-   "comment": "장벽 무너졌을 때 쓰는 클렌저",
+   "comment": "장벽 무너졌을 때 쓰는 클렌저. 매일 쓰진 않아도 항상 구비해 둠",
    "inci": {
-    "text": ""
+    "text": "정제수, 글리세린, 폴리글리세릴-6카프릴레이트, 1,2-헥산다이올, 폴리글리세릴-10라우레이트, 카보머, 알지닌, 판테놀, 다이소듐이디티에이, 알란토인"
    },
-   "summary": "",
+   "summary": "글리세린·판테놀 중심 보습 클렌저. 진정(판테놀) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 수분 부족, 민감·붉은기 추천.",
    "tags": [
-    "추천"
+    "강추",
+    "정착",
+    "재구매"
    ],
-   "price": "",
+   "price": "22,000원",
    "created": "2026-12-28T16:00:05Z",
-   "bought": true
+   "bought": true,
+   "showDate": false,
+   "provided": false,
+   "updated": "2026-12-30T17:12:41.986Z"
   },
   {
    "id": "p008",

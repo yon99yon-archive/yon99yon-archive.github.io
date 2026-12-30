@@ -162,9 +162,11 @@ body .card .src span+span::before{content:"·";margin:0 5px;font-weight:400;opac
 #pm .cp,#pm .card.np .cp{position:absolute;top:-30px;right:50px;width:26px;height:58px;opacity:1;transform:rotate(40deg);filter:none}
 #pm .cp svg{width:26px;height:58px;stroke-linecap:round;stroke-linejoin:round;fill:none;overflow:visible}
 #pm .cp.ok svg{filter:brightness(1.1) drop-shadow(0 0 3px var(--accent))}
-#pm .ph{transition:outline-color .2s!important}
-#pm .pmb:has(.cp.ok) .ph{--line:var(--accent);outline:2px solid var(--accent)}
-#pm .cp.ok::after{right:36px;top:34px;transform:rotate(-40deg);transform-origin:100% 50%}
+#pm .cp svg{transition:filter .4s ease!important}
+#pm .ph::before{content:"";position:absolute;inset:-2px;border:2px solid var(--accent);pointer-events:none;opacity:0;transition:opacity .4s ease!important;background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent));background-size:8px 8px;background-repeat:no-repeat;background-position:0 0,100% 0,0 100%,100% 100%}
+#pm .pmb:has(.cp.ok) .ph::before{opacity:1}
+#pm .cp::after{content:"복사됨";position:absolute;right:36px;top:34px;transform:rotate(-40deg);transform-origin:100% 50%;font:600 11.5px/1.3 Pretendard,sans-serif;white-space:nowrap;background:var(--ink);color:#fff;padding:2px 6px;opacity:0;pointer-events:none;transition:opacity .4s ease!important}
+#pm .cp.ok::after{opacity:1}
 /* 칩 → 각진 색인 라벨 */
 .o1 .subs button,.o1 .pick{border:0;border-radius:0;background:color-mix(in srgb,currentColor 13%,transparent);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);padding:8px 15px 7px}
 .o1 .subs button[aria-pressed="true"]{background:var(--fg);color:var(--c)}

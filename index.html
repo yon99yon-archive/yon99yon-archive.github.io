@@ -122,6 +122,28 @@ body,.tab,.sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 .o6 #pm .sca li:nth-child(12)::before{animation-delay:1140ms!important}
 
 @media (hover:hover) and (pointer:fine){.o3 .hxa{display:block}}
+
+/* 줄 제목의 전체 보기 → 촘촘한 세로 목록 */
+.rh{display:flex;align-items:baseline;gap:6px}
+.ra{margin-left:auto;padding:6px 0;border:0;background:none;color:inherit;font:500 12px/1.2 Pretendard,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;position:relative}
+.ra::before{content:"";position:absolute;inset:-8px -6px}
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:7px;margin:14px 0 6px}
+.vl .tile{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;column-gap:11px;row-gap:3px;padding:7px 10px 7px 7px;min-height:66px;border-radius:4px;transform:none!important;position:relative;padding-left:70px}
+.vl .ti{position:absolute;left:7px;top:7px;bottom:7px;width:52px;height:auto;margin:0;outline:1px solid var(--line)}
+.vl .ti:empty::after{font-size:8px}
+.vl .tb,.vl .tn,.vl .tr{margin:0;flex:0 0 100%}
+.vl .tn{min-height:0;-webkit-line-clamp:1}
+.vl .tr{padding-top:1px}
+/* 작은 글자: 브랜드명은 고딕, 최소 11px */
+.tile .tb{font:600 11px/1.25 Pretendard,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.o2 .tt{font-size:11px}
+/* 칩 → 각진 색인 라벨 */
+.o1 .subs button,.o1 .pick{border:0;border-radius:0;background:color-mix(in srgb,currentColor 13%,transparent);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);padding:8px 15px 7px}
+.o1 .subs button[aria-pressed="true"]{background:var(--fg);color:var(--c)}
+.o1 .pick.set{background:color-mix(in srgb,currentColor 28%,transparent)}
+.o1 .chipline>.bar{border-left:0;padding-left:0;margin-left:10px}
+.o1 .subs,.o1 .bar{gap:3px}
+.o1 .chipline{gap:3px}
 </style></head>
 <body class="o1 o2 o3 o4 o5 o6">
 <style>
@@ -479,9 +501,10 @@ function hx(c,rs,v){
   const big=MODE==='rowb',item=big?(r=>card(r)):tile,join=big?'\n':'';
   const row=list=>'<div class="hxw"><div class="hx '+(big?'rowb':'row')+'">'+list.map(item).join(join)+'</div><button type="button" class="hxa" data-hxa aria-label="옆으로 더 보기">›</button></div>';
   const subs=(!v.sub&&(c.subs||[]).length)?c.subs:null;
+  if(v.sub)return '<div class="vl">'+rs.map(tile).join('')+'</div>';
   if(!subs)return row(rs);
   let h='';const rest=rs.filter(r=>!subs.includes(r.sub));
-  subs.forEach(x=>{const g=rs.filter(r=>r.sub===x);if(g.length)h+='<h3 class="rh">'+esc(x)+' <i>'+g.length+'</i></h3>'+row(g)});
+  subs.forEach(x=>{const g=rs.filter(r=>r.sub===x);if(g.length)h+='<h3 class="rh">'+esc(x)+' <i>'+g.length+'</i>'+(g.length>3?'<button type="button" class="ra" data-sub="'+esc(x)+'">전체 보기</button>':'')+'</h3>'+row(g)});
   if(rest.length)h+='<h3 class="rh">그 밖 <i>'+rest.length+'</i></h3>'+row(rest);
   return h;
 }

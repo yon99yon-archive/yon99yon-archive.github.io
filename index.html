@@ -63,6 +63,10 @@ body,.tab,.sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 .sca li:first-child{background:color-mix(in srgb,var(--plum) 30%,transparent);font-weight:700}
 .sca.nw{gap:0}
 .sca.nw li,.sca.nw li:first-child{width:auto;min-width:0;padding:3px 0;background:none;font-weight:500}
+.scm{margin:12px 0 0;font:400 13px/1.7 Pretendard,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.scm span{display:block;margin-bottom:2px;font:700 10px/1.6 "Courier Prime",monospace;letter-spacing:.14em;color:var(--ink-2)}
+.scm a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.scm i{font-style:normal;font-size:11.5px;color:var(--ink-2)}
 .sca b{display:inline-block;width:1.9em;font:700 10px/1 "Courier Prime",monospace;color:var(--ink-2)}
 .scs{margin:8px 0 0;font:400 10.5px/1.3 Pretendard,sans-serif;color:var(--ink-2)}
 </style></head>
@@ -407,6 +411,13 @@ function ING(r){const t=(r.inci||{}).text||'';const k=r.id+':'+t.length;if(!INGC
 const hasShow=(r,k)=>k==='provided'?!!r.provided:k==='bought'?!!r.bought:(r.tags||[]).includes(k.slice(2));
 const MODE='row';
 let ORD={};const ord=id=>ORD[id]||(ORD[id]=Math.random());
+function scentNear(r){
+  const A=r.scent.acc.slice(0,5).map(a=>a[0]),out=[];
+  D.reviews.forEach(o=>{if(o.id===r.id||!o.scent||!o.scent.acc)return;const sh=o.scent.acc.slice(0,5).map(a=>a[0]).filter(x=>A.includes(x));if(sh.length>=3)out.push([sh.length,o,sh])});
+  if(!out.length)return '';
+  out.sort((a,b)=>b[0]-a[0]);
+  return '<p class="scm"><span>비슷한 향수</span>'+out.slice(0,3).map(x=>'<a class="at" href="#r-'+esc(x[1].id)+'">'+esc(x[1].name)+'</a> <i>'+esc(x[2].join(' · '))+'</i>').join('<br>')+'</p>';
+}
 function tile(r){
   const t=(r.tags||[]).filter(x=>['강추','추천','애매','불호'].includes(x))[0]||'';
   return '<button type="button" class="tile" data-open="'+esc(r.id)+'"><span class="ti">'+(r.img?'<img src="'+esc(r.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</span>'+(r.brand?'<span class="tb">'+esc(r.brand)+'</span>':'')+'<span class="tn">'+esc(r.name)+'</span>'+'<span class="tr">'+(r.provided?'<span class="tt pvd">제품제공</span>':'')+(r.bought?'<span class="tt bgt">직접구매</span>':'')+(t?'<span class="tt">'+esc(t)+'</span>':'')+'</span></button>';
@@ -474,7 +485,7 @@ function card(r,found){
   if(r.price)h+='<p class="pr"><span>정가</span>'+esc(r.price)+'</p>';
   if(r.comment)h+='<p class="cm">'+rich(r.comment,r.id)+'</p>';
   const sq=r.scent&&r.scent.acc&&r.scent.acc.length?r.scent:null;
-  if(sq)h+='<div class="sc"><p class="sch"><span>향조</span></p><ol class="sca'+(sq.acc.some(a=>+a[1])?'':' nw')+'">'+sq.acc.map((a,i)=>'<li style="--w:'+(+a[1]||100)+'%"><b>'+(i+1)+'</b>'+esc(a[0])+'</li>').join('')+'</ol>'+(sq.src?'<p class="scs">출처 '+esc(sq.src)+'</p>':'')+'</div>';
+  if(sq)h+='<div class="sc"><p class="sch"><span>향조</span>'+esc(sq.note||'')+'</p><ol class="sca'+(sq.acc.some(a=>+a[1])?'':' nw')+'">'+sq.acc.map((a,i)=>'<li style="--w:'+(+a[1]||100)+'%"><b>'+(i+1)+'</b>'+esc(a[0])+'</li>').join('')+'</ol>'+scentNear(r)+(sq.src?'<p class="scs">출처 '+esc(sq.src)+'</p>':'')+'</div>';
   const sm=r.summary!=null?r.summary:(r.meta&&r.meta.text)||'';
   if(sm&&!(sq&&/^향조\s*:/.test(sm)))h+='<p class="meta"><span>특성 · 추천 대상</span>'+rich(sm,r.id)+'</p>';
   if(r.inci&&r.inci.text)h+='<details class="inci"><summary>전성분</summary><p>'+esc(r.inci.text)+'</p></details>';

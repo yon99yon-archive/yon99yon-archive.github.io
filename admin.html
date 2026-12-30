@@ -590,7 +590,7 @@ $('f-imgget').addEventListener('click',()=>pickRemote($('f-imgurl').value.trim()
 const ED={hist:[],mode:'crop',drag:null};
 (function(){
   const d=document.createElement('div');d.id='ed';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','사진 편집');
-  d.innerHTML='<div class="bar"><button type="button" data-m="crop">자르기</button><button type="button" data-m="wand">배경 지우기</button><button type="button" data-m="erase">지우개</button><button type="button" data-m="keep">되살리기</button><button type="button" id="ed-undo">되돌리기</button><button type="button" id="ed-reset">처음으로</button><button type="button" id="ed-cancel">취소</button><button type="button" class="go" id="ed-ok">사용</button></div><div class="bar"><label>붓 크기<input type="range" id="ed-size" min="4" max="120" value="36"></label><label>지우는 범위<input type="range" id="ed-tol" min="4" max="120" value="32"></label></div><p class="tip" id="ed-tip"></p><div class="stage"><div class="edw"><canvas id="ed-c"></canvas><canvas id="ed-o"></canvas></div></div>';
+  d.innerHTML='<div class="bar"><button type="button" id="ed-auto" class="go" style="margin-left:0">자동 누끼</button><button type="button" data-m="crop">자르기</button><button type="button" data-m="wand">배경 지우기</button><button type="button" data-m="erase">지우개</button><button type="button" data-m="keep">되살리기</button><button type="button" id="ed-undo">되돌리기</button><button type="button" id="ed-reset">처음으로</button><button type="button" id="ed-cancel">취소</button><button type="button" class="go" id="ed-ok">사용</button></div><div class="bar"><label>붓 크기<input type="range" id="ed-size" min="4" max="120" value="36"></label><label>지우는 범위<input type="range" id="ed-tol" min="4" max="120" value="32"></label></div><p class="tip" id="ed-tip"></p><div class="stage"><div class="edw"><canvas id="ed-c"></canvas><canvas id="ed-o"></canvas></div></div>';
   ($('adm')||document.body).appendChild(d);
 })();
 const edC=$('ed-c'),edO=$('ed-o'),edX=edC.getContext('2d',{willReadFrequently:true}),edOX=edO.getContext('2d');
@@ -649,6 +649,21 @@ $('ed').querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>e
 $('ed-undo').addEventListener('click',()=>{const s=ED.hist.pop();if(s)edPut(s);$('ed-undo').disabled=!ED.hist.length});
 $('ed-reset').addEventListener('click',()=>{edSnap();edC.width=ED.orig.width;edC.height=ED.orig.height;edX.drawImage(ED.orig,0,0);ED.ox=0;ED.oy=0;edFit()});
 $('ed-cancel').addEventListener('click',()=>{$('ed').hidden=true});
+/* 자동 누끼: 브라우저 안에서 도는 배경 제거 모델(@imgly/background-removal). 사진은 밖으로 보내지 않음 */
+async function edAuto(){
+  if(ED.busy)return;ED.busy=true;const tip=$('ed-tip'),btn=$('ed-auto');btn.disabled=true;
+  tip.textContent='자동 누끼 준비 중… 처음 한 번은 모델(약 80MB)을 받느라 1~2분 걸림';
+  try{
+    if(!ED.rb){const m=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');ED.rb=m.removeBackground||m.default;if(typeof ED.rb!=='function')throw new Error('도구를 못 불러옴')}
+    const blob=await new Promise(r=>edC.toBlob(r,'image/png'));
+    const out=await ED.rb(blob,{progress:(k,c,t)=>{tip.textContent='자동 누끼: '+(/fetch/.test(k)?'모델 받는 중 ':'계산 중 ')+(t?Math.round(c*100/t)+'%':'')}});
+    const u=URL.createObjectURL(out),im=await loadImg(u);
+    edSnap();edX.clearRect(0,0,edC.width,edC.height);edX.drawImage(im,0,0,edC.width,edC.height);URL.revokeObjectURL(u);
+    tip.textContent='자동 누끼 끝. 덜 지워진 곳은 지우개로, 잘못 지워진 곳은 되살리기로 손보기';
+  }catch(e){tip.textContent='자동 누끼 실패: '+((e&&e.message)||e)+'. 배경 지우기와 지우개로 직접 하기'}
+  ED.busy=false;btn.disabled=false;
+}
+$('ed-auto').addEventListener('click',edAuto);
 addEventListener('resize',()=>{if(!$('ed').hidden)edFit()});
 function edResult(){
   const w=edC.width,h=edC.height,a=edX.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1,clear=0;

@@ -591,14 +591,15 @@ addEventListener('archive-reload',boot);boot();
 html{background:#34102B;overscroll-behavior:none}
 html.home,html.home body{overflow:hidden;height:100%}
 body::before{background:#34102B url(img/bg0.jpg) center top/cover no-repeat}
+@media (min-aspect-ratio:1/1){body::before{background-image:url(img/bg0w.jpg)}}
 header{padding:0 16px 4px}
-header h1{margin:clamp(28px,calc(21.5svh - 44px),220px) 0 0;font-size:0;line-height:0;filter:drop-shadow(0 2px 12px rgba(20,6,24,.35))}
-header h1 img{display:block;width:min(84vw,560px);height:auto}
+header h1{margin:clamp(24px,min(calc(21.5svh - 44px),calc(55svh - 266px)),220px) 0 0;font-size:0;line-height:0;filter:drop-shadow(0 2px 12px rgba(20,6,24,.35))}
+header h1 img{display:block;width:min(84vw,max(560px,34vw));height:auto}
 header h1 a{display:block;-webkit-tap-highlight-color:transparent}
 header h1 a:focus-visible{outline:2px solid #fff;outline-offset:6px}
-header p{margin-top:clamp(10px,calc(9svh - 36px),64px);font:500 10.5px/1 Pretendard,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+header p{margin-top:clamp(18px,3.4svh,44px);font:500 clamp(10.5px,calc(.5vw + 8.5px),13.5px)/1 Pretendard,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 header p,header p a,.find button,.find #qr{color:#fff}
-.find{margin-top:0}
+.find{margin-top:clamp(6px,1.5svh,18px)}
 .find input{color:#fff;border-bottom-color:#fff}
 .find input::placeholder{color:rgba(255,255,255,.75)}
 .find button:focus-visible{outline-color:#fff}

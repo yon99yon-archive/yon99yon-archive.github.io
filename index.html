@@ -73,7 +73,7 @@ body,.tab,.sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 /* 디자인: 칩 한 줄 · 사진 중심 카드 · 기울기 · 진행선 · 펼쳐짐 · 막대 */
 /* 1 칩 */
 .chipline{display:contents}
-.o1 .chipline{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -18px 14px;padding:2px 18px}
+.o1 .chipline{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;margin:-6px -18px 8px;padding:8px 18px}
 .o1 .chipline::-webkit-scrollbar{display:none}
 .o1 .chipline>.subs,.o1 .chipline>.bar{flex:0 0 auto;flex-wrap:nowrap;margin:0}
 .o1 .chipline>.bar{padding-left:10px;margin-left:4px;border-left:1px solid color-mix(in srgb,currentColor 30%,transparent)}
@@ -762,7 +762,7 @@ function openCard(r){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const w=e.target,x=w.firstElementChild;io.unobserve(w);
     if(x.scrollWidth<=x.clientWidth+4){w.classList.add('end');return}
     w.classList.add('hint');
-    if(!nudged&&!calm){nudged=true;setTimeout(()=>{if(x.scrollLeft<30&&x.animate)x.animate([{transform:'translateX(0)'},{transform:'translateX(-72px)',offset:.45},{transform:'translateX(0)'}],{duration:1000,easing:'ease-in-out'})},350)}
+    if(!nudged&&!calm){nudged=true;setTimeout(()=>{if(x.scrollLeft<30&&x.animate)x.animate([{transform:'translateX(0)'},{transform:'translateX(-36px)',offset:.45},{transform:'translateX(0)'}],{duration:1000,easing:'ease-in-out'})},350)}
   }),{threshold:.55});
   function wire(){st.querySelectorAll('.hxw').forEach(w=>{if(w._w)return;w._w=1;const x=w.firstElementChild;
     x.addEventListener('scroll',()=>{w.classList.toggle('end',x.scrollLeft+x.clientWidth>=x.scrollWidth-8)},{passive:true});io.observe(w)})}

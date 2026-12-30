@@ -150,6 +150,19 @@ body .card.np .src span{color:inherit;opacity:.82}
 body .card .src .pv{background:none;color:var(--plum);font-weight:700}
 body .card.np .src .pv{background:none;color:inherit;opacity:1;font-weight:700}
 body .card .src span+span::before{content:"·";margin:0 5px;font-weight:400;opacity:.7}
+/* 글 창: 파일철에서 꺼낸 종이 */
+#pm .pmc{padding:0;border-radius:0;background:transparent}
+#pm .pmh{align-items:flex-end;margin:0;padding:0 4px 0 14px}
+#pm .pmk{display:inline-flex;align-items:baseline;gap:4px;margin-right:auto;padding:13px 24px 11px;border-radius:12px 12px 0 0;background-color:var(--c);color:var(--fg);font:600 15px/1.1 Pretendard,sans-serif;background-image:url(img/paper.jpg);background-size:1100px auto;background-blend-mode:overlay}
+#pm .pmk i{color:inherit;opacity:.75}
+#pm .pmh .pmn,#pm .pmh .pmx{color:#fff}
+#pm .pmb{position:relative;border-top:9px solid var(--c);background-color:var(--paper);background-image:url(img/paper.jpg);background-size:900px auto;background-blend-mode:overlay;padding:22px 14px 30px;min-height:62svh}
+#pm .card,#pm .card .tx{position:static;background:none}
+#pm .card::before{display:none}
+#pm .cp,#pm .card.np .cp{position:absolute;top:-31px;right:26px;width:34px;height:56px;opacity:1;color:#77717f;transform:rotate(-38deg);filter:drop-shadow(0 1px 1px rgba(30,10,34,.35))}
+#pm .cp svg{width:34px;height:44px;stroke-width:1.7}
+#pm .cp.ok{color:var(--plum)}
+#pm .cp.ok::after{right:34px;top:30px;transform:rotate(38deg);transform-origin:100% 50%}
 /* 칩 → 각진 색인 라벨 */
 .o1 .subs button,.o1 .pick{border:0;border-radius:0;background:color-mix(in srgb,currentColor 13%,transparent);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);padding:8px 15px 7px}
 .o1 .subs button[aria-pressed="true"]{background:var(--fg);color:var(--c)}
@@ -789,7 +802,9 @@ addEventListener('resize',function(){setTimeout(lock,60)});addEventListener('loa
 let PMX={list:[],i:0};
 function pmPaint(r){
   const c=document.getElementById('pm').firstElementChild,cat=D.categories.find(x=>x.id===r.cat)||{},n=PMX.list.length;
-  c.innerHTML='<div class="pmh"><span class="pmk">'+esc(r.sub||cat.name||'')+(n>1?' <i>'+(PMX.i+1)+'/'+n+'</i>':'')+'</span>'+(n>1?'<button type="button" class="pmn" data-nav="-1" aria-label="이전 글"'+(PMX.i?'':' disabled')+'>‹</button><button type="button" class="pmn" data-nav="1" aria-label="다음 글"'+(PMX.i<n-1?'':' disabled')+'>›</button>':'')+'<button type="button" class="pmx" aria-label="닫기">×</button></div>'+card(r).replace(' id="r-',' data-rid="r-');
+  c.innerHTML='<div class="pmh"><span class="pmk">'+esc(r.sub||cat.name||'')+(n>1?' <i>'+(PMX.i+1)+'/'+n+'</i>':'')+'</span>'+(n>1?'<button type="button" class="pmn" data-nav="-1" aria-label="이전 글"'+(PMX.i?'':' disabled')+'>‹</button><button type="button" class="pmn" data-nav="1" aria-label="다음 글"'+(PMX.i<n-1?'':' disabled')+'>›</button>':'')+'<button type="button" class="pmx" aria-label="닫기">×</button></div><div class="pmb">'+card(r).replace(' id="r-',' data-rid="r-')+'</div>';
+  const pm=c.parentNode;pm.style.setProperty('--c',cat.c||'#FCFBF8');pm.style.setProperty('--fg',cat.fg||'#2A1030');
+  const cs=c.querySelector('.cp svg');if(cs)cs.outerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>';
   c.setAttribute('aria-label',r.name);c.scrollTop=0;
 }
 function pmNav(d){

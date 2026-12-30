@@ -179,7 +179,7 @@ body .card{--dim:var(--ink-2)}
 @media (min-width:700px){#pm{align-items:center}#pm .pmc{width:min(92vw,540px);max-height:90svh}#pm .pmb{min-height:0}}
 /* 제품제공 표시 크기, 분류 줄 오른쪽 안내 */
 .o2 .tt{font-size:12px}
-.o1 .chipline.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
+.o1 .chipline.chm{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
 #pm .pmc:focus{outline:0}
 /* 칩 → 각진 색인 라벨 */
 .o1 .subs button,.o1 .pick{border:0;border-radius:0;background:color-mix(in srgb,currentColor 13%,transparent);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);padding:8px 15px 7px}
@@ -890,7 +890,7 @@ function openCard(r,t){
 (function(){
   const B=document.body,st=document.getElementById('stack'),on=n=>true;
   /* 3·4: 줄마다 속도와 진행 */
-  function wire(){st.querySelectorAll('.chipline').forEach(c=>{if(c._m)return;c._m=1;const u=()=>c.classList.toggle('more',c.scrollLeft+c.clientWidth<c.scrollWidth-6);c.addEventListener('scroll',u,{passive:true});requestAnimationFrame(u)});
+  function wire(){st.querySelectorAll('.chipline').forEach(c=>{if(c._m)return;c._m=1;const u=()=>c.classList.toggle('chm',c.scrollLeft+c.clientWidth<c.scrollWidth-6);c.addEventListener('scroll',u,{passive:true});requestAnimationFrame(u)});
     st.querySelectorAll('.in>.subs').forEach(sb=>{const br=sb.nextElementSibling;if(!br||!br.classList.contains('bar'))return;const w=document.createElement('div');w.className='chipline';sb.before(w);w.append(sb,br)});
     st.querySelectorAll('.hxw').forEach(w=>{if(w._p)return;w._p=1;const x=w.firstElementChild,p=document.createElement('div');p.className='hxp';p.innerHTML='<i></i>';w.appendChild(p);
     let last=x.scrollLeft,t=0;

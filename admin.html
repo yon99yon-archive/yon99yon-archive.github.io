@@ -308,7 +308,7 @@ async function shareCard(src){
   x.save();x.shadowColor='rgba(20,6,24,.45)';x.shadowBlur=44;x.shadowOffsetY=10;x.fillStyle='#FCFBF8';rr(70,75,480,480,26);x.fill();x.restore();
   const k=Math.min(420/ph.naturalWidth,420/ph.naturalHeight),w=ph.naturalWidth*k,h=ph.naturalHeight*k;
   x.imageSmoothingQuality='high';x.drawImage(ph,70+(480-w)/2,75+(480-h)/2,w,h);
-  const lh=330,lw=lh*lg.naturalWidth/lg.naturalHeight;
+  const lh=215,lw=lh*lg.naturalWidth/lg.naturalHeight;
   x.save();x.shadowColor='rgba(20,6,24,.4)';x.shadowBlur=20;x.shadowOffsetY=4;x.drawImage(lg,600+(540-lw)/2,(630-lh)/2,lw,lh);x.restore();
   return c.toDataURL('image/jpeg',.86).split(',')[1];
 }

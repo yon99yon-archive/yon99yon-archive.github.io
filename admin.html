@@ -290,11 +290,43 @@ function move(r,d){
   setDirty(true);renderList();
 }
 const localImg=p=>/^img\//.test(p||'');
+/* 공유 카드: 제품별 공유 페이지(p/아이디.html)와 카드 이미지(og/아이디.jpg) */
+const SITE_URL='https://yon99yon-archive.github.io/';
+const escA=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function sharePage(r,hasCard){
+  const t=[r.brand,r.name].filter(Boolean).join(' ')||'YONchive';
+  let d=(r.comment||'').replace(/==|\*\*/g,'').split(/\s+/).join(' ').trim();if(d.length>110)d=d.slice(0,110)+'…';
+  const img=SITE_URL+(hasCard?'og/'+r.id+'.jpg':'og/main.jpg'),to='../#r-'+r.id;
+  return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8">\n<title>'+escA(t)+' · YONchive</title>\n<meta name="description" content="'+escA(d)+'">\n<meta property="og:type" content="article">\n<meta property="og:site_name" content="YONchive">\n<meta property="og:title" content="'+escA(t)+'">\n<meta property="og:description" content="'+escA(d||'@yon99yon의 리뷰')+'">\n<meta property="og:url" content="'+SITE_URL+'p/'+escA(r.id)+'">\n<meta property="og:image" content="'+img+'">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:site" content="@yon99yon">\n<meta name="twitter:image" content="'+img+'">\n<meta http-equiv="refresh" content="0;url='+escA(to)+'">\n<script>location.replace('+JSON.stringify(to)+')<\/script>\n</head><body><a href="'+escA(to)+'">'+escA(t)+'</a></body></html>\n';
+}
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('이미지 못 읽음: '+src));i.src=src});
+async function shareCard(src){
+  const [bg,lg,ph]=await Promise.all([loadImg('og/bg.jpg'),loadImg('img/logo2.png'),loadImg(src)]);
+  const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
+  x.drawImage(bg,0,0,1200,630);
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  x.save();x.shadowColor='rgba(20,6,24,.45)';x.shadowBlur=44;x.shadowOffsetY=10;x.fillStyle='#FCFBF8';rr(70,75,480,480,26);x.fill();x.restore();
+  const k=Math.min(420/ph.naturalWidth,420/ph.naturalHeight),w=ph.naturalWidth*k,h=ph.naturalHeight*k;
+  x.imageSmoothingQuality='high';x.drawImage(ph,70+(480-w)/2,75+(480-h)/2,w,h);
+  const lh=330,lw=lh*lg.naturalWidth/lg.naturalHeight;
+  x.save();x.shadowColor='rgba(20,6,24,.4)';x.shadowBlur=20;x.shadowOffsetY=4;x.drawImage(lg,600+(540-lw)/2,(630-lh)/2,lw,lh);x.restore();
+  return c.toDataURL('image/jpeg',.86).split(',')[1];
+}
+async function shareFiles(r,newImgB64){
+  let has=false;const cp='og/'+r.id+'.jpg';
+  try{
+    const src=newImgB64?'data:image/jpeg;base64,'+newImgB64:(localImg(r.img)?r.img:'');
+    if(src){const b=await shareCard(src);await putFile(cp,b,'공유 카드: '+r.name,await shaOf(cp));has=true}
+    else await delFile(cp).catch(()=>{});
+  }catch(e){has=!!(await shaOf(cp).catch(()=>null))}
+  const pp='p/'+r.id+'.html';await putFile(pp,b64enc(sharePage(r,has)),'공유 페이지: '+r.name,await shaOf(pp));
+}
 async function removeReview(r){
   if(!await ask('"'+r.name+'" 리뷰를 삭제할까요? 되돌릴 수 없습니다.'))return;
   run('삭제 중…',async()=>{
     data.reviews=data.reviews.filter(x=>x!==r);
     await saveData('삭제: '+r.name);renderAll();
+    await delFile('p/'+r.id+'.html').catch(()=>{});await delFile('og/'+r.id+'.jpg').catch(()=>{});
     if(localImg(r.img)&&!data.reviews.some(x=>x.img===r.img))await delFile(r.img).catch(()=>{});
   });
 }
@@ -365,6 +397,7 @@ $('f-save').addEventListener('click',()=>{
     if(!old)r.created=new Date().toISOString();
     if(!old){if($('f-pos').value==='start'){const i=data.reviews.findIndex(x=>x.cat===r.cat);if(i<0)data.reviews.push(r);else data.reviews.splice(i,0,r)}else data.reviews.push(r)}
     await saveData((old?'수정: ':'추가: ')+name);
+    await shareFiles(r,F.newImg).catch(()=>say('리뷰는 저장됨. 공유 카드 만들기는 실패',true));
     F.newImg=null;clearDraft();renderAll();view('list');
     if(before!==img&&localImg(before)&&!data.reviews.some(x=>x.img===before))await delFile(before).catch(()=>{});
   });

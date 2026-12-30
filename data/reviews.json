@@ -1080,19 +1080,24 @@
    "label": "클렌징 · BIODERMA",
    "brand": "BIODERMA",
    "name": "바이오더마 세비엄 젤 무쌍",
-   "url": "https://naosmall.kr/product/detail.html?product_no=1425",
-   "img": "img/p005.jpg",
-   "comment": "기본 젤클렌저. 거품은 잘 안 남. 예민할 땐 바디워시로도. 액티프는 바하 때문에 겨울엔 건조",
+   "url": "https://naosmall.kr/product/detail.html?product_no=1401",
+   "img": "img/p005-myae41ux.png",
+   "comment": "기본 젤클렌저. 거품은 잘 안 남. 예민할 땐 바디워시로도 사용함. 그냥 돌고 돌아 기본 클렌저로 오게 됨... 액티프 안 쓰고 싶을 때 건조 계절 데일리 저녁 클렌저. 펌프 바뀐 거 안 새고 좋음.",
    "inci": {
     "text": "정제수, 소듐코코암포아세테이트, 소듐라우레스설페이트, 메틸프로판다이올, 다이소듐이디티에이, 소듐클로라이드, 락틱애씨드, 징크설페이트, 카퍼설페이트, 향료, 포타슘솔베이트, 자일리톨, 프룩토올리고사카라이드, 만니톨, 람노오스, 프로필렌글라이콜, 소듐하이드록사이드, 은행나무잎추출물"
    },
-   "summary": "",
+   "summary": "자일리톨·프룩토올리고사카라이드 중심 보습. 각질 케어(AHA) 보조. 유분 없는 수분 제형. 향료 포함. 수분 부족, 각질·결 추천.",
    "tags": [
-    "추천"
+    "강추",
+    "정착",
+    "재구매"
    ],
-   "price": "20,000원",
+   "price": "400ml 33,500원",
    "created": "2026-12-28T16:00:04Z",
-   "bought": true
+   "bought": true,
+   "showDate": false,
+   "provided": true,
+   "updated": "2026-12-30T17:09:37.328Z"
   },
   {
    "id": "p006",

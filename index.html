@@ -54,6 +54,12 @@ body,.tab,.sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 #pm[hidden]{display:none}
 #pm .pmc{width:min(100%,460px);max-height:88svh;overflow:auto;overscroll-behavior:contain;padding:14px 14px 28px;background:var(--paper);border-radius:14px 14px 0 0}
 #pm .card{transform:none;box-shadow:none;background:transparent}
+.pmh{display:flex;align-items:center;gap:0;margin:0 0 4px}
+.pmk{margin-right:auto;padding-left:4px;font:600 14px/1.2 Pretendard,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.pmk i{margin-left:5px;font:700 11px/1 "Courier Prime",monospace;font-style:normal;letter-spacing:.08em;color:var(--ink-2)}
+.pmn{width:40px;height:44px;border:0;background:transparent;font:400 24px/1 Pretendard,sans-serif;color:var(--ink);cursor:pointer;padding:0 0 3px}
+.pmn:disabled{opacity:.22;cursor:default}
+#pm .pmh .pmx{margin:0}
 #pm .pmx{display:block;margin:0 0 6px auto;width:44px;height:44px;border:0;background:transparent;font:400 24px/1 Pretendard,sans-serif;color:var(--ink);cursor:pointer}
 .sc{margin:12px 0 0;padding:11px 12px 10px;border:1px solid var(--line);background:rgba(255,255,255,.5)}
 .sch{margin:0 0 9px;font:600 14px/1.3 Pretendard,sans-serif;letter-spacing:-.02em;color:var(--ink)}
@@ -604,7 +610,7 @@ function goReview(id){
   const f=document.getElementById(r.cat),q=()=>f&&[...f.querySelectorAll('[data-open]')].find(x=>x.dataset.open===id);
   if(!q()){VIEW[r.cat]=null;refresh(r.cat)}
   const el=q();if(el){const x=el.closest('.hx');let rc=el.getBoundingClientRect();if(x){x.scrollLeft+=rc.left-x.getBoundingClientRect().left-(x.clientWidth-rc.width)/2;rc=el.getBoundingClientRect()}scrollTo(0,scrollY+rc.top-(innerHeight-rc.height)/2)}
-  openCard(r);
+  openCard(r,el);
   return true;
 }
 const onStack=e=>{
@@ -779,12 +785,29 @@ document.getElementById('home').addEventListener('click',function(e){e.preventDe
 new MutationObserver(function(){requestAnimationFrame(lock)}).observe(st,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
 addEventListener('resize',function(){setTimeout(lock,60)});addEventListener('load',function(){setTimeout(lock,60)});setTimeout(lock,400)})();
 </script><script>
-function openCard(r){
-  const st=document.getElementById('stack');let pm=document.getElementById('pm');
+let PMX={list:[],i:0};
+function pmPaint(r){
+  const c=document.getElementById('pm').firstElementChild,cat=D.categories.find(x=>x.id===r.cat)||{},n=PMX.list.length;
+  c.innerHTML='<div class="pmh"><span class="pmk">'+esc(r.sub||cat.name||'')+(n>1?' <i>'+(PMX.i+1)+'/'+n+'</i>':'')+'</span>'+(n>1?'<button type="button" class="pmn" data-nav="-1" aria-label="이전 글"'+(PMX.i?'':' disabled')+'>‹</button><button type="button" class="pmn" data-nav="1" aria-label="다음 글"'+(PMX.i<n-1?'':' disabled')+'>›</button>':'')+'<button type="button" class="pmx" aria-label="닫기">×</button></div>'+card(r).replace(' id="r-',' data-rid="r-');
+  c.setAttribute('aria-label',r.name);c.scrollTop=0;
+}
+function pmNav(d){
+  const j=PMX.i+d;if(j<0||j>=PMX.list.length)return;
+  const r=D.reviews.find(x=>x.id===PMX.list[j]);if(!r)return;
+  PMX.i=j;pmPaint(r);try{history.replaceState(null,'','#r-'+r.id)}catch(e){}
+  const c=document.getElementById('pm').firstElementChild;if(c.animate)c.animate([{transform:'translateX('+(d*48)+'px)',opacity:.25},{transform:'none',opacity:1}],{duration:230,easing:'ease-out'});
+}
+function openCard(r,t){
+  let pm=document.getElementById('pm');
   if(!pm||!pm.isConnected){pm=document.createElement('div');pm.id='pm';pm.innerHTML='<div class="pmc" role="dialog" aria-modal="true"></div>';document.body.appendChild(pm);
-    pm.addEventListener('click',e=>{if(e.target===pm||e.target.closest('.pmx')){pm.hidden=true;return}onStack(e)})}
-  pm.firstElementChild.innerHTML='<button type="button" class="pmx" aria-label="닫기">×</button>'+card(r).replace(' id="r-',' data-rid="r-');
-  pm.firstElementChild.setAttribute('aria-label',r.name);pm.hidden=false;pm.firstElementChild.scrollTop=0;
+    pm.addEventListener('click',e=>{if(e.target===pm||e.target.closest('.pmx')){pm.hidden=true;return}const nv=e.target.closest('[data-nav]');if(nv){pmNav(+nv.dataset.nav);return}onStack(e)});
+    let sx=0,sy=0,on=false;const c=pm.firstElementChild;
+    c.addEventListener('touchstart',e=>{on=e.touches.length===1;if(on){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+    c.addEventListener('touchend',e=>{if(!on)return;on=false;const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)pmNav(dx<0?1:-1)},{passive:true});
+    addEventListener('keydown',e=>{if(pm.hidden)return;if(e.key==='ArrowRight')pmNav(1);else if(e.key==='ArrowLeft')pmNav(-1)})}
+  const box=t&&t.closest?t.closest('.hx,.vl'):null;
+  PMX.list=box?[...box.querySelectorAll('[data-open]')].map(x=>x.dataset.open):[r.id];PMX.i=Math.max(0,PMX.list.indexOf(r.id));
+  pmPaint(r);pm.hidden=false;
 }
 (function(){
   const st=document.getElementById('stack');
@@ -802,7 +825,7 @@ function openCard(r){
     const ha=e.target.closest('[data-hxa]');
     if(ha){const x=ha.previousElementSibling;x.scrollBy({left:Math.max(160,x.clientWidth*.8),behavior:'smooth'});return}
     const t=e.target.closest('[data-open]');
-    if(t){const r=D.reviews.find(z=>z.id===t.dataset.open);if(r){openCard(r);try{history.replaceState(null,'','#r-'+r.id)}catch(x){}}return}
+    if(t){const r=D.reviews.find(z=>z.id===t.dataset.open);if(r){openCard(r,t);try{history.replaceState(null,'','#r-'+r.id)}catch(x){}}return}
     const tab=e.target.closest('.tab');if(tab){ORD={};nudged=false;setTimeout(redo,0)}
   },true);
   addEventListener('keydown',e=>{const pm=document.getElementById('pm');if(e.key==='Escape'&&pm&&!pm.hidden)pm.hidden=true});
@@ -824,7 +847,7 @@ function openCard(r){
   let from=null;
   document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-open]');from=t?t.getBoundingClientRect():null},true);
   const oc=openCard;
-  openCard=function(r){oc(r);const pm=document.getElementById('pm'),c=pm.firstElementChild;
+  openCard=function(r,t){oc(r,t);const pm=document.getElementById('pm'),c=pm.firstElementChild;
     if(!on(5)||!from||!c.animate){from=null;return}
     const to=c.getBoundingClientRect(),sx=from.width/to.width,sy=from.height/to.height;
     c.style.transformOrigin='0 0';

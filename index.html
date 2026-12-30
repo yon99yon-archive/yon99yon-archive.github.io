@@ -756,6 +756,7 @@ addEventListener('archive-reload',boot);boot();
 /* YONchive 첫 화면 */
 html{background:#34102B;overscroll-behavior:none}
 html.home,html.home body{overflow:hidden;height:100%}
+.tab{transform:translateX(calc(var(--x) * -1))}
 body::before{background:#34102B url(img/bg0.jpg) center top/cover no-repeat}
 @media (min-aspect-ratio:1/1){body::before{background-image:url(img/bg0w.jpg)}}
 header{padding:0 16px 4px}

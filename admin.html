@@ -148,6 +148,12 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 <label for="f-summary">특성 · 추천 대상 <small>140자 이내. 위 버튼이 초안을 채움. 직접 수정</small></label>
 <textarea id="f-summary" maxlength="140" style="min-height:120px"></textarea>
 <p class="note" id="f-count">0/140</p>
+<div id="f-scentbox" hidden>
+<label for="f-scent">향조 <small>프래그런티카 main accords 캡처를 올리면 읽어서 채움. 한 줄에 이름과 길이. 직접 수정</small></label>
+<div class="row" style="margin-bottom:6px"><button type="button" id="f-scentbtn">캡처 올리기</button><input type="file" id="f-scentfile" accept="image/*" hidden></div>
+<textarea id="f-scent" style="min-height:150px" placeholder="로즈 100&#10;시트러스 94"></textarea>
+<p class="note" id="f-scentnote">캡처는 저장되지 않음. 공개 카드에는 막대만 보임</p>
+</div>
 </details>
 <details class="sec" id="sec-etc">
 <summary>라벨 · 브랜드 · 상태 · 그 밖</summary>
@@ -373,7 +379,7 @@ const FIELDS={name:'f-name',url:'f-url',label:'f-label',comment:'f-comment',grou
 function fillCats(sel){$('f-cat').replaceChildren(...data.categories.map(c=>h('option',{value:c.id,text:c.name})));if(sel&&catOf(sel))$('f-cat').value=sel;fillGroups()}
 const TAGS=['강추','추천','애매','불호','정착','재구매','단종','비추'];
 TAGS.forEach((t,i)=>$('f-tags').append(h('label',{class:'chk',for:'f-t'+i,style:'margin-top:0'},h('input',{type:'checkbox',id:'f-t'+i}),' '+t)));
-function fillGroups(){const c=catOf($('f-cat').value);const sb=$('f-sub'),keep=sb.value;sb.replaceChildren(h('option',{value:'',text:'없음'}),...((c&&c.subs)||[]).map(x=>h('option',{value:x,text:x})));sb.value=[...sb.options].some(o=>o.value===keep)?keep:'';$('f-groups').replaceChildren(...(c?c.groups:[]).map(g=>h('option',{value:g.name})))}
+function fillGroups(){const c=catOf($('f-cat').value);$('f-scentbox').hidden=$('f-cat').value!=='perfume';const sb=$('f-sub'),keep=sb.value;sb.replaceChildren(h('option',{value:'',text:'없음'}),...((c&&c.subs)||[]).map(x=>h('option',{value:x,text:x})));sb.value=[...sb.options].some(o=>o.value===keep)?keep:'';$('f-groups').replaceChildren(...(c?c.groups:[]).map(g=>h('option',{value:g.name})))}
 $('f-cat').addEventListener('change',fillGroups);
 function linkBtn(hot){
   const u=$('f-url').value.trim(),ok=/^https?:\/\//i.test(u);
@@ -389,17 +395,17 @@ function openForm(id){
   $('f-title').textContent=id?'수정: '+r.name:'글쓰기';
   fillCats(r.cat);
   for(const k in FIELDS)$(FIELDS[k]).value=r[k]||'';
-  $('f-inci').value=(r.inci||{}).text||'';$('f-summary').value=r.summary||'';count();
+  $('f-inci').value=(r.inci||{}).text||'';$('f-summary').value=r.summary||'';count();$('f-scent').value=scentText(r.scent);$('f-scentfile').value='';
   $('f-imgurl').value='';$('f-pos').value='end';
   $('f-sub').value=[...$('f-sub').options].some(o=>o.value===(r.sub||''))?(r.sub||''):'';$('f-brand').value=r.brand||'';$('f-price').value=r.price||'';TAGS.forEach((t,i)=>$('f-t'+i).checked=(r.tags||[]).includes(t));$('f-brands').replaceChildren(...[...new Set(data.reviews.map(x=>x.brand).filter(Boolean))].sort().map(b=>h('option',{value:b})));$('f-date').checked=!!r.showDate;$('f-provided').checked=!!r.provided;$('f-bought').checked=!!r.bought;$('f-last').textContent=r.updated?'마지막 수정 '+new Date(r.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'저장하면 그 시각이 수정일시로 기록됨';
   $('f-pos').hidden=$('f-poslabel').hidden=!!id;
   F={img:r.img||'',newImg:null,ext:'jpg'};setPreview(F.img);linkBtn(false);
   $('f-incisrc').hidden=true;$('f-res').replaceChildren();$('f-cands').replaceChildren();$('f-ac').replaceChildren();
-  $('sec-link').open=true;$('sec-inci').open=!!((r.inci||{}).text||r.summary);$('sec-etc').open=false;$('f-draft').hidden=true;
+  $('sec-link').open=true;$('sec-inci').open=!!((r.inci||{}).text||r.summary||(r.scent&&r.cat==='perfume'));$('sec-etc').open=false;$('f-draft').hidden=true;
   const dr=readDraft();if(dr&&dr.id===(id||''))applyDraft(dr);
   view('form');
 }
-const DK='review-archive-draft',DF=['f-cat','f-sub','f-name','f-url','f-comment','f-price','f-label','f-brand','f-group','f-inci','f-summary'],DC=['f-provided','f-bought','f-date','f-t0','f-t1','f-t2','f-t3','f-t4','f-t5','f-t6','f-t7'];
+const DK='review-archive-draft',DF=['f-cat','f-sub','f-name','f-url','f-comment','f-price','f-label','f-brand','f-group','f-inci','f-summary','f-scent'],DC=['f-provided','f-bought','f-date','f-t0','f-t1','f-t2','f-t3','f-t4','f-t5','f-t6','f-t7'];
 function readDraft(){try{return JSON.parse(localStorage.getItem(DK)||'null')}catch(e){return null}}
 function clearDraft(){try{localStorage.removeItem(DK)}catch(e){}$('f-draft').hidden=true}
 function saveDraft(){const v={};DF.forEach(i=>v[i]=$(i).value);DC.forEach(i=>v[i]=$(i).checked);try{localStorage.setItem(DK,JSON.stringify({id:editing||'',v:v}))}catch(e){}}
@@ -427,6 +433,7 @@ $('f-save').addEventListener('click',()=>{
     if(F.newImg){img='img/'+r.id+'-'+Date.now().toString(36)+'.'+(F.ext||'jpg');await putFile(img,F.newImg,'사진: '+name)}
     Object.assign(r,{cat:$('f-cat').value,group:$('f-group').value.trim(),label:$('f-label').value.trim(),name:name,url:url,img:img,comment:$('f-comment').value.trim(),
       inci:{text:$('f-inci').value.trim()},summary:$('f-summary').value.trim().slice(0,140),sub:$('f-sub').value,brand:$('f-brand').value.trim(),price:$('f-price').value.trim(),tags:TAGS.filter((t,i)=>$('f-t'+i).checked),showDate:$('f-date').checked,provided:$('f-provided').checked,bought:$('f-bought').checked,updated:new Date().toISOString()});
+    const sc=scentParse($('f-scent').value);if(r.cat==='perfume'&&sc.length)r.scent={acc:sc,src:'프래그런티카 메인 어코드'};else delete r.scent;
     const c=catOf(r.cat);
     if(r.group&&c&&!c.groups.some(g=>g.name===r.group))c.groups.push({name:r.group,intro:''});
     if(!old)r.created=new Date().toISOString();
@@ -764,6 +771,57 @@ function summarize(text){
   for(const o of tries){const s=build(o);if(s.length<=140)return s}
   return build(tries[5]).slice(0,140);
 }
+/* ---------- 향조: 프래그런티카 main accords 캡처 읽기 ---------- */
+const ACC={rose:'로즈',citrus:'시트러스',floral:'플로럴','white floral':'화이트 플로럴','yellow floral':'옐로 플로럴',tuberose:'튜베로즈',iris:'아이리스',violet:'바이올렛',lavender:'라벤더',woody:'우디',earthy:'얼씨',mossy:'모시',patchouli:'패출리',fruity:'프루티',fresh:'프레시','fresh spicy':'프레시 스파이시','warm spicy':'웜 스파이시','soft spicy':'소프트 스파이시',sweet:'스위트',powdery:'파우더리',musky:'머스키',amber:'앰버',vanilla:'바닐라',green:'그린',aromatic:'아로마틱',herbal:'허벌',tropical:'트로피컬',aquatic:'아쿠아틱',marine:'마린',ozonic:'오조닉',aldehydic:'알데하이드',animalic:'애니멀릭',leather:'레더',smoky:'스모키',balsamic:'발사믹',oud:'오우드',tobacco:'타바코',coffee:'커피',cacao:'카카오',chocolate:'초콜릿',caramel:'캐러멜',honey:'허니',almond:'아몬드',nutty:'너티',coconut:'코코넛',cherry:'체리',lactonic:'락토닉',milky:'밀키',creamy:'크리미',soapy:'소피',metallic:'메탈릭',mineral:'미네랄',salty:'솔티',sour:'사워',bitter:'비터',rum:'럼',whiskey:'위스키',wine:'와인',champagne:'샴페인',vodka:'보드카',alcohol:'알코올',beeswax:'비즈왁스',cannabis:'카나비스',camphor:'캄퍼',cinnamon:'시나몬',conifer:'코니퍼',terpenic:'테르펜',anis:'아니스',savory:'세이보리',sand:'샌드',oily:'오일리',plastic:'플라스틱',rubber:'러버',gourmand:'구르망',spicy:'스파이시',musk:'머스크',wood:'우드'};
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+function accName(t){t=String(t||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();if(!t)return '';if(ACC[t])return ACC[t];let best='',bd=9;for(const k in ACC){const x=lev(t,k);if(x<bd){bd=x;best=k}}return bd<=Math.max(1,Math.floor(best.length/4))?ACC[best]:t}
+function accBars(cv){
+  const W=cv.width,H=cv.height,D=cv.getContext('2d').getImageData(0,0,W,H).data;
+  const P=(x,y)=>{const i=(y*W+x)*4;return [D[i],D[i+1],D[i+2]]},d=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),Math.abs(a[2]-b[2])),wh=c=>Math.min(c[0],c[1],c[2])>=250;
+  const cand=[];
+  for(let x=2;x<W-20;x+=3){let run=0,m=0,ms=0;for(let y=0;y<H;y++){if(!wh(P(x,y))){run++;if(run>m){m=run;ms=y-run+1}}else run=0}if(m>H*.08)cand.push([m,x,ms])}
+  cand.sort((a,b)=>b[0]-a[0]);
+  for(const [m,x0,ys] of cand){
+    let L=x0;const ym=ys+(m>>1);while(L>0&&!wh(P(L-1,ym)))L--;
+    let ok=0;for(let y=ys+4;y<ys+m-4;y++)if((L<3||wh(P(L-3,y)))&&!wh(P(Math.min(W-1,L+4),y)))ok++;
+    if(ok<(m-8)*.9)continue;
+    const xs=Math.min(W-1,L+14),cut=[ys];let run=[];
+    for(let y=ys+4;y<ys+m-4;y++){if(d(P(xs,y+3),P(xs,y-3))>12)run.push(y);else if(run.length){cut.push((run[0]+run[run.length-1])>>1);run=[]}}
+    cut.push(ys+m);
+    const out=[];
+    for(let i=0;i+1<cut.length;i++){const s=cut[i],e=cut[i+1];if(e-s<Math.max(12,H*.012))continue;
+      const c=P(xs,(s+e)>>1);if(d(P(xs,s+Math.round((e-s)*.25)),P(xs,s+Math.round((e-s)*.75)))>10)continue;
+      let w=0;for(const f of [.1,.16,.86,.9]){const yy=s+Math.round((e-s)*f);let x=xs,miss=0,hit=0,last=xs;while(x<W&&miss<40){const q=P(x,yy);if(d(q,c)>14||wh(q)){miss++;hit=0}else{hit++;if(hit>=6){last=x;miss=0}}x++}w=Math.max(w,last+1-L)}
+      if(w<20)continue;
+      const k=document.createElement('canvas'),sw=Math.max(40,w-12),sh=Math.max(8,e-s-10),z=Math.max(2,Math.ceil(64/sh));k.width=sw*z;k.height=sh*z;k.getContext('2d').drawImage(cv,L+6,s+5,sw,sh,0,0,k.width,k.height);
+      out.push({w:w,cv:k,h:e-s})}
+    const hs=out.map(o=>o.h).sort((a,b)=>a-b),md=hs[hs.length>>1];
+    if(out.length>=3&&out.every(o=>Math.abs(o.h-md)<=md*.25))return out;
+  }
+  return [];
+}
+let tessP=null;
+function tess(){if(window.Tesseract)return Promise.resolve(window.Tesseract);return tessP||(tessP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{tessP=null;no(new Error('load'))};document.head.appendChild(s)}))}
+function scentText(q){return ((q&&q.acc)||[]).map(a=>a[0]+(+a[1]?' '+a[1]:'')).join('\n')}
+function scentParse(t){return String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.*?)[\s:·]*(\d{1,3})\s*%?$/);return m&&m[1].trim()?[m[1].trim(),Math.min(100,+m[2])]:[l,0]})}
+$('f-scentbtn').addEventListener('click',()=>$('f-scentfile').click());
+$('f-scentfile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  (async()=>{say('캡처 읽는 중…');try{
+    const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('img'));i.src=URL.createObjectURL(f)});
+    const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(im.src);
+    const bars=accBars(cv);
+    if(!bars.length){say('막대를 찾지 못함. main accords 막대가 흰 바탕에 전부 보이게 캡처',true);return}
+    const mx=Math.max(...bars.map(b=>b.w));let names=bars.map(()=>''),read=true;
+    try{const T=await tess(),w=await T.createWorker('eng');await w.setParameters({tessedit_pageseg_mode:'7'});
+      for(let i=0;i<bars.length;i++){const r=await w.recognize(bars[i].cv);names[i]=accName(r.data.text)}
+      await w.terminate()}catch(x){read=false}
+    if($('f-scent').value.trim()&&!await ask('지금 적힌 향조를 캡처에서 읽은 값으로 바꿀까요?'))return;
+    $('f-scent').value=bars.map((b,i)=>(names[i]||'?')+' '+Math.round(b.w/mx*100)).join('\n');saveDraft();
+    const bad=names.filter(n=>!n||/[a-z]/.test(n)).length;
+    say(!read?'막대 '+bars.length+'개의 길이만 읽음. 이름은 직접 입력':bad?'막대 '+bars.length+'개를 읽음. 이름 '+bad+'개는 확인 필요':'막대 '+bars.length+'개를 읽음. 확인 후 저장',!read||!!bad);
+  }catch(x){console.error(x);say('캡처를 읽지 못함',true)}})();
+});
 function count(){$('f-count').textContent=$('f-summary').value.length+'/140'}
 $('f-summary').addEventListener('input',count);
 $('f-sum').addEventListener('click',async()=>{

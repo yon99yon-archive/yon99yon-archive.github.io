@@ -69,8 +69,61 @@ body,.tab,.sheet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 .scm i{font-style:normal;font-size:11.5px;color:var(--ink-2)}
 .sca b{display:inline-block;width:1.9em;font:700 10px/1 "Courier Prime",monospace;color:var(--ink-2)}
 .scs{margin:8px 0 0;font:400 10.5px/1.3 Pretendard,sans-serif;color:var(--ink-2)}
+</style><style>
+/* 디자인: 칩 한 줄 · 사진 중심 카드 · 기울기 · 진행선 · 펼쳐짐 · 막대 */
+/* 1 칩 */
+.chipline{display:contents}
+.o1 .chipline{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -18px 14px;padding:2px 18px}
+.o1 .chipline::-webkit-scrollbar{display:none}
+.o1 .chipline>.subs,.o1 .chipline>.bar{flex:0 0 auto;flex-wrap:nowrap;margin:0}
+.o1 .chipline>.bar{padding-left:10px;margin-left:4px;border-left:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.o1 .subs button,.o1 .pick{white-space:nowrap;flex:0 0 auto}
+.o1 .subs{gap:6px;margin:0 0 8px}
+.o1 .subs button{padding:7px 12px;border:1px solid color-mix(in srgb,currentColor 38%,transparent);border-radius:999px;font-size:12.5px;opacity:1}
+.o1 .subs button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--c)}
+.o1 .bar{gap:6px;margin:0 0 14px}
+.o1 .pick{padding:7px 11px;border:1px solid color-mix(in srgb,currentColor 38%,transparent);border-radius:999px}
+.o1 .pick.set{background:color-mix(in srgb,currentColor 14%,transparent)}
+.o1 .pick.set .v{text-decoration:none}
+/* 2 사진 중심 카드 */
+.o2 .tile{padding:0 0 12px;gap:6px;overflow:hidden;border-radius:6px}
+.o2 .ti{height:150px;margin:0 0 4px;outline:0;background:#fff}
+.o2 .ti img{max-width:86%;max-height:90%}
+.o2 .tb,.o2 .tn,.o2 .tr{margin-left:10px;margin-right:10px}
+.o2 .tr{padding-top:7px}
+.o2 .tt{border:0;padding:0;font-size:10px;color:var(--ink-2)}
+.o2 .tt+.tt::before{content:"·";margin:0 4px 0 1px}
+.o2 .tt.pvd{background:none;color:var(--plum);font-weight:700}
+.o2 .tt.bgt{color:var(--ink-2)}
+/* 3 끌 때 기울기 */
+.o3 .hxa{display:none}
+.o3 .hx .tile{transform:skewX(calc(var(--v,0)*-1deg)) rotate(calc(var(--v,0)*.15deg));transition:transform .22s ease-out!important;will-change:transform}
+/* 4 진행선 */
+.hxp{display:none;height:2px;margin:2px 18px 0;background:color-mix(in srgb,var(--fg) 22%,transparent)}
+.hxp i{display:block;height:100%;width:var(--p,20%);background:var(--fg);transition:width .12s linear}
+.o4 .hxp{display:block}
+.o4 .hxw.end0 .hxp{display:none}
+/* 6 향조 막대 차오르기 */
+@keyframes scfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.o6 #pm .sca:not(.nw) li{position:relative;background:none;isolation:isolate}
+.o6 #pm .sca:not(.nw) li::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--plum) 14%,transparent);transform-origin:0 50%;animation:scfill .6s cubic-bezier(.2,.7,.2,1) both!important}
+.o6 #pm .sca:not(.nw) li:first-child::before{background:color-mix(in srgb,var(--plum) 30%,transparent)}
+.o6 #pm .sca li:nth-child(1)::before{animation-delay:370ms!important}
+.o6 #pm .sca li:nth-child(2)::before{animation-delay:440ms!important}
+.o6 #pm .sca li:nth-child(3)::before{animation-delay:510ms!important}
+.o6 #pm .sca li:nth-child(4)::before{animation-delay:580ms!important}
+.o6 #pm .sca li:nth-child(5)::before{animation-delay:650ms!important}
+.o6 #pm .sca li:nth-child(6)::before{animation-delay:720ms!important}
+.o6 #pm .sca li:nth-child(7)::before{animation-delay:790ms!important}
+.o6 #pm .sca li:nth-child(8)::before{animation-delay:860ms!important}
+.o6 #pm .sca li:nth-child(9)::before{animation-delay:930ms!important}
+.o6 #pm .sca li:nth-child(10)::before{animation-delay:1000ms!important}
+.o6 #pm .sca li:nth-child(11)::before{animation-delay:1070ms!important}
+.o6 #pm .sca li:nth-child(12)::before{animation-delay:1140ms!important}
+
+@media (hover:hover) and (pointer:fine){.o3 .hxa{display:block}}
 </style></head>
-<body>
+<body class="o1 o2 o3 o4 o5 o6">
 <style>
 header{padding:72px 20px 64px;text-align:center}
 h1{margin:0;font-size:clamp(44px,11vw,84px);font-weight:300;letter-spacing:-.045em;line-height:1}
@@ -519,7 +572,7 @@ function goReview(id){
   show(r.cat,false);
   const f=document.getElementById(r.cat),q=()=>f&&[...f.querySelectorAll('[data-open]')].find(x=>x.dataset.open===id);
   if(!q()){VIEW[r.cat]=null;refresh(r.cat)}
-  const el=q();if(el)el.scrollIntoView({block:'center',inline:'center'});
+  const el=q();if(el){const x=el.closest('.hx');let rc=el.getBoundingClientRect();if(x){x.scrollLeft+=rc.left-x.getBoundingClientRect().left-(x.clientWidth-rc.width)/2;rc=el.getBoundingClientRect()}scrollTo(0,scrollY+rc.top-(innerHeight-rc.height)/2)}
   openCard(r);
   return true;
 }
@@ -704,7 +757,7 @@ function openCard(r){
 (function(){
   const st=document.getElementById('stack');
   const redo=()=>{const o=st.querySelector('.folder.open');if(o&&o.id!=='find')refresh(o.id);wire()};
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const calm=false;
   let nudged=false;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const w=e.target,x=w.firstElementChild;io.unobserve(w);
     if(x.scrollWidth<=x.clientWidth+4){w.classList.add('end');return}
@@ -722,6 +775,30 @@ function openCard(r){
   },true);
   addEventListener('keydown',e=>{const pm=document.getElementById('pm');if(e.key==='Escape'&&pm&&!pm.hidden)pm.hidden=true});
   new MutationObserver(()=>requestAnimationFrame(wire)).observe(st,{subtree:true,childList:true});
+})();
+</script>
+<script>
+(function(){
+  const B=document.body,st=document.getElementById('stack'),on=n=>true;
+  /* 3·4: 줄마다 속도와 진행 */
+  function wire(){st.querySelectorAll('.in>.subs').forEach(sb=>{const br=sb.nextElementSibling;if(!br||!br.classList.contains('bar'))return;const w=document.createElement('div');w.className='chipline';sb.before(w);w.append(sb,br)});
+    st.querySelectorAll('.hxw').forEach(w=>{if(w._p)return;w._p=1;const x=w.firstElementChild,p=document.createElement('div');p.className='hxp';p.innerHTML='<i></i>';w.appendChild(p);
+    let last=x.scrollLeft,t=0;
+    const upd=()=>{const full=x.scrollWidth<=x.clientWidth+4;w.classList.toggle('end0',full);p.style.setProperty('--p',Math.min(100,(x.scrollLeft+x.clientWidth)/x.scrollWidth*100)+'%')};
+    x.addEventListener('scroll',()=>{upd();if(!on(3))return;const d=x.scrollLeft-last;last=x.scrollLeft;x.style.setProperty('--v',Math.max(-2.5,Math.min(2.5,d*.16)).toFixed(2));clearTimeout(t);t=setTimeout(()=>x.style.setProperty('--v',0),110)},{passive:true});
+    requestAnimationFrame(upd)})}
+  new MutationObserver(()=>requestAnimationFrame(wire)).observe(st,{subtree:true,childList:true});wire();
+  /* 5: 누른 카드에서 펼쳐짐 */
+  let from=null;
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-open]');from=t?t.getBoundingClientRect():null},true);
+  const oc=openCard;
+  openCard=function(r){oc(r);const pm=document.getElementById('pm'),c=pm.firstElementChild;
+    if(!on(5)||!from||!c.animate){from=null;return}
+    const to=c.getBoundingClientRect(),sx=from.width/to.width,sy=from.height/to.height;
+    c.style.transformOrigin='0 0';
+    c.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+sx+','+sy+')',borderRadius:'6px',opacity:.6},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+    pm.animate([{backgroundColor:'rgba(30,10,34,0)'},{backgroundColor:'rgba(30,10,34,.62)'}],{duration:300});
+    [...c.children].forEach(k=>k.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:480}));from=null};
 })();
 </script>
 </body>

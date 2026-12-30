@@ -48,6 +48,22 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 #adm .cands img{width:100%;height:100%;object-fit:contain;display:block}
 #adm #pv{display:block;max-width:180px;max-height:180px;margin-top:8px;border:1px solid #ddd}
 #adm #pv[hidden]{display:none}
+#adm #pv{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px}
+#ed{position:fixed;inset:0;z-index:200;background:#1b1b1d;color:#fff;display:flex;flex-direction:column;font:500 13px/1.3 Pretendard,sans-serif}
+#ed[hidden]{display:none}
+#ed .bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-items:center;background:#111}
+#ed button{padding:8px 11px;min-height:44px;border:1px solid #777;background:#222;color:#fff;border-radius:0;cursor:pointer;font:inherit}
+#ed button.on{background:#fff;color:#111;border-color:#fff}
+#ed button:disabled{opacity:.4}
+#ed button.go{background:#8E2A62;border-color:#8E2A62;margin-left:auto}
+#ed label{display:flex;align-items:center;gap:6px;margin:0;color:#ddd}
+#ed input[type=range]{width:120px}
+#ed{overflow:hidden}
+#ed .stage{flex:1;min-height:0;min-width:0;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:10px;overflow:hidden}
+#ed .edw{position:relative;line-height:0;background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/18px 18px}
+#ed canvas{display:block;touch-action:none}
+#ed #ed-o{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#ed .tip{padding:0 10px 8px;margin:0;color:#bbb;height:4.2em;overflow:hidden}
 #adm .ac{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 #adm .note{margin:6px 0 0;font-size:13px;color:#555}
 #adm .cat{border-top:2px solid #111;padding:10px 0 16px}
@@ -115,7 +131,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 <label>대표 이미지</label>
 <div class="cands" id="f-cands"></div>
 <img id="pv" alt="고른 이미지 미리보기" hidden>
-<div class="row" style="margin-top:8px"><button type="button" id="f-up">사진 업로드</button><button type="button" id="f-noimg">이미지 빼기</button></div>
+<div class="row" style="margin-top:8px"><button type="button" id="f-up">사진 업로드</button><button type="button" id="f-edit">사진 편집</button><button type="button" id="f-noimg">이미지 빼기</button></div>
 <input type="file" id="f-file" accept="image/*" hidden>
 <div class="row" style="margin-top:6px"><input type="url" id="f-imgurl" inputmode="url" autocomplete="off" placeholder="이미지 주소 직접 입력" aria-label="이미지 주소 직접 입력"><button type="button" id="f-imgget">가져오기</button></div>
 <label for="f-price">정가 <small>선택. 공홈 링크가 있으면 찾기 가능</small></label>
@@ -190,7 +206,7 @@ const EMAIL='archive@example.com';
 let cfg={token:'',owner:'',repo:'',branch:'main',author:'yon99yon',proxy:''};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 if(!cfg.owner){const m=/^([^.]+)\.github\.io$/.exec(location.hostname);if(m){cfg.owner=m[1];const seg=location.pathname.split('/').filter(Boolean);cfg.repo=seg.length&&!/\.html$/.test(seg[0])?seg[0]:m[1]+'.github.io'}}
-let data=null,sha=null,dirty=false,busy=false,editing=null,F={img:'',newImg:null};
+let data=null,sha=null,dirty=false,busy=false,editing=null,F={img:'',newImg:null,ext:'jpg'};
 
 function ask(text,withInput){
   return new Promise(res=>{
@@ -300,22 +316,31 @@ function sharePage(r,hasCard){
   return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8">\n<title>'+escA(t)+' · YONchive</title>\n<meta name="description" content="'+escA(d)+'">\n<meta property="og:type" content="article">\n<meta property="og:site_name" content="YONchive">\n<meta property="og:title" content="'+escA(t)+'">\n<meta property="og:description" content="'+escA(d||'@yon99yon의 리뷰')+'">\n<meta property="og:url" content="'+SITE_URL+'p/'+escA(r.id)+'">\n<meta property="og:image" content="'+img+'">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:site" content="@yon99yon">\n<meta name="twitter:image" content="'+img+'">\n<meta http-equiv="refresh" content="0;url='+escA(to)+'">\n<script>location.replace('+JSON.stringify(to)+')<\/script>\n</head><body><a href="'+escA(to)+'">'+escA(t)+'</a></body></html>\n';
 }
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('이미지 못 읽음: '+src));i.src=src});
+function hasAlpha(im){
+  try{const c=document.createElement('canvas'),n=64;c.width=c.height=n;const x=c.getContext('2d');x.drawImage(im,0,0,n,n);const d=x.getImageData(0,0,n,n).data;let t=0;for(let i=3;i<d.length;i+=4)if(d[i]<250)t++;return t>n*n*.02}catch(e){return false}
+}
 async function shareCard(src){
   const [bg,lg,ph]=await Promise.all([loadImg('og/bg.jpg'),loadImg('img/logo2.png'),loadImg(src)]);
   const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
   x.drawImage(bg,0,0,1200,630);
   const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
-  x.save();x.shadowColor='rgba(20,6,24,.45)';x.shadowBlur=44;x.shadowOffsetY=10;x.fillStyle='#FCFBF8';rr(70,75,480,480,26);x.fill();x.restore();
-  const k=Math.min(420/ph.naturalWidth,420/ph.naturalHeight),w=ph.naturalWidth*k,h=ph.naturalHeight*k;
-  x.imageSmoothingQuality='high';x.drawImage(ph,70+(480-w)/2,75+(480-h)/2,w,h);
+  x.imageSmoothingQuality='high';
+  if(hasAlpha(ph)){
+    const k=Math.min(470/ph.naturalWidth,500/ph.naturalHeight),w=ph.naturalWidth*k,h=ph.naturalHeight*k;
+    x.save();x.shadowColor='rgba(20,6,24,.5)';x.shadowBlur=36;x.shadowOffsetY=12;x.drawImage(ph,70+(480-w)/2,(630-h)/2,w,h);x.restore();
+  }else{
+    x.save();x.shadowColor='rgba(20,6,24,.45)';x.shadowBlur=44;x.shadowOffsetY=10;x.fillStyle='#FCFBF8';rr(70,75,480,480,26);x.fill();x.restore();
+    const k=Math.min(420/ph.naturalWidth,420/ph.naturalHeight),w=ph.naturalWidth*k,h=ph.naturalHeight*k;
+    x.drawImage(ph,70+(480-w)/2,75+(480-h)/2,w,h);
+  }
   const lh=215,lw=lh*lg.naturalWidth/lg.naturalHeight;
   x.save();x.shadowColor='rgba(20,6,24,.4)';x.shadowBlur=20;x.shadowOffsetY=4;x.drawImage(lg,600+(540-lw)/2,(630-lh)/2,lw,lh);x.restore();
   return c.toDataURL('image/jpeg',.86).split(',')[1];
 }
-async function shareFiles(r,newImgB64){
+async function shareFiles(r,newImgB64,ext){
   let has=false;const cp='og/'+r.id+'.jpg';
   try{
-    const src=newImgB64?'data:image/jpeg;base64,'+newImgB64:(localImg(r.img)?r.img:'');
+    const src=newImgB64?'data:image/'+(ext==='png'?'png':'jpeg')+';base64,'+newImgB64:(localImg(r.img)?r.img:'');
     if(src){const b=await shareCard(src);await putFile(cp,b,'공유 카드: '+r.name,await shaOf(cp));has=true}
     else await delFile(cp).catch(()=>{});
   }catch(e){has=!!(await shaOf(cp).catch(()=>null))}
@@ -358,7 +383,7 @@ function openForm(id){
   $('f-imgurl').value='';$('f-pos').value='end';
   $('f-sub').value=[...$('f-sub').options].some(o=>o.value===(r.sub||''))?(r.sub||''):'';$('f-brand').value=r.brand||'';$('f-price').value=r.price||'';TAGS.forEach((t,i)=>$('f-t'+i).checked=(r.tags||[]).includes(t));$('f-brands').replaceChildren(...[...new Set(data.reviews.map(x=>x.brand).filter(Boolean))].sort().map(b=>h('option',{value:b})));$('f-date').checked=!!r.showDate;$('f-provided').checked=!!r.provided;$('f-bought').checked=!!r.bought;$('f-last').textContent=r.updated?'마지막 수정 '+new Date(r.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'저장하면 그 시각이 수정일시로 기록됨';
   $('f-pos').hidden=$('f-poslabel').hidden=!!id;
-  F={img:r.img||'',newImg:null};setPreview(F.img);linkBtn(false);
+  F={img:r.img||'',newImg:null,ext:'jpg'};setPreview(F.img);linkBtn(false);
   $('f-incisrc').hidden=true;$('f-res').replaceChildren();$('f-cands').replaceChildren();$('f-ac').replaceChildren();
   $('sec-link').open=true;$('sec-inci').open=!!((r.inci||{}).text||r.summary);$('sec-etc').open=false;$('f-draft').hidden=true;
   const dr=readDraft();if(dr&&dr.id===(id||''))applyDraft(dr);
@@ -389,7 +414,7 @@ $('f-save').addEventListener('click',()=>{
     const r=old||{id:'r'+Date.now().toString(36)};
     const before=r.img||'';
     let img=F.img;
-    if(F.newImg){img='img/'+r.id+'-'+Date.now().toString(36)+'.jpg';await putFile(img,F.newImg,'사진: '+name)}
+    if(F.newImg){img='img/'+r.id+'-'+Date.now().toString(36)+'.'+(F.ext||'jpg');await putFile(img,F.newImg,'사진: '+name)}
     Object.assign(r,{cat:$('f-cat').value,group:$('f-group').value.trim(),label:$('f-label').value.trim(),name:name,url:url,img:img,comment:$('f-comment').value.trim(),
       inci:{text:$('f-inci').value.trim()},summary:$('f-summary').value.trim().slice(0,140),sub:$('f-sub').value,brand:$('f-brand').value.trim(),price:$('f-price').value.trim(),tags:TAGS.filter((t,i)=>$('f-t'+i).checked),showDate:$('f-date').checked,provided:$('f-provided').checked,bought:$('f-bought').checked,updated:new Date().toISOString()});
     const c=catOf(r.cat);
@@ -397,7 +422,7 @@ $('f-save').addEventListener('click',()=>{
     if(!old)r.created=new Date().toISOString();
     if(!old){if($('f-pos').value==='start'){const i=data.reviews.findIndex(x=>x.cat===r.cat);if(i<0)data.reviews.push(r);else data.reviews.splice(i,0,r)}else data.reviews.push(r)}
     await saveData((old?'수정: ':'추가: ')+name);
-    await shareFiles(r,F.newImg).catch(()=>say('리뷰는 저장됨. 공유 카드 만들기는 실패',true));
+    await shareFiles(r,F.newImg,F.ext).catch(()=>say('리뷰는 저장됨. 공유 카드 만들기는 실패',true));
     F.newImg=null;clearDraft();renderAll();view('list');
     if(before!==img&&localImg(before)&&!data.reviews.some(x=>x.img===before))await delFile(before).catch(()=>{});
   });
@@ -552,7 +577,7 @@ async function toJpeg(blob){
     return c.toDataURL('image/jpeg',.88);
   }finally{URL.revokeObjectURL(u)}
 }
-function useData(d){F.newImg=d.split(',')[1];F.img='';setPreview(d)}
+function useData(d){F.newImg=d.split(',')[1];F.ext=/^data:image\/png/.test(d)?'png':'jpg';F.img='';setPreview(d)}
 function pickRemote(src){
   if(!/^https?:\/\//i.test(src)){say('이미지 주소는 https:// 로 시작해야 함',true);return}
   run('이미지 가져오는 중…',async()=>{
@@ -561,12 +586,86 @@ function pickRemote(src){
   });
 }
 $('f-imgget').addEventListener('click',()=>pickRemote($('f-imgurl').value.trim()));
+/* 사진 편집: 자르기, 지우개, 배경 지우기 */
+const ED={hist:[],mode:'crop',drag:null};
+(function(){
+  const d=document.createElement('div');d.id='ed';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','사진 편집');
+  d.innerHTML='<div class="bar"><button type="button" data-m="crop">자르기</button><button type="button" data-m="wand">배경 지우기</button><button type="button" data-m="erase">지우개</button><button type="button" data-m="keep">되살리기</button><button type="button" id="ed-undo">되돌리기</button><button type="button" id="ed-reset">처음으로</button><button type="button" id="ed-cancel">취소</button><button type="button" class="go" id="ed-ok">사용</button></div><div class="bar"><label>붓 크기<input type="range" id="ed-size" min="4" max="120" value="36"></label><label>지우는 범위<input type="range" id="ed-tol" min="4" max="120" value="32"></label></div><p class="tip" id="ed-tip"></p><div class="stage"><div class="edw"><canvas id="ed-c"></canvas><canvas id="ed-o"></canvas></div></div>';
+  ($('adm')||document.body).appendChild(d);
+})();
+const edC=$('ed-c'),edO=$('ed-o'),edX=edC.getContext('2d',{willReadFrequently:true}),edOX=edO.getContext('2d');
+const ED_TIP={crop:'남길 부분을 끌어서 네모로 잡으면 바로 잘림',wand:'지울 배경을 한 번 누르면 이어진 비슷한 색이 지워짐. 덜 지워지면 "지우는 범위"를 올리고 다시 누르기',erase:'문질러서 지우기',keep:'문지르면 처음 사진의 그 부분이 되살아남'};
+function edFit(){
+  const st=edC.closest('.stage'),k=Math.min((Math.min(st.clientWidth,innerWidth)-20)/edC.width,(innerHeight-st.getBoundingClientRect().top-24)/edC.height);
+  edC.style.width=Math.max(1,Math.floor(edC.width*k))+'px';edC.style.height=Math.max(1,Math.floor(edC.height*k))+'px';
+  edO.width=edC.width;edO.height=edC.height;edOX.clearRect(0,0,edO.width,edO.height);
+}
+function edSnap(){ED.hist.push({w:edC.width,h:edC.height,d:edX.getImageData(0,0,edC.width,edC.height),ox:ED.ox,oy:ED.oy});if(ED.hist.length>14)ED.hist.shift();$('ed-undo').disabled=false}
+function edPut(s){edC.width=s.w;edC.height=s.h;edX.putImageData(s.d,0,0);ED.ox=s.ox;ED.oy=s.oy;edFit()}
+function edMode(m){ED.mode=m;$('ed').querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('ed-tip').textContent=ED_TIP[m];edOX.clearRect(0,0,edO.width,edO.height)}
+async function edOpen(){
+  const src=F.newImg?'data:image/'+(F.ext==='png'?'png':'jpeg')+';base64,'+F.newImg:(localImg(F.img)?F.img:'');
+  if(!src){say(F.img?'바깥 주소의 사진은 편집 못 함. "가져오기"나 사진 업로드로 저장소에 넣은 뒤 편집':'편집할 사진이 없음',true);return}
+  let im;try{im=await loadImg(src)}catch(e){say('사진을 못 읽음. 방금 올린 사진이면 1~2분 뒤 다시',true);return}
+  const k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight));
+  edC.width=Math.max(1,Math.round(im.naturalWidth*k));edC.height=Math.max(1,Math.round(im.naturalHeight*k));
+  edX.clearRect(0,0,edC.width,edC.height);edX.drawImage(im,0,0,edC.width,edC.height);
+  ED.orig=document.createElement('canvas');ED.orig.width=edC.width;ED.orig.height=edC.height;ED.orig.getContext('2d').drawImage(edC,0,0);
+  ED.ox=0;ED.oy=0;ED.hist=[];$('ed-undo').disabled=true;$('ed').hidden=false;edFit();edMode('crop');
+}
+function edPt(e){const r=edO.getBoundingClientRect();return {x:(e.clientX-r.left)*edC.width/r.width,y:(e.clientY-r.top)*edC.height/r.height}}
+function edWand(p){
+  const w=edC.width,h=edC.height,id=edX.getImageData(0,0,w,h),a=id.data,sx=Math.max(0,Math.min(w-1,p.x|0)),sy=Math.max(0,Math.min(h-1,p.y|0)),i0=(sy*w+sx)*4;
+  if(a[i0+3]<10)return false;
+  const R=a[i0],G=a[i0+1],B=a[i0+2],tol=+$('ed-tol').value,t2=tol*tol*3,seen=new Uint8Array(w*h),st=[sy*w+sx];seen[sy*w+sx]=1;
+  while(st.length){const q=st.pop(),x=q%w,y=(q-x)/w,i=q*4;a[i+3]=0;
+    const nb=[x>0?q-1:-1,x<w-1?q+1:-1,y>0?q-w:-1,y<h-1?q+w:-1];
+    for(let k=0;k<4;k++){const n=nb[k];if(n<0||seen[n])continue;seen[n]=1;const j=n*4;if(a[j+3]<10){continue}
+      const dr=a[j]-R,dg=a[j+1]-G,db=a[j+2]-B;if(dr*dr+dg*dg+db*db<=t2)st.push(n);else a[j+3]=Math.min(a[j+3],150)}}
+  edX.putImageData(id,0,0);return true;
+}
+function edStroke(a,b){
+  const s=+$('ed-size').value*edC.width/edO.getBoundingClientRect().width;
+  edX.save();edX.lineCap='round';edX.lineJoin='round';edX.lineWidth=s;
+  if(ED.mode==='erase'){edX.globalCompositeOperation='destination-out';edX.strokeStyle='#000';edX.beginPath();edX.moveTo(a.x,a.y);edX.lineTo(b.x+.01,b.y+.01);edX.stroke()}
+  else{edX.beginPath();edX.moveTo(a.x,a.y);edX.lineTo(b.x+.01,b.y+.01);edX.lineWidth=s;const path=new Path2D();const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(s/4)));for(let i=0;i<=n;i++){const x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;path.moveTo(x+s/2,y);path.arc(x,y,s/2,0,7)}edX.clip(path);edX.drawImage(ED.orig,-ED.ox,-ED.oy)}
+  edX.restore();
+}
+function edCursor(p){edOX.clearRect(0,0,edO.width,edO.height);if(ED.mode!=='erase'&&ED.mode!=='keep')return;const s=+$('ed-size').value*edC.width/edO.getBoundingClientRect().width;edOX.lineWidth=Math.max(1,edC.width/400);edOX.strokeStyle='#ff2e88';edOX.beginPath();edOX.arc(p.x,p.y,s/2,0,7);edOX.stroke()}
+edO.addEventListener('pointerdown',e=>{e.preventDefault();edO.setPointerCapture(e.pointerId);const p=edPt(e);
+  if(ED.mode==='wand'){edSnap();if(!edWand(p)){ED.hist.pop();$('ed-undo').disabled=!ED.hist.length}return}
+  if(ED.mode==='crop'){ED.drag={a:p,b:p};return}
+  edSnap();ED.drag={a:p,b:p};edStroke(p,p);edCursor(p)});
+edO.addEventListener('pointermove',e=>{const p=edPt(e);
+  if(!ED.drag){edCursor(p);return}
+  if(ED.mode==='crop'){ED.drag.b=p;const a=ED.drag.a;edOX.clearRect(0,0,edO.width,edO.height);edOX.fillStyle='rgba(0,0,0,.45)';edOX.fillRect(0,0,edO.width,edO.height);edOX.clearRect(Math.min(a.x,p.x),Math.min(a.y,p.y),Math.abs(p.x-a.x),Math.abs(p.y-a.y));return}
+  edStroke(ED.drag.b,p);ED.drag.b=p;edCursor(p)});
+function edUp(){const g=ED.drag;ED.drag=null;if(!g)return;
+  if(ED.mode==='crop'){edOX.clearRect(0,0,edO.width,edO.height);
+    const x=Math.max(0,Math.round(Math.min(g.a.x,g.b.x))),y=Math.max(0,Math.round(Math.min(g.a.y,g.b.y))),w=Math.min(edC.width-x,Math.round(Math.abs(g.b.x-g.a.x))),h=Math.min(edC.height-y,Math.round(Math.abs(g.b.y-g.a.y)));
+    if(w<12||h<12)return;edSnap();const d=edX.getImageData(x,y,w,h);edC.width=w;edC.height=h;edX.putImageData(d,0,0);ED.ox+=x;ED.oy+=y;edFit()}}
+edO.addEventListener('pointerup',edUp);edO.addEventListener('pointercancel',edUp);
+$('ed').querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>edMode(b.dataset.m)));
+$('ed-undo').addEventListener('click',()=>{const s=ED.hist.pop();if(s)edPut(s);$('ed-undo').disabled=!ED.hist.length});
+$('ed-reset').addEventListener('click',()=>{edSnap();edC.width=ED.orig.width;edC.height=ED.orig.height;edX.drawImage(ED.orig,0,0);ED.ox=0;ED.oy=0;edFit()});
+$('ed-cancel').addEventListener('click',()=>{$('ed').hidden=true});
+addEventListener('resize',()=>{if(!$('ed').hidden)edFit()});
+function edResult(){
+  const w=edC.width,h=edC.height,a=edX.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1,clear=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(a[(y*w+x)*4+3]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}else clear++}
+  if(x1<0)return null;
+  const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;const x=c.getContext('2d');
+  if(clear<w*h*.002){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(edC,-x0,-y0);return c.toDataURL('image/jpeg',.9)}
+  x.drawImage(edC,-x0,-y0);return c.toDataURL('image/png');
+}
+$('ed-ok').addEventListener('click',()=>{const d=edResult();if(!d){say('남은 부분이 없음',true);return}useData(d);$('ed').hidden=true;saveDraft&&saveDraft();say('편집한 사진으로 바꿈. 저장을 눌러야 반영')});
+$('f-edit').addEventListener('click',edOpen);
 $('f-up').addEventListener('click',()=>$('f-file').click());
 $('f-file').addEventListener('change',e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   run('사진 읽는 중…',async()=>{try{useData(await toJpeg(f))}catch(x){throw new Error('이 사진 형식은 읽지 못함')}});
 });
-$('f-noimg').addEventListener('click',()=>{F={img:'',newImg:null};setPreview('');$('f-cands').querySelectorAll('button').forEach(x=>x.classList.remove('on'))});
+$('f-noimg').addEventListener('click',()=>{F={img:'',newImg:null,ext:'jpg'};setPreview('');$('f-cands').querySelectorAll('button').forEach(x=>x.classList.remove('on'))});
 
 /* ---------- 전성분 → 특성·추천 대상 초안 (성분 사전 대조, 140자 이내) ---------- */
 const SUM_CATS=[

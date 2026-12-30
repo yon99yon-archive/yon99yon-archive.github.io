@@ -421,7 +421,7 @@ function card(r,found){
   if(sm)h+='<p class="meta"><span>특성 · 추천 대상</span>'+rich(sm,r.id)+'</p>';
   if(r.inci&&r.inci.text)h+='<details class="inci"><summary>전성분</summary><p>'+esc(r.inci.text)+'</p></details>';
   const go=[];
-  if(u)go.push(a+'공홈에서 보기 ↗'+z);
+  if(u)go.push(a+'구매처 보기 ↗'+z);
   if(go.length)h+='<p class="go">'+go.join('<i> · </i>')+'</p>';
   if(r.showDate&&r.updated)h+='<p class="dt">수정 '+esc(stamp(r.updated))+'</p>';
   h+='<button type="button" class="cp" data-id="'+esc(r.id)+'" aria-label="'+esc(r.name)+' 리뷰 링크 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>';

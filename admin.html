@@ -126,16 +126,16 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 <p class="note">둘 다 체크하면 카드에 나란히 표기. 둘 다 빼면 표기 없음</p>
 <details class="sec" id="sec-link" open>
 <summary>링크 · 이미지 · 정가</summary>
-<label for="f-url">공홈 링크 <small>검색에서 고르거나 직접 입력</small></label>
+<label for="f-url">구매처 링크 <small>검색에서 고르거나 직접 입력</small></label>
 <div class="row"><input type="url" id="f-url" inputmode="url" autocomplete="off" placeholder="https://"><button type="button" id="f-imgs">이미지 찾기</button></div>
-<div class="row" id="f-open" style="margin-top:6px" hidden><a class="btn" id="f-openlink" target="_blank" rel="noopener">공홈 열기 ↗</a></div>
+<div class="row" id="f-open" style="margin-top:6px" hidden><a class="btn" id="f-openlink" target="_blank" rel="noopener">구매처 열기 ↗</a></div>
 <label>대표 이미지</label>
 <div class="cands" id="f-cands"></div>
 <img id="pv" alt="고른 이미지 미리보기" hidden>
 <div class="row" style="margin-top:8px"><button type="button" id="f-up">사진 업로드</button><button type="button" id="f-edit">사진 편집</button><button type="button" id="f-noimg">이미지 빼기</button></div>
 <input type="file" id="f-file" accept="image/*" hidden>
 <div class="row" style="margin-top:6px"><input type="url" id="f-imgurl" inputmode="url" autocomplete="off" placeholder="이미지 주소 직접 입력" aria-label="이미지 주소 직접 입력"><button type="button" id="f-imgget">가져오기</button></div>
-<label for="f-price">정가 <small>선택. 공홈 링크가 있으면 찾기 가능</small></label>
+<label for="f-price">정가 <small>선택. 구매처 링크가 있으면 찾기 가능</small></label>
 <div class="row"><input type="text" id="f-price" autocomplete="off" placeholder="예: 34,000원"><button type="button" id="f-pricefind">정가 찾기</button></div>
 </details>
 <details class="sec" id="sec-inci">
@@ -418,7 +418,7 @@ $('f-save').addEventListener('click',()=>{
   const name=$('f-name').value.trim();
   if(!name){say('제품명 필요',true);$('f-name').focus();return}
   const url=$('f-url').value.trim();
-  if(url&&!/^https?:\/\//i.test(url)){say('공홈 링크는 https:// 로 시작해야 함',true);$('f-url').focus();return}
+  if(url&&!/^https?:\/\//i.test(url)){say('구매처 링크는 https:// 로 시작해야 함',true);$('f-url').focus();return}
   run('저장 중…',async()=>{
     const old=editing?data.reviews.find(x=>x.id===editing):null;
     const r=old||{id:'r'+Date.now().toString(36)};
@@ -486,7 +486,7 @@ $('f-search').addEventListener('click',()=>{
   const q=$('f-name').value.trim();if(!q){say('제품명 필요',true);return}
   run('검색 중…',async()=>{
     const res=await searchWeb(q+' 공식'),box=$('f-res');box.replaceChildren();
-    if(!res.length){setTimeout(()=>say('검색 결과를 못 가져옴. 공홈 링크 직접 입력',true));$('f-url').focus();return}
+    if(!res.length){setTimeout(()=>say('검색 결과를 못 가져옴. 구매처 링크 직접 입력',true));$('f-url').focus();return}
     res.forEach(x=>box.append(h('button',{type:'button',onclick:e=>{
       box.querySelectorAll('button').forEach(b=>b.classList.remove('on'));e.currentTarget.classList.add('on');
       $('f-url').value=x.url;linkBtn(false);findImages();
@@ -509,14 +509,14 @@ function bingImages(html){
 }
 function findImages(){
   const url=$('f-url').value.trim(),q=$('f-name').value.trim();
-  if(!url&&!q){say('제품명이나 공홈 링크 필요',true);return}
+  if(!url&&!q){say('제품명이나 구매처 링크 필요',true);return}
   run('이미지 찾는 중…',async()=>{
     const jobs=[];
     if(/^https?:\/\//i.test(url))jobs.push(via(url,'text').then(t=>pageImages(t,url)).catch(()=>[]));
     if(q)jobs.push(via('https://www.bing.com/images/search?q='+encodeURIComponent(q),'text').then(bingImages).catch(()=>[]));
     const seen=new Set(),all=(await Promise.all(jobs)).flat().filter(c=>!seen.has(c.src)&&seen.add(c.src)),box=$('f-cands');
     box.replaceChildren();
-    if(!all.length){linkBtn(true);setTimeout(()=>say(/^https?:\/\//i.test(url)?'이미지 후보를 못 가져옴. "공홈 열기"로 가서 사진을 저장한 뒤 사진 업로드':'이미지 후보를 못 가져옴. 사진 업로드나 이미지 주소 입력',true));return}
+    if(!all.length){linkBtn(true);setTimeout(()=>say(/^https?:\/\//i.test(url)?'이미지 후보를 못 가져옴. "구매처 열기"로 가서 사진을 저장한 뒤 사진 업로드':'이미지 후보를 못 가져옴. 사진 업로드나 이미지 주소 입력',true));return}
     linkBtn(false);
     all.forEach(c=>{
       const b=h('button',{type:'button','aria-label':'이 이미지 고르기',onclick:()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');pickRemote(c.src)}},
@@ -527,7 +527,7 @@ function findImages(){
 }
 $('f-imgs').addEventListener('click',findImages);
 
-/* ---------- 전성분 찾기: 공홈 페이지 먼저, 없으면 검색 결과 페이지 ---------- */
+/* ---------- 전성분 찾기: 구매처 페이지 먼저, 없으면 검색 결과 페이지 ---------- */
 const INCI_MARK=/정제수|글리세린|부틸렌글라이콜|다이메티콘|향료|토코페롤|에탄올|변성알코올|aqua|water|glycerin|butylene glycol|parfum|tocopherol|dimethicone|alcohol/i;
 const INCI_LABEL=/전\s*성분|모든\s*성분|성분\s*표|ingredients?|inci/i;
 function inciScore(line,near){
@@ -558,7 +558,7 @@ function findInci(html){
 }
 $('f-incifind').addEventListener('click',async()=>{
   const url=$('f-url').value.trim(),q=$('f-name').value.trim(),src=$('f-incisrc');
-  if(!/^https?:\/\//i.test(url)&&!q){say('제품명이나 공홈 링크 필요',true);return}
+  if(!/^https?:\/\//i.test(url)&&!q){say('제품명이나 구매처 링크 필요',true);return}
   if($('f-inci').value.trim()&&!await ask('지금 적힌 전성분을 새로 찾은 것으로 바꿀까요?'))return;
   run('전성분 찾는 중…',async()=>{
     let found='',from='',official=false;
@@ -570,11 +570,11 @@ $('f-incifind').addEventListener('click',async()=>{
         try{found=findInci(await via(res[i].url,'text'));if(found)from=res[i].url}catch(e){}
       }
     }
-    if(!found){linkBtn(true);src.hidden=true;setTimeout(()=>say('전성분을 못 가져옴. 공홈에서 복사해 붙여넣기',true));return}
+    if(!found){linkBtn(true);src.hidden=true;setTimeout(()=>say('전성분을 못 가져옴. 구매처에서 복사해 붙여넣기',true));return}
     $('f-inci').value=found;
-    src.replaceChildren(official?'공홈 링크 페이지에서 가져옴: ':'공홈이 아닌 검색 결과에서 가져옴. 공홈 기재와 대조 필요: ',h('a',{href:from,target:'_blank',rel:'noopener',text:host(from)+' ↗'}));
+    src.replaceChildren(official?'구매처 링크 페이지에서 가져옴: ':'구매처가 아닌 검색 결과에서 가져옴. 구매처 기재와 대조 필요: ',h('a',{href:from,target:'_blank',rel:'noopener',text:host(from)+' ↗'}));
     src.hidden=false;
-    setTimeout(()=>say(official?'전성분을 채움':'전성분을 채움. 출처가 공홈이 아님',!official));
+    setTimeout(()=>say(official?'전성분을 채움':'전성분을 채움. 출처가 구매처가 아님',!official));
   });
 });
 async function toJpeg(blob){
@@ -786,7 +786,7 @@ $('f-hl').addEventListener('click',()=>{
   t.value=v.slice(0,a)+out+v.slice(b);t.focus();t.setSelectionRange(a,a+out.length);
 });
 
-/* ---------- 정가 찾기: 공홈 페이지에서 ---------- */
+/* ---------- 정가 찾기: 구매처 페이지에서 ---------- */
 function won(n){n=Math.round(Number(String(n).replace(/[^0-9.]/g,'')));return n>0?n.toLocaleString('ko-KR')+'원':''}
 function findPrice(html){
   const d=parse(html),num=x=>{const m=/([0-9][0-9,]{2,})\s*원/.exec(x||'');return m?parseInt(m[1].replace(/,/g,''),10):0};
@@ -803,10 +803,10 @@ function findPrice(html){
 }
 $('f-pricefind').addEventListener('click',()=>{
   const url=$('f-url').value.trim();
-  if(!/^https?:\/\//i.test(url)){say('공홈 링크를 먼저 넣기',true);$('f-url').focus();return}
+  if(!/^https?:\/\//i.test(url)){say('구매처 링크를 먼저 넣기',true);$('f-url').focus();return}
   run('정가 찾는 중…',async()=>{
     let pr='';try{pr=findPrice(await via(url,'text'))}catch(e){}
-    if(!pr){linkBtn(true);setTimeout(()=>say('정가를 못 가져옴. 공홈에서 확인해 직접 입력',true));return}
+    if(!pr){linkBtn(true);setTimeout(()=>say('정가를 못 가져옴. 구매처에서 확인해 직접 입력',true));return}
     $('f-price').value=pr;setTimeout(()=>say('정가를 채움. 할인가가 아닌지 확인'));
   });
 });

@@ -687,6 +687,7 @@ let fitW=0;
 function fit(){
   const open=stack.querySelector('.folder.open');
   /* 탭이 열려 있고 폭이 그대로면(폰 주소창이 접히고 펴질 때) 다시 재지 않음: 재는 동안 페이지가 접혀 스크롤이 맨 위로 튐 */
+  if(!stack.querySelector('.folder'))return;
   if(open&&fitW===innerWidth)return;
   fitW=innerWidth;const keepY=scrollY;
   const wrap=head.parentNode;wrap.classList.add('fill','measure');

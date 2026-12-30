@@ -200,8 +200,8 @@ html{background:#EEF2EF}
 body::before{background:linear-gradient(rgba(255,255,255,.52),rgba(255,255,255,.52)),url(img/bg.jpg) center/cover no-repeat}
 .grid{align-items:start}
 @media (min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cm,.intro,.meta,.inci p{text-align:justify;text-justify:inter-character;word-break:normal;overflow-wrap:anywhere}
-.cm{text-wrap:pretty;white-space:pre-line}
+.cm,.intro,.meta,.inci p{text-align:justify;text-justify:inter-character;word-break:normal;overflow-wrap:anywhere;text-wrap:wrap;text-wrap-style:auto;letter-spacing:-.02em}
+.cm{white-space:pre-line}
 .lb{font-size:11.5px;margin:5px 0 0}
 .tx{position:relative}
 .meta{font-size:13px;opacity:.86}
@@ -252,7 +252,7 @@ body::before{background:url(img/bg.jpg) center/cover no-repeat}
 .card.big h4{font-size:21px}
 .card.big .ph{height:230px}
 @media (min-width:600px){.card.big{grid-column:span 2;flex-direction:row}.card.big>a,.card.big>.ph{flex:0 0 42%}.card.big .ph{height:250px;margin-bottom:16px}.card.big .tx{flex:1;min-width:0}}
-.meta,.intro{text-wrap:pretty}
+
 .cr{white-space:nowrap;letter-spacing:0;font:500 11px/1.6 Pretendard,sans-serif;font-size:min(11px,2.66vw)}
 .src{margin:9px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .src span{font:600 11.5px/1 Pretendard,sans-serif;letter-spacing:.04em;padding:5px 8px;border:1px solid var(--plum);color:var(--plum)}

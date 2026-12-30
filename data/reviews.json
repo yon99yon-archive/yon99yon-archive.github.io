@@ -626,20 +626,26 @@
    "cat": "skincare",
    "group": "",
    "label": "ESTHEDERM",
-   "name": "에스테덤 프로폴리스",
-   "url": "",
-   "img": "",
-   "comment": "추워지는 계절에 강력 추천",
+   "name": "에스테덤 인텐시브 프로폴리스+ 징크 세럼-로션",
+   "url": "https://www.caretobeauty.com/fr/en/esthederm-intensive-propolis-zinc-serum-lotion-130ml/",
+   "img": "img/n04-myaczsi6.png",
+   "comment": "아 뭔가 보습도 모르겠고 필링도 모르겠고 건조해지긴 하는데 피지도 쌓인다 싶은 환절기와 겨울에 정말정말 강력 추천. 직구할 가치 있음. 화장솜(펠드아포테케 3겹)에 듬뿍 적셔서 건조한 곳은 살짝 쓸듯이 피지 쌓인 곳은 살짝 둥글리듯 도포해 주고 간단하게 보습제만 바르면 그냥. 그냥 끝. 페어링 보습제는 @에스테덤 비타민E2 세럼 추천.",
    "inci": {
-    "text": ""
+    "text": "AQUA/WATER/EAU*, METHYLPROPANEDIOL, PROPANEDIOL, POLYSORBATE 20, SODIUM CITRATE, ZINC GLUCONATE, CITRIC ACID, SALICYLIC ACID, PROPOLIS EXTRACT, PROPYLENE GLYCOL, FRAGRANCE (PARFUM), CARNOSINE, DISODIUM ADENOSINE TRIPHOSPHATE, LAMINARIA DIGITATA EXTRACT. [ES500]\n*CELLULAR WATER (AQUA/DISODIUM ADENOSINE TRIPHOSPHATE/CARNOSINE/MINERAL SALTS)"
    },
-   "summary": "",
+   "summary": "ZINC GLUCONATE 중심 진정. 각질 케어(BHA), 항산화(CARNOSINE) 보조. 유분 없는 수분 제형. 향료 포함. 민감·붉은기, 각질·결 추천. 향 민감하면 주의.",
    "provided": false,
    "bought": true,
-   "sub": "액티브",
+   "sub": "필링",
    "brand": "ESTHEDERM",
    "created": "2026-12-28T06:23:00.000Z",
-   "tags": []
+   "tags": [
+    "강추",
+    "정착"
+   ],
+   "price": "47,60€",
+   "showDate": false,
+   "updated": "2026-12-30T16:38:18.151Z"
   },
   {
    "id": "n05",

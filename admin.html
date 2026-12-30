@@ -31,7 +31,8 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 #adm .row>input,#adm .row>select{flex:1;min-width:0}
 #adm .row>button{white-space:nowrap}
 #adm .view{display:none}#adm .view.on{display:block}
-#adm .item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #ddd}
+#adm .item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #ddd;scroll-margin-top:12px}
+#adm .item.here{background:#F3E6EE;box-shadow:-8px 0 0 #F3E6EE,8px 0 0 #F3E6EE}
 #adm .item img,#adm .item .noimg{width:52px;height:52px;object-fit:contain;border:1px solid #ddd;flex:none}
 #adm .item .t{flex:1;min-width:0}
 #adm .item .t b{display:block;font-weight:600;line-height:1.3}
@@ -276,6 +277,15 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
 }));
 const catOf=id=>data.categories.find(c=>c.id===id);
 function renderAll(){renderFilter();renderList();renderCats()}
+/* 글 목록에서 그 글이 화면 위쪽에 오게 */
+function showItem(id){
+  if(!id)return;
+  let el=[...$('list').querySelectorAll('.item')].find(x=>x.dataset.id===id);
+  if(!el&&$('filter').value){$('filter').value='';renderList();el=[...$('list').querySelectorAll('.item')].find(x=>x.dataset.id===id)}
+  if(!el)return;
+  const go=()=>el.scrollIntoView({block:'start'});go();requestAnimationFrame(go);setTimeout(go,350);
+  el.classList.add('here');setTimeout(()=>el.classList.remove('here'),2500);
+}
 function renderFilter(){
   const f=$('filter'),keep=f.value;
   f.replaceChildren(h('option',{value:'',text:'전체 ('+data.reviews.length+')'}),...data.categories.map(c=>h('option',{value:c.id,text:c.name+' ('+data.reviews.filter(r=>r.cat===c.id).length+')'})));
@@ -289,7 +299,7 @@ function renderList(){
     const rs=data.reviews.filter(r=>r.cat===c.id);
     box.append(h('p',{class:'hd',text:c.name+' '+rs.length}));
     if(!rs.length)box.append(h('p',{class:'note',text:'아직 넣은 리뷰 없음'}));
-    rs.forEach((r,i)=>box.append(h('div',{class:'item'},thumb(r),
+    rs.forEach((r,i)=>box.append(h('div',{class:'item','data-id':r.id},thumb(r),
       h('div',{class:'t'},h('b',{text:r.name}),h('span',{text:[r.sub,r.group,r.label,r.provided&&'제품제공',r.bought&&'직접구매'].filter(Boolean).join(' · ')})),
       h('div',{class:'b'},
         h('button',{type:'button',class:'sm',text:'↑','aria-label':r.name+' 위로',disabled:i===0,onclick:()=>move(r,-1)}),
@@ -403,7 +413,7 @@ function applyDraft(d){
 }
 ['input','change'].forEach(ev=>$('v-form').addEventListener(ev,e=>{if(e.target.id&&e.target.type!=='file')saveDraft()}));
 $('f-draftclear').addEventListener('click',()=>{const id=editing;clearDraft();openForm(id)});
-$('f-cancel').addEventListener('click',()=>{clearDraft();view('list')});
+$('f-cancel').addEventListener('click',()=>{const id=editing;clearDraft();view('list');showItem(id)});
 $('f-save').addEventListener('click',()=>{
   const name=$('f-name').value.trim();
   if(!name){say('제품명 필요',true);$('f-name').focus();return}
@@ -423,7 +433,7 @@ $('f-save').addEventListener('click',()=>{
     if(!old){if($('f-pos').value==='start'){const i=data.reviews.findIndex(x=>x.cat===r.cat);if(i<0)data.reviews.push(r);else data.reviews.splice(i,0,r)}else data.reviews.push(r)}
     await saveData((old?'수정: ':'추가: ')+name);
     await shareFiles(r,F.newImg,F.ext).catch(()=>say('리뷰는 저장됨. 공유 카드 만들기는 실패',true));
-    F.newImg=null;clearDraft();renderAll();view('list');
+    F.newImg=null;clearDraft();renderAll();view('list');showItem(r.id);
     if(before!==img&&localImg(before)&&!data.reviews.some(x=>x.img===before))await delFile(before).catch(()=>{});
   });
 });

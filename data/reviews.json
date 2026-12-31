@@ -1804,20 +1804,24 @@
    "sub": "필링",
    "label": "필링 · AVÈNE",
    "brand": "AVÈNE",
-   "name": "아벤느 클리낭스 아하 세럼",
-   "url": "",
-   "img": "",
-   "comment": "롤링해서 흡수. 각질제거와 보습이 한 번에",
+   "name": "아벤느 클리낭스 아하 클리어 세럼",
+   "url": "https://app.shopping.naver.com/bridge/s/FaeYDMjz",
+   "img": "img/p026-mybx22vi.png",
+   "comment": "롤링해서 흡수. 각질제거와 보습이 한 번에 됨. 진짜 매끈매끈… 여름이 제철.",
    "inci": {
-    "text": ""
+    "text": "온천수\n글리세린\n펜틸렌글라이콜\n석시닉애씨드\n락틱애씨드\n소듐하이드록사이드\n글루타믹애씨드\n소듐벤조에이트\n정제수\n잔탄검"
    },
-   "summary": "",
+   "summary": "글리세린 중심 보습. 각질 케어(AHA) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 수분 부족, 각질·결 추천.",
    "tags": [
-    "추천"
+    "강추",
+    "재구매"
    ],
-   "price": "",
+   "price": "48,000원",
    "created": "2026-12-28T16:00:25Z",
-   "bought": true
+   "bought": true,
+   "showDate": true,
+   "provided": false,
+   "updated": "2026-12-31T18:47:44.670Z"
   },
   {
    "id": "p027",

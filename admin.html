@@ -410,7 +410,22 @@ function fillCats(sel){$('f-cat').replaceChildren(...data.categories.map(c=>h('o
 const TAGS=['강추','추천','애매','불호','정착','재구매','단종','비추'];
 TAGS.forEach((t,i)=>$('f-tags').append(h('label',{class:'chk',for:'f-t'+i,style:'margin-top:0'},h('input',{type:'checkbox',id:'f-t'+i}),' '+t)));
 function fillGroups(){const c=catOf($('f-cat').value);$('f-scentbox').hidden=$('f-cat').value!=='perfume';const sb=$('f-sub'),keep=sb.value;sb.replaceChildren(h('option',{value:'',text:'없음'}),...((c&&c.subs)||[]).map(x=>h('option',{value:x,text:x})));sb.value=[...sb.options].some(o=>o.value===keep)?keep:'';$('f-groups').replaceChildren(...(c?c.groups:[]).map(g=>h('option',{value:g.name})))}
-$('f-cat').addEventListener('change',fillGroups);
+$('f-cat').addEventListener('change',()=>{fillGroups();relabel()});
+/* 라벨: 세부 분류·브랜드를 바꾸면 따라 바뀜. 직접 쓴 앞부분(예: 딥클렌징 마스크)은 그대로 둠 */
+let LB={sub:'',brand:''};
+const lbAuto=(sub,brand)=>[sub,brand].filter(Boolean).join(' · ');
+function lbNext(label,o,n){
+  const eq=(a,b)=>String(a).trim().toUpperCase()===String(b).trim().toUpperCase();
+  label=String(label||'').trim();
+  if(!label||eq(label,lbAuto(o.sub,o.brand)))return lbAuto(n.sub,n.brand);
+  let ps=label.split('·').map(x=>x.trim()).filter(Boolean);
+  if(o.brand&&ps.length&&eq(ps[ps.length-1],o.brand)){if(n.brand)ps[ps.length-1]=n.brand;else ps.pop()}
+  if(o.sub&&ps.length&&eq(ps[0],o.sub)&&!(ps.length===1&&eq(o.sub,o.brand))){if(n.sub)ps[0]=n.sub;else ps.shift()}
+  return ps.join(' · ');
+}
+function lbSync(){LB={sub:$('f-sub').value,brand:$('f-brand').value.trim()}}
+function relabel(){const n={sub:$('f-sub').value,brand:$('f-brand').value.trim()};if(n.sub===LB.sub&&n.brand===LB.brand)return;$('f-label').value=lbNext($('f-label').value,LB,n);LB=n}
+$('f-sub').addEventListener('change',relabel);$('f-brand').addEventListener('change',relabel);
 function linkBtn(hot){
   const u=$('f-url').value.trim(),ok=/^https?:\/\//i.test(u);
   $('f-open').hidden=!ok;if(ok)$('f-openlink').href=u;
@@ -428,7 +443,7 @@ function openForm(id){
   $('f-inci').value=(r.inci||{}).text||'';$('f-summary').value=r.summary||'';count();$('f-created').value=r.created?kday(r.created):'';$('f-scent').value=scentText(r.scent);$('f-scentnote').value=(r.scent&&r.scent.note)||'';$('f-scentfile').value='';
   $('f-imgurl').value='';$('f-pos').value='end';
   $('f-sub').value=[...$('f-sub').options].some(o=>o.value===(r.sub||''))?(r.sub||''):'';$('f-brand').value=r.brand||'';$('f-price').value=r.price||'';TAGS.forEach((t,i)=>$('f-t'+i).checked=(r.tags||[]).includes(t));$('f-brands').replaceChildren(...[...new Set(data.reviews.map(x=>x.brand).filter(Boolean))].sort().map(b=>h('option',{value:b})));$('f-date').checked=!!r.showDate;$('f-provided').checked=!!r.provided;$('f-bought').checked=!!r.bought;$('f-last').textContent=r.updated?'마지막 수정 '+new Date(r.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'저장하면 그 시각이 수정일시로 기록됨';
-  $('f-pos').hidden=$('f-poslabel').hidden=!!id;
+  $('f-pos').hidden=$('f-poslabel').hidden=!!id;lbSync();
   F={img:r.img||'',newImg:null,ext:'jpg'};setPreview(F.img);linkBtn(false);
   $('f-incisrc').hidden=true;$('f-res').replaceChildren();$('f-cands').replaceChildren();$('f-ac').replaceChildren();
   $('sec-link').open=true;$('sec-inci').open=!!((r.inci||{}).text||r.summary||(r.scent&&r.cat==='perfume'));$('sec-etc').open=false;$('f-draft').hidden=true;
@@ -443,7 +458,7 @@ function applyDraft(d){
   const v=d.v||{};if(!(v['f-name']||v['f-comment']||v['f-inci']))return;
   if([...$('f-cat').options].some(o=>o.value===v['f-cat'])){$('f-cat').value=v['f-cat'];fillGroups()}
   DF.slice(1).forEach(i=>{if(v[i]!=null&&(i!=='f-sub'||[...$('f-sub').options].some(o=>o.value===v[i])))$(i).value=v[i]});
-  DC.forEach(i=>$(i).checked=!!v[i]);count();linkBtn(false);
+  DC.forEach(i=>$(i).checked=!!v[i]);count();linkBtn(false);lbSync();
   if(v['f-inci']||v['f-summary'])$('sec-inci').open=true;
   $('f-draft').hidden=false;
 }

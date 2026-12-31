@@ -758,7 +758,7 @@ function renderFind(){
   if(!q){if(wasOpen)show(lastId,false);return}
   const res=search(q);
   const body=res.length?'<div class="vl">'+res.map(tile).join('')+'</div>':'<p class="empty">맞는 리뷰 없음</p>';
-  stack.insertAdjacentHTML('beforeend','<section class="folder" id="find" style="'+PAL('#C0B9BC').css+';--x:30%;z-index:'+(D.categories.length+1)+'">\n<h2 class="th"><button class="tab" type="button" aria-expanded="false" aria-controls="find-sheet">검색<i>'+String(res.length).padStart(2,'0')+'</i></button></h2>\n<div class="sheet" id="find-sheet"><div class="in">'+body+'</div></div>\n</section>');
+  stack.insertAdjacentHTML('beforeend','<section class="folder" id="find" style="'+PAL('#C0B9BC').css+';--x:30%;z-index:'+(D.categories.length+1)+'">\n<h2 class="th"><button class="tab" type="button" aria-expanded="false" aria-controls="find-sheet" aria-label="검색 결과">search<i>'+String(res.length).padStart(2,'0')+'</i></button></h2>\n<div class="sheet" id="find-sheet"><div class="in">'+body+'</div></div>\n</section>');
   show('find',false);
   qr.hidden=false;qr.textContent=res.length?'결과 '+res.length+'개 보기 ↓':'맞는 리뷰 없음';qr.disabled=!res.length;
 }

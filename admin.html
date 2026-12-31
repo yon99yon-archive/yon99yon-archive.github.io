@@ -234,17 +234,29 @@ function explain(e){
   if(e.status===403)return '권한 없음. 토큰에 이 저장소의 Contents 읽기·쓰기 권한 필요';
   if(e.status===404)return '저장소나 파일을 못 찾음. 설정의 조직·저장소 이름과 토큰 권한 확인';
   if(e.status===409||e.status===422)return '저장소 쪽 내용이 바뀌어 있음. 새로고침 후 다시';
+  if(e.net)return (stage?stage+' 중 ':'')+'연결이 끊김(세 번 시도). 입력한 내용은 그대로 있음. 잠시 뒤 저장을 다시 누르기';
   return '실패: '+(e.message||e);
 }
 async function run(label,fn){
-  if(busy)return;busy=true;say(label);
+  if(busy)return;busy=true;stage='';say(label);
   try{await fn();say('')}catch(e){console.error(e);say(explain(e),true)}finally{busy=false}
 }
 
 /* ---------- GitHub ---------- */
 const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let stage='';
 async function gh(path,opt){
   opt=opt||{};
+  /* 연결이 끊긴 경우: 읽기는 자동으로 다시 시도, 쓰기는 올라갔는지 확인한 뒤 다시 시도(putFile) */
+  const read=!opt.method||opt.method==='GET';
+  for(let n=0;;n++){
+    try{return await gh1(path,opt)}
+    catch(e){if(e.status||!read||n>=2){if(!e.status)e.net=true;throw e}await wait(700*(n+1))}
+  }
+}
+async function blobSha(b64){const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),head=new TextEncoder().encode('blob '+bin.length+'\0'),all=new Uint8Array(head.length+bin.length);all.set(head);all.set(bin,head.length);const h=await crypto.subtle.digest('SHA-1',all);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function gh1(path,opt){
   const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.token,'X-GitHub-Api-Version':'2022-11-28'},opt.headers||{})}));
   if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const er=new Error(m||('HTTP '+r.status));er.status=r.status;throw er}
   return opt.raw?r.text():r.json();
@@ -255,8 +267,21 @@ const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,''
 const ref=()=>'?ref='+encodeURIComponent(cfg.branch);
 function who(body){if(cfg.author)body.author=body.committer={name:cfg.author,email:EMAIL};return body}
 async function shaOf(path){try{return (await gh('/contents/'+encPath(path)+ref())).sha}catch(e){if(e.status===404)return null;throw e}}
-function putFile(path,b64,msg,known){const body=who({message:msg,content:b64,branch:cfg.branch});if(known)body.sha=known;return gh('/contents/'+encPath(path),{method:'PUT',body:JSON.stringify(body)})}
-async function delFile(path){const s=await shaOf(path);if(s)await gh('/contents/'+encPath(path),{method:'DELETE',body:JSON.stringify(who({message:'사진 정리: '+path,sha:s,branch:cfg.branch}))})}
+async function putFile(path,b64,msg,known){
+  const body=who({message:msg,content:b64,branch:cfg.branch});if(known)body.sha=known;
+  for(let n=0;;n++){
+    try{return await gh('/contents/'+encPath(path),{method:'PUT',body:JSON.stringify(body)})}
+    catch(e){
+      if(!e.net||n>=2)throw e;
+      await wait(900*(n+1));
+      /* 응답만 못 받았을 수 있음: 올라간 내용이 보낸 것과 같으면 성공으로 봄 */
+      const now=await shaOf(path),mine=await blobSha(b64).catch(()=>'');
+      if(now&&mine&&now===mine)return {content:{sha:now}};
+      if(now!==(known||null))throw e;
+    }
+  }
+}
+async function delFile(path){for(let n=0;;n++){const s=await shaOf(path);if(!s)return;try{await gh('/contents/'+encPath(path),{method:'DELETE',body:JSON.stringify(who({message:'사진 정리: '+path,sha:s,branch:cfg.branch}))});return}catch(e){if(!e.net||n>=2)throw e;await wait(900*(n+1))}}}
 async function load(){
   const j=await gh('/contents/data/reviews.json'+ref());
   sha=j.sha;
@@ -433,9 +458,9 @@ $('f-save').addEventListener('click',()=>{
   run('저장 중…',async()=>{
     const old=editing?data.reviews.find(x=>x.id===editing):null;
     const r=old||{id:'r'+Date.now().toString(36)};
-    const before=r.img||'';
+    const before=(F.up&&F.up.id===r.id&&F.up.b64===F.newImg)?F.up.before:(r.img||'');
     let img=F.img;
-    if(F.newImg){img='img/'+r.id+'-'+Date.now().toString(36)+'.'+(F.ext||'jpg');await putFile(img,F.newImg,'사진: '+name)}
+    if(F.newImg){if(F.up&&F.up.b64===F.newImg&&F.up.id===r.id)img=F.up.path;else{stage='사진 올리기';img='img/'+r.id+'-'+Date.now().toString(36)+'.'+(F.ext||'jpg');await putFile(img,F.newImg,'사진: '+name);F.up={b64:F.newImg,path:img,id:r.id,before:before}}}
     Object.assign(r,{cat:$('f-cat').value,group:$('f-group').value.trim(),label:$('f-label').value.trim(),name:name,url:url,img:img,comment:$('f-comment').value.trim(),
       inci:{text:$('f-inci').value.trim()},summary:$('f-summary').value.trim().slice(0,140),sub:$('f-sub').value,brand:$('f-brand').value.trim(),price:$('f-price').value.trim(),tags:TAGS.filter((t,i)=>$('f-t'+i).checked),showDate:$('f-date').checked,provided:$('f-provided').checked,bought:$('f-bought').checked,updated:new Date().toISOString()});
     const sc=scentParse($('f-scent').value);if(r.cat==='perfume'&&sc.length)r.scent={acc:sc,note:$('f-scentnote').value.trim().slice(0,60),src:'프래그런티카 메인 어코드'};else delete r.scent;
@@ -443,9 +468,9 @@ $('f-save').addEventListener('click',()=>{
     if(r.group&&c&&!c.groups.some(g=>g.name===r.group))c.groups.push({name:r.group,intro:''});
     {const cv=$('f-created').value;if(cv&&cv!==(r.created?kday(r.created):''))r.created=cv+'T12:00:00+09:00';else if(!r.created)r.created=new Date().toISOString()}
     if(!old){if($('f-pos').value==='start'){const i=data.reviews.findIndex(x=>x.cat===r.cat);if(i<0)data.reviews.push(r);else data.reviews.splice(i,0,r)}else data.reviews.push(r)}
-    await saveData((old?'수정: ':'추가: ')+name);
+    stage='리뷰 저장';await saveData((old?'수정: ':'추가: ')+name);stage='';
     await shareFiles(r,F.newImg,F.ext).catch(()=>say('리뷰는 저장됨. 공유 카드 만들기는 실패',true));
-    F.newImg=null;clearDraft();renderAll();view('list');showItem(r.id);
+    F.newImg=null;F.up=null;clearDraft();renderAll();view('list');showItem(r.id);
     if(before!==img&&localImg(before)&&!data.reviews.some(x=>x.img===before))await delFile(before).catch(()=>{});
   });
 });

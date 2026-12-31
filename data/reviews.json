@@ -1677,18 +1677,23 @@
    "brand": "GOODAL",
    "name": "구달 애플민트 아하바하 리퀴드",
    "url": "",
-   "img": "",
-   "comment": "아무 때나 쓰는 아하바하. 단종 아니길",
+   "img": "img/p020-mybonsq5.png",
+   "comment": "아하바하가 활성 가능한 농도로 들어간 제품 중에 이만큼 제형 좋고 자극 적은 제품이 존재했었나? 애초에 폐쇄몰이나 아이허브에서 샀으니 더 바라지도 않음 제발 재출시해라",
    "inci": {
-    "text": ""
+    "text": "Mentha Suaveolens Leaf Extract(67%), Butylene Glycol, Sodium Hydroxide, Mandelic Acid(26,700ppm), Lactic Acid(26,694ppm), Glycolic Acid(26,670ppm), Salicylic Acid(20,000ppm), 1,2-Hexanediol, Water, Glycerin, Polyglyceryl-10 Myristate, Polyglyceryl-10 Laurate, Panthenol, Betaine, Allantoin, Rosmarinus Officinalis (Rosemary) Leaf Oil, Hydroxyethylcellulose, Sodium Hyaluronate, Pyrus Malus (Apple) Fruit Extract, Malic Acid(0.002ppm)"
    },
-   "summary": "",
+   "summary": "Mandelic Acid·Lactic Acid 중심 각질 케어(AHA·BHA). 보습(Glycerin), 진정(Panthenol) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 각질·결, 수분 부족 추천.",
    "tags": [
-    "추천"
+    "강추",
+    "재구매",
+    "단종"
    ],
-   "price": "",
+   "price": "20,000원",
    "created": "2026-12-28T16:00:19Z",
-   "bought": true
+   "bought": true,
+   "showDate": true,
+   "provided": false,
+   "updated": "2026-12-31T14:52:41.040Z"
   },
   {
    "id": "p021",

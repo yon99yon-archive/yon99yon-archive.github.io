@@ -1624,20 +1624,23 @@
    "sub": "필링",
    "label": "필링 · ESTHEDERM",
    "brand": "ESTHEDERM",
-   "name": "에스테덤 인텐시브 아하필",
-   "url": "",
-   "img": "",
-   "comment": "아하+바하 12%. 매우 따끔함. 보습·매끈함·좁쌀 정리까지. 직구",
+   "name": "에스테덤 인텐시브 아하필 컨센트레이티드 세럼",
+   "url": "https://www.caretobeauty.com/kr/esthederm-intensive-aha-peel-concentrated-serum-30ml/",
+   "img": "img/p018-mybo3jyo.png",
+   "comment": "아하+바하 12%. 매우 따끔함. 필링 고수만 추천. 보습·매끈함·좁쌀 정리까지. 직구",
    "inci": {
-    "text": ""
+    "text": "AQUA/WATER/EAU*, PROPYLHEPTYL CAPRYLATE, PROPANEDIOL, GLYCOLIC ACID, CITRIC ACID, SODIUM HYDROXIDE, LACTIC ACID, GLYCERIN, SALICYLIC ACID, ARACHIDYL ALCOHOL, AMMONIUM ACRYLOYLDIMETHYLTAURATE/VP COPOLYMER, BEHENYL ALCOHOL, FRAGRANCE (PARFUM), ARGININE, PENTYLENE GLYCOL, RHAMNOSE, ARACHIDYL GLUCOSIDE, XANTHAN GUM, 1,2-HEXANEDIOL, CAPRYLYL GLYCOL, DISODIUM EDTA, POLYACRYLAMIDE, C13-14 ISOPARAFFIN, PROPYLENE GLYCOL, LAURETH-7, TOCOPHEROL, CARNOSINE, DISODIUM ADENOSINE TRIPHOSPHATE, FARNESOL, LAMINARIA DIGITATA EXTRACT. [ES288] * CELLULAR WATER (AQUA/DISODIUM ADENOSINE TRIPHOSPHATE/CARNOSINE/MINERAL SALTS)"
    },
-   "summary": "",
+   "summary": "GLYCOLIC ACID·LACTIC ACID 중심 각질 케어(AHA·BHA). 보습(GLYCERIN), 유분(BEHENYL ALCOHOL) 보조. 유분 가벼운 제형. 향료 포함. 각질·결, 수분 부족 추천.",
    "tags": [
     "추천"
    ],
-   "price": "",
+   "price": "98.44 €",
    "created": "2026-12-28T16:00:17Z",
-   "bought": true
+   "bought": true,
+   "showDate": true,
+   "provided": false,
+   "updated": "2026-12-31T14:36:56.692Z"
   },
   {
    "id": "p019",

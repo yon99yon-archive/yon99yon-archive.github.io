@@ -3,8 +3,8 @@
   {
    "id": "routine",
    "name": "routine",
-   "c": "#E8DEDE",
-   "fg": "#2A1030",
+   "c": "#C0B9BC",
+   "fg": "#432437",
    "x": "6%",
    "groups": [],
    "subs": [
@@ -15,8 +15,8 @@
   {
    "id": "skincare",
    "name": "skincare",
-   "c": "#BCD1C7",
-   "fg": "#2A1030",
+   "c": "#A6BAC6",
+   "fg": "#432437",
    "x": "52%",
    "groups": [],
    "subs": [
@@ -30,8 +30,8 @@
   {
    "id": "makeup",
    "name": "makeup",
-   "c": "#6E2148",
-   "fg": "#FFFFFF",
+   "c": "#6F2E49",
+   "fg": "#C0B9BC",
    "x": "24%",
    "groups": [],
    "subs": [
@@ -45,8 +45,8 @@
   {
    "id": "motd",
    "name": "#MOTD",
-   "c": "#BDDEDD",
-   "fg": "#2A1030",
+   "c": "#A6BAC6",
+   "fg": "#432437",
    "x": "78%",
    "groups": [],
    "subs": []
@@ -54,8 +54,8 @@
   {
    "id": "hair-body",
    "name": "hair & body",
-   "c": "#9DBFD0",
-   "fg": "#2A1030",
+   "c": "#C0B9BC",
+   "fg": "#432437",
    "x": "38%",
    "groups": [
     {
@@ -71,8 +71,8 @@
   {
    "id": "perfume",
    "name": "perfume",
-   "c": "#5C3268",
-   "fg": "#FFFFFF",
+   "c": "#432437",
+   "fg": "#C0B9BC",
    "x": "92%",
    "groups": [],
    "subs": [
@@ -83,8 +83,8 @@
   {
    "id": "etc",
    "name": "tool & etc",
-   "c": "#8C9273",
-   "fg": "#2A1030",
+   "c": "#C0B9BC",
+   "fg": "#432437",
    "x": "14%",
    "groups": [],
    "subs": [
@@ -96,8 +96,8 @@
   {
    "id": "articles",
    "name": "articles",
-   "c": "#34283F",
-   "fg": "#FFFFFF",
+   "c": "#6F2E49",
+   "fg": "#C0B9BC",
    "x": "64%",
    "groups": [],
    "subs": []

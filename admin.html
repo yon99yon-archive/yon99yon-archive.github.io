@@ -932,7 +932,7 @@ function acUpdate(){
 ['input','click','keyup'].forEach(ev=>ta.addEventListener(ev,acUpdate));
 
 /* ---------- 카테고리 ---------- */
-const fgFor=c=>{const n=parseInt(c.slice(1),16),l=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255;return l>.6?'#2A1030':'#FFFFFF'};
+const fgFor=c=>{const n=parseInt(c.slice(1),16),l=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255;return l>.6?'#432437':'#C0B9BC'};
 function renderCats(){
   const box=$('cats');box.replaceChildren();$('c-goat').value=(data.settings||{}).goat||'';
   data.categories.forEach((c,i)=>{
@@ -964,7 +964,7 @@ $('c-add').addEventListener('click',()=>{
   if(data.categories.some(c=>c.name===name)){say('같은 이름의 카테고리가 있음',true);return}
   let id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   if(!id||/^r-/.test(id)||data.categories.some(c=>c.id===id))id='c'+Date.now().toString(36);
-  const pal=['#E2ECE9', '#FAD2E1', '#FFF1E6', '#BEE1E6', '#CDDAFD', '#EAE4E9', '#F0EFEB', '#FDE2E4', '#DFE7FD'],n=data.categories.length,c=pal[n%pal.length];
+  const pal=['#C0B9BC', '#A6BAC6', '#6F2E49', '#432437'],n=data.categories.length,c=pal[n%pal.length];
   data.categories.push({id:id,name:name,c:c,fg:fgFor(c),x:[10,32,50,22,44,58,6][n%7]+'%',subs:[],groups:[]});
   $('c-new').value='';setDirty(true);renderAll();
 });

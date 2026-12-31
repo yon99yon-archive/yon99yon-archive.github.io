@@ -433,9 +433,9 @@ body::before{background:url(img/bg.jpg) center/cover no-repeat}
 .fail{margin:0;padding:30px 20px;text-align:center;font:400 14px/1.5 "Courier Prime",Pretendard,monospace}
 </style>
 <script>
-function PAL(c){var T={'#C0B9BC':['#432437','#A6BAC6','#A6BAC6','#6F2E49'],'#A6BAC6':['#432437','#C0B9BC','#C0B9BC','#6F2E49'],'#6F2E49':['#C0B9BC','#432437','#C0B9BC','#C0B9BC'],'#432437':['#C0B9BC','#6F2E49','#C0B9BC','#C0B9BC']};
+function PAL(c){var T={'#C0B9BC':['#432437','#A6BAC6','#FFFFFF','#6F2E49'],'#A6BAC6':['#432437','#C0B9BC','#FFFFFF','#6F2E49'],'#6F2E49':['#C0B9BC','#432437','#FFFFFF','#C0B9BC'],'#432437':['#C0B9BC','#6F2E49','#FFFFFF','#C0B9BC']};
 c=String(c||'').trim().toUpperCase();if(!T[c]){var m=/^#([0-9A-F]{6})$/.exec(c),k='#C0B9BC',d=1e9;if(m){var n=parseInt(m[1],16);for(var h in T){var q=parseInt(h.slice(1),16),e=Math.pow((n>>16)-(q>>16),2)+Math.pow((n>>8&255)-(q>>8&255),2)+Math.pow((n&255)-(q&255),2);if(e<d){d=e;k=h}}}c=k}
-var t=T[c];return{bar:(t[2]==='#C0B9BC'?'#A6BAC6':'#C0B9BC'),c:c,fg:t[0],alt:t[1],paper:t[2],on:t[3],css:'--c:'+c+';--fg:'+t[0]+';--alt:'+t[1]+';--paper:'+t[2]+';--bar:'+(t[2]==='#C0B9BC'?'#A6BAC6':'#C0B9BC')+';--on:'+t[3]}}
+var t=T[c];return{bar:'#A6BAC6',c:c,fg:t[0],alt:t[1],paper:t[2],on:t[3],css:'--c:'+c+';--fg:'+t[0]+';--alt:'+t[1]+';--paper:'+t[2]+';--bar:'+'#A6BAC6'+';--on:'+t[3]}}
 </script>
 <script>
 const stack=document.getElementById('stack');
@@ -926,7 +926,7 @@ function openCard(r,t){
 </script>
 <style>
 /* 색: 다섯 가지만 */
-:root{--ink:#432437;--ink-2:#432437;--paper:#C0B9BC;--alt:#A6BAC6;--bar:#A6BAC6;--plum:#6F2E49;--accent:#6F2E49;--line:#708B9C;--hl:#A6BAC6}
+:root{--ink:#432437;--ink-2:#432437;--paper:#FFFFFF;--alt:#A6BAC6;--bar:#A6BAC6;--plum:#6F2E49;--accent:#6F2E49;--line:#708B9C;--hl:#A6BAC6}
 html{background:#432437}
 .folder,#pm{--dim:var(--fg)}
 .card,.card.np,#pm .card.np{--dim:var(--ink)}

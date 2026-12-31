@@ -1600,19 +1600,22 @@
    "label": "필링 · ETAT PUR",
    "brand": "ETAT PUR",
    "name": "에타퓨르 살리실릭애씨드 2%",
-   "url": "",
-   "img": "",
+   "url": "https://www.caretobeauty.com/fr/en/etat-pur-pure-active-a22-salicylic-acid-2-15ml/",
+   "img": "img/p017-mybnt00r.png",
    "comment": "따끔한 건 싫은데 코·이마는 관리해야 할 때. 직구",
    "inci": {
-    "text": ""
+    "text": "AQUA/WATER/EAU*, PROPANEDIOL, SALICYLIC ACID, ALCOHOL, SODIUM CITRATE, SODIUM HYDROXIDE, XANTHAN GUM, LAMINARIA DIGITATA EXTRACT*, CARNOSINE*, DISODIUM ADENOSINE TRIPHOSPHATE*."
    },
-   "summary": "",
+   "summary": "SALICYLIC ACID 중심 각질 케어(BHA). 항산화(CARNOSINE*) 보조. 유분 없는 수분 제형. 알코올 포함. 각질·결 추천.",
    "tags": [
-    "추천"
+    "강추"
    ],
-   "price": "",
+   "price": "21,03 €",
    "created": "2026-12-28T16:00:16Z",
-   "bought": true
+   "bought": true,
+   "showDate": true,
+   "provided": false,
+   "updated": "2026-12-31T14:28:44.596Z"
   },
   {
    "id": "p018",

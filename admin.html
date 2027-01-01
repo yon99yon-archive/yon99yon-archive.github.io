@@ -828,6 +828,16 @@ function sumList(text){
   if(list.length<3)list=fix(t.split(/[,，、;；|\n\t·ㆍ•∙]+|\s{2,}|\s\/\s/));
   return list;
 }
+/* 알코올 함량의 윗선: 전성분은 많은 순서라, 알코올보다 앞에 함량이 적힌 성분이 있으면 알코올은 그 함량 이하 */
+function alcBound(text){
+  const items=String(text||'').replace(/(\d),(\d)/g,'$1\u201a$2').split(/[,，、\n]+/).map(x=>x.trim()).filter(Boolean);
+  const ai=items.findIndex(x=>/^(변성)?알코올$|^에탄올$|^alcohol(denat\.?)?$|^ethanol$/i.test(x.replace(/\([^)]*\)/g,'').replace(/\s+/g,'')));
+  if(ai<1)return null;let b=null;
+  for(let i=0;i<ai;i++){const m=/(\d+(?:\.\d+)?)\s*%/.exec(items[i]);if(m){const v=+m[1];if(b===null||v<b)b=v}}
+  return b;
+}
+const alcWord=(text,warns)=>{const b=alcBound(text);return warns.map(x=>x==='알코올'&&b!==null?'알코올('+b+'% 이하)':x)};
+const alcLow=text=>{const b=alcBound(text);return b!==null&&b<=5};
 function summarize(text,opt){
   opt=opt||{};const boost=opt.boost||[];
   const list=sumList(text);
@@ -863,8 +873,8 @@ function summarize(text,opt){
     const p=[lead.reps.slice(0,o.reps).join('·')+' 중심 '+lead.name+'.'];
     if(aux.length&&o.aux){const used=new Set(lead.reps.slice(0,o.reps)),a2=[];aux.forEach(c=>{if(a2.length>=o.aux)return;if(c.id==='exf'){a2.push(c.name);return}const r=c.reps.find(x=>!used.has(x));if(!r)return;used.add(r);a2.push(c.name+(o.auxRep?'('+r+')':''))});if(a2.length)p.push(a2.join(', ')+' 보조.')}
     if(o.tex)p.push(rich>=6?'유분감 있는 제형.':rich===0?'유분 없는 수분 제형.':'유분 가벼운 제형.');
-    p.push(warns.length?warns.join('·')+' 포함.':'향료·알코올 없음.');
-    if(who.length)p.push(who.join(', ')+' 추천.'+(who.some(x=>/민감|장벽/.test(x))?(warns.some(x=>/향료|에센셜/.test(x))?' 향 민감하면 주의.':warns.includes('알코올')?' 알코올에 예민하면 주의.':''):''));
+    p.push(warns.length?alcWord(text,warns).join('·')+' 포함.':'향료·알코올 없음.');
+    if(who.length)p.push(who.join(', ')+' 추천.'+(who.some(x=>/민감|장벽/.test(x))?(warns.some(x=>/향료|에센셜/.test(x))?' 향 민감하면 주의.':warns.includes('알코올')&&!alcLow(text)?' 알코올에 예민하면 주의.':''):''));
     return p.join(' ');
   };
   const tries=[{reps:2,aux:3,auxRep:1,tex:1},{reps:2,aux:2,auxRep:1,tex:1},{reps:2,aux:2,auxRep:0,tex:1},{reps:2,aux:2,auxRep:0,tex:0},{reps:1,aux:1,auxRep:0,tex:0},{reps:1,aux:0,auxRep:0,tex:0}];
@@ -911,7 +921,7 @@ function sx(text){
   const g=re=>{const o={sum:0,first:-1,reps:[],n:0,pct:''};keys.forEach((k,i)=>{if(!re.test(k))return;o.sum+=w(i);o.n++;if(o.first<0)o.first=i;const m=/(\d+(?:\.\d+)?)\s*%/.exec(list[i]);if(m&&!o.pct)o.pct=m[1]+'%';const nm=sumName(list[i].replace(/\s*\d+(?:\.\d+)?\s*%/,''),k.replace(/\d+(\.\d+)?%/,''));if(o.reps.length<3&&!o.reps.includes(nm))o.reps.push(nm)});return o};
   const c=id=>g(SUM_CATS.find(x=>x[0]===id)[3]),warns=SUM_WARN.filter(x=>keys.some(k=>x[1].test(k))).map(x=>x[0]);
   const G={};for(const k in SX)G[k]=g(SX[k]);
-  return {list,keys,g,c,G,warns,warnText:warns.length?warns.join('·')+' 포함.':'향료·알코올 없음.',top:(k,n)=>G[k].first>=0&&G[k].first<n,has:k=>G[k].sum>0};
+  return {list,keys,g,c,G,warns,warnText:warns.length?alcWord(text,warns).join('·')+' 포함.':'향료·알코올 없음.',top:(k,n)=>G[k].first>=0&&G[k].first<n,has:k=>G[k].sum>0};
 }
 /* 우선순위 숫자가 큰 조각부터 빼서 140자에 맞춤 */
 function sxFit(parts){let p=parts.filter(x=>x&&x[0]);for(;;){const s=p.map(x=>x[0]).join(' ');if(s.length<=140||p.length<=1)return s.slice(0,140);const mx=Math.max(...p.map(x=>x[1]));p.splice(p.map(x=>x[1]).lastIndexOf(mx),1)}}
@@ -1329,7 +1339,7 @@ if(cfg.token&&cfg.owner&&cfg.repo){view('list');run('불러오는 중…',load).
 <p class="note" id="ver" style="margin:18px 0 90px;text-align:center"></p>
 <script>
 /* 버전 표시: 브라우저가 예전 관리 페이지를 붙들고 있으면 알려 줌 */
-const ADMIN_VER='2027-01-02 06:40';
+const ADMIN_VER='2027-01-02 06:48';
 (function(){const v=document.getElementById('ver');v.textContent='관리 페이지 버전 '+ADMIN_VER;
   const chk=()=>fetch('admin.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const ADMIN_VER='([^']+)'/.exec(t);if(m&&m[1]!==ADMIN_VER){v.textContent='';const b=document.createElement('button');b.type='button';b.textContent='새 버전('+m[1]+') 있음 · 눌러서 받기';b.onclick=()=>{location.href='admin.html?v='+Date.now()};v.append('지금 버전 '+ADMIN_VER+' ',b);if(typeof say==='function')say('관리 페이지 새 버전 있음. 맨 아래 버튼으로 받기',true)}}).catch(()=>{});
   chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});

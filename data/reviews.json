@@ -6272,6 +6272,33 @@
    "bought": true,
    "updated": "2027-01-01T21:53:46.595Z",
    "created": "2027-01-01T21:53:46.595Z"
+  },
+  {
+   "id": "rmydjisih",
+   "cat": "skincare",
+   "group": "",
+   "label": "필링",
+   "name": "마몽드 포어 컨트롤 피어니 리퀴드 마스크",
+   "url": "https://www.amoremall.com/kr/ko/product/detail?onlineProdSn=68967&onlineProdCode=110650001478&utm_source=share&utm_medium=share&utm_campaign=share_prd_68967",
+   "img": "img/rmydjisih-mydjisii.png",
+   "comment": "포어? 컨트롤? 유분 덜 올라옴? 진짜 뭔 말인지… 무슨 목적의 제품인지도 모르겠음 끈덕이고 밀리고…",
+   "inci": {
+    "text": "정제수, 나이아신아마이드(100,000 ppm), 프로필렌글라이콜, 부 틸렌글라이콜, 트라이프로필렌글라이콜, 1,2-핵산다이올, 이노시 톨, 징크피씨에이(5,000 ppm), 프로판다이올, 피피지-13-데실테 트라데세스-24, 에틸헥실글리세린, 글루코노락톤, 스핑고모나스 발효추출물, 트로메타민, 향료, 페퍼민트오일, 작약뿌리추출물(9.\n8 ppm), 토코페롤, 작약꽃추출물(0.2 ppm)"
+   },
+   "summary": "PHA 각질 케어(글루코노락톤). 산 함량 표기 없음. 보습(징크피씨에이) 보조. 향료·에센셜오일 포함. 자극 적게 시작할 때 추천.",
+   "sub": "필링",
+   "brand": "",
+   "price": "30,000원",
+   "state": "",
+   "tags": [
+    "불호",
+    "비추"
+   ],
+   "showDate": false,
+   "provided": false,
+   "bought": true,
+   "updated": "2027-01-01T22:04:21.082Z",
+   "created": "2027-01-01T22:04:21.082Z"
   }
  ],
  "settings": {

@@ -139,6 +139,8 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 <div class="row" style="margin-top:8px"><button type="button" id="f-up">사진 업로드</button><button type="button" id="f-paste">붙여넣기</button><button type="button" id="f-edit">사진 편집</button><button type="button" id="f-noimg">이미지 빼기</button></div>
 <input type="file" id="f-file" accept="image/*" hidden>
 <div class="row" style="margin-top:6px"><input type="url" id="f-imgurl" inputmode="url" autocomplete="off" placeholder="이미지 주소 직접 입력" aria-label="이미지 주소 직접 입력"><button type="button" id="f-imgget">가져오기</button></div>
+<label for="f-state">지금 상태 <small>선택. 카드와 글에 표시되고, 검색에서 상태로 고를 수 있음</small></label>
+<select id="f-state"><option value="">표시 안 함</option><option value="now">지금도 씀</option><option value="done">다 쓰고 안 삼</option><option value="gone">단종·리뉴얼</option></select>
 <label for="f-price">정가 <small>선택. 구매처 링크가 있으면 찾기 가능</small></label>
 <div class="row"><input type="text" id="f-price" autocomplete="off" placeholder="예: 34,000원"><button type="button" id="f-pricefind">정가 찾기</button></div>
 </details>
@@ -349,9 +351,10 @@ const MISS=[
   ['summary','전성분 요약',r=>!NOINCI.includes(r.cat)&&!!String((r.inci||{}).text||'').trim()&&!String(r.summary||'').trim()],
   ['price','정가',r=>!r.price],
   ['created','작성일',r=>!r.created],
+  ['state','지금 상태',r=>!NOINCI.includes(r.cat)&&!r.state,true],
   ['scent','향조',r=>r.cat==='perfume'&&!(r.scent&&r.scent.acc&&r.scent.acc.length)]
 ];
-const missOf=r=>MISS.filter(m=>m[2](r)).map(m=>m[1]);
+const missOf=r=>MISS.filter(m=>!m[3]&&m[2](r)).map(m=>m[1]);
 function renderMiss(){
   const f=$('miss'),keep=f.value;
   f.replaceChildren(h('option',{value:'',text:'빠진 것 모아 보기: 끔'}),...MISS.map(m=>h('option',{value:m[0],text:m[1]+' 없음 ('+data.reviews.filter(m[2]).length+')'})));
@@ -481,7 +484,7 @@ function openForm(id){
   for(const k in FIELDS)$(FIELDS[k]).value=r[k]||'';
   $('f-inci').value=(r.inci||{}).text||'';$('f-summary').value=r.summary||'';count();$('f-created').value=r.created?kday(r.created):'';$('f-scent').value=scentText(r.scent);$('f-scentnote').value=(r.scent&&r.scent.note)||'';$('f-scentfile').value='';
   $('f-imgurl').value='';$('f-pos').value='end';
-  $('f-sub').value=[...$('f-sub').options].some(o=>o.value===(r.sub||''))?(r.sub||''):'';$('f-brand').value=r.brand||'';$('f-price').value=r.price||'';TAGS.forEach((t,i)=>$('f-t'+i).checked=(r.tags||[]).includes(t));$('f-brands').replaceChildren(...[...new Set(data.reviews.map(x=>x.brand).filter(Boolean))].sort().map(b=>h('option',{value:b})));$('f-date').checked=!!r.showDate;$('f-provided').checked=!!r.provided;$('f-bought').checked=!!r.bought;$('f-last').textContent=r.updated?'마지막 수정 '+new Date(r.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'저장하면 그 시각이 수정일시로 기록됨';
+  $('f-sub').value=[...$('f-sub').options].some(o=>o.value===(r.sub||''))?(r.sub||''):'';$('f-brand').value=r.brand||'';$('f-price').value=r.price||'';$('f-state').value=['now','done','gone'].includes(r.state)?r.state:'';TAGS.forEach((t,i)=>$('f-t'+i).checked=(r.tags||[]).includes(t));$('f-brands').replaceChildren(...[...new Set(data.reviews.map(x=>x.brand).filter(Boolean))].sort().map(b=>h('option',{value:b})));$('f-date').checked=!!r.showDate;$('f-provided').checked=!!r.provided;$('f-bought').checked=!!r.bought;$('f-last').textContent=r.updated?'마지막 수정 '+new Date(r.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'저장하면 그 시각이 수정일시로 기록됨';
   $('f-pos').hidden=$('f-poslabel').hidden=!!id;lbSync();
   F={img:r.img||'',newImg:null,ext:'jpg'};setPreview(F.img);linkBtn(false);
   $('f-incisrc').hidden=true;$('f-res').replaceChildren();$('f-cands').replaceChildren();$('f-ac').replaceChildren();
@@ -489,7 +492,7 @@ function openForm(id){
   const dr=readDraft();if(dr&&dr.id===(id||''))applyDraft(dr);
   view('form');
 }
-const DK='review-archive-draft',DF=['f-cat','f-sub','f-name','f-url','f-comment','f-price','f-label','f-brand','f-group','f-inci','f-summary','f-scent','f-scentnote'],DC=['f-provided','f-bought','f-date','f-t0','f-t1','f-t2','f-t3','f-t4','f-t5','f-t6','f-t7'];
+const DK='review-archive-draft',DF=['f-cat','f-sub','f-name','f-url','f-comment','f-price','f-state','f-label','f-brand','f-group','f-inci','f-summary','f-scent','f-scentnote'],DC=['f-provided','f-bought','f-date','f-t0','f-t1','f-t2','f-t3','f-t4','f-t5','f-t6','f-t7'];
 function readDraft(){try{return JSON.parse(localStorage.getItem(DK)||'null')}catch(e){return null}}
 function clearDraft(){try{localStorage.removeItem(DK)}catch(e){}$('f-draft').hidden=true}
 function saveDraft(){const v={};DF.forEach(i=>v[i]=$(i).value);DC.forEach(i=>v[i]=$(i).checked);try{localStorage.setItem(DK,JSON.stringify({id:editing||'',v:v}))}catch(e){}}
@@ -516,7 +519,7 @@ $('f-save').addEventListener('click',()=>{
     let img=F.img;
     if(F.newImg){if(F.up&&F.up.b64===F.newImg&&F.up.id===r.id)img=F.up.path;else{stage='사진 올리기';img='img/'+r.id+'-'+Date.now().toString(36)+'.'+(F.ext||'jpg');await putFile(img,F.newImg,'사진: '+name);F.up={b64:F.newImg,path:img,id:r.id,before:before}}}
     Object.assign(r,{cat:$('f-cat').value,group:$('f-group').value.trim(),label:$('f-label').value.trim(),name:name,url:url,img:img,comment:$('f-comment').value.trim(),
-      inci:{text:$('f-inci').value.trim()},summary:$('f-summary').value.trim().slice(0,140),sub:$('f-sub').value,brand:$('f-brand').value.trim(),price:$('f-price').value.trim(),tags:TAGS.filter((t,i)=>$('f-t'+i).checked),showDate:$('f-date').checked,provided:$('f-provided').checked,bought:$('f-bought').checked,updated:new Date().toISOString()});
+      inci:{text:$('f-inci').value.trim()},summary:$('f-summary').value.trim().slice(0,140),sub:$('f-sub').value,brand:$('f-brand').value.trim(),price:$('f-price').value.trim(),state:$('f-state').value,tags:TAGS.filter((t,i)=>$('f-t'+i).checked),showDate:$('f-date').checked,provided:$('f-provided').checked,bought:$('f-bought').checked,updated:new Date().toISOString()});
     const sc=scentParse($('f-scent').value);if(r.cat==='perfume'&&sc.length)r.scent={acc:sc,note:$('f-scentnote').value.trim().slice(0,60),src:'프래그런티카 메인 어코드'};else delete r.scent;
     const c=catOf(r.cat);
     if(r.group&&c&&!c.groups.some(g=>g.name===r.group))c.groups.push({name:r.group,intro:''});
@@ -1192,7 +1195,7 @@ if(cfg.token&&cfg.owner&&cfg.repo){view('list');run('불러오는 중…',load).
 <p class="note" id="ver" style="margin:18px 0 90px;text-align:center"></p>
 <script>
 /* 버전 표시: 브라우저가 예전 관리 페이지를 붙들고 있으면 알려 줌 */
-const ADMIN_VER='2027-01-01 15:32';
+const ADMIN_VER='2027-01-02 04:50';
 (function(){const v=document.getElementById('ver');v.textContent='관리 페이지 버전 '+ADMIN_VER;
   const chk=()=>fetch('admin.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const ADMIN_VER='([^']+)'/.exec(t);if(m&&m[1]!==ADMIN_VER){v.textContent='';const b=document.createElement('button');b.type='button';b.textContent='새 버전('+m[1]+') 있음 · 눌러서 받기';b.onclick=()=>{location.href='admin.html?v='+Date.now()};v.append('지금 버전 '+ADMIN_VER+' ',b);if(typeof say==='function')say('관리 페이지 새 버전 있음. 맨 아래 버튼으로 받기',true)}}).catch(()=>{});
   chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});

@@ -555,7 +555,7 @@ function scentWords(r){const q=r.scent;if(!q||!q.acc||!q.acc.length)return '';re
 function sumText(r){const sm=r.summary!=null?r.summary:(r.meta||{}).text;return (r.scent&&r.scent.acc&&r.scent.acc.length&&/^향조\s*:/.test(sm||''))?'':sm}
 function tile(r){
   const t=(r.tags||[]).filter(x=>['강추','추천','애매','불호'].includes(x))[0]||'';
-  return '<button type="button" class="tile" data-open="'+esc(r.id)+'"><span class="ti">'+(r.img?'<img src="'+esc(r.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</span>'+(r.brand?'<span class="tb">'+esc(r.brand)+'</span>':'')+'<span class="tn">'+esc(r.name)+'</span>'+'<span class="tr">'+(r.provided?'<span class="tt pvd">제품제공</span>':'')+(r.bought?'<span class="tt bgt">직접구매</span>':'')+(t?'<span class="tt">'+esc(t)+'</span>':'')+'</span></button>';
+  return '<button type="button" class="tile" data-open="'+esc(r.id)+'"><span class="ti">'+(r.img?'<img src="'+esc(r.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'</span>'+(r.brand?'<span class="tb">'+esc(r.brand)+'</span>':'')+'<span class="tn">'+esc(r.name)+'</span>'+'<span class="tr">'+(r.provided?'<span class="tt pvd">제품제공</span>':'')+(r.bought?'<span class="tt bgt">직접구매</span>':'')+(t?'<span class="tt">'+esc(t)+'</span>':'')+(STN[r.state]?'<span class="tt">'+STN[r.state]+'</span>':'')+'</span></button>';
 }
 function hx(c,rs,v){
   const big=MODE==='rowb',item=big?(r=>card(r)):tile,join=big?'\n':'';
@@ -618,7 +618,7 @@ function card(r,found){
   h+='<div class="tx">';
   h+='<h4>'+a+esc(r.name)+z+'</h4>';
   if(lb)h+='<p class="lb">'+esc(lb)+'</p>';
-  if(r.provided||r.bought||tg.length)h+='<p class="src">'+(r.provided?'<span class="pv">제품제공</span>':'')+(r.bought?'<span>직접구매</span>':'')+tg.map(t=>'<span class="tg">'+esc(t)+'</span>').join('')+'</p>';
+  if(r.provided||r.bought||tg.length||STN[r.state])h+='<p class="src">'+(r.provided?'<span class="pv">제품제공</span>':'')+(r.bought?'<span>직접구매</span>':'')+tg.map(t=>'<span class="tg">'+esc(t)+'</span>').join('')+(STN[r.state]?'<span class="st">'+STN[r.state]+'</span>':'')+'</p>';
   if(r.price)h+='<p class="pr"><span>정가</span>'+esc(r.price)+'</p>';
   if(r.comment)h+='<p class="cm">'+rich(r.comment,r.id)+'</p>';
   const sq=r.scent&&r.scent.acc&&r.scent.acc.length?r.scent:null;
@@ -630,6 +630,7 @@ function card(r,found){
   if(u)go.push(a+'구매처 보기 ↗'+z);
   if(go.length)h+='<p class="go">'+go.join('<i> · </i>')+'</p>';
   {const cd=r.created?stamp(r.created).slice(0,10):'',ud=r.showDate&&r.updated?stamp(r.updated):'';if(cd||ud)h+='<p class="dt">'+[cd&&'작성 '+esc(cd),ud&&'수정 '+esc(ud)].filter(Boolean).join(' · ')+'</p>'}
+  h+='<p class="cmpb"><button type="button" data-cmp="'+esc(r.id)+'" aria-pressed="'+CMP.includes(r.id)+'">'+(CMP.includes(r.id)?'비교에서 빼기':'비교에 담기')+'</button></p>';
   h+='<button type="button" class="cp" data-id="'+esc(r.id)+'" aria-label="'+esc(r.name)+' 리뷰 링크 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>';
   return h+'</div></article>';
 }
@@ -750,22 +751,58 @@ const qr=document.getElementById('qr');qr.addEventListener('click',()=>{const f=
 const qEl=document.getElementById('q'),qx=document.getElementById('qx'),qb=document.getElementById('qb');
 function openFind(on){qEl.hidden=!on;qb.setAttribute('aria-expanded',on);if(on)qEl.focus()}
 qb.addEventListener('click',()=>{if(qEl.hidden)openFind(true);else if(qEl.value.trim())qEl.focus();else openFind(false)});
-qEl.addEventListener('blur',()=>{if(!qEl.value.trim())setTimeout(()=>{if(document.activeElement!==qEl&&document.activeElement!==qb)openFind(false)},150)});
+qEl.addEventListener('blur',()=>{if(!qEl.value.trim()&&!findOn)setTimeout(()=>{if(document.activeElement!==qEl&&document.activeElement!==qb)openFind(false)},150)});
+const STN={now:'지금도 씀',done:'다 쓰고 안 삼',gone:'단종·리뉴얼'};
+const PRB=[['1만 원 미만',0,10000],['1~3만 원',10000,30000],['3~5만 원',30000,50000],['5만 원 이상',50000,1e12]];
+const FS={tags:new Set(),state:new Set(),price:new Set(),ing:''};
+let findOn=false;
+const won=r=>{const m=/([\d,]+)\s*원/.exec(String(r.price||''));return m?+m[1].replace(/,/g,''):null};
+const ingKey=t=>String(t||'').toLowerCase().replace(/\s+/g,'');
+const fActive=()=>!!(FS.tags.size||FS.state.size||FS.price.size||FS.ing.trim());
+function fReset(){FS.tags.clear();FS.state.clear();FS.price.clear();FS.ing=''}
+function fPass(r){
+  if(FS.tags.size){const t=(r.tags||[]).map(x=>x==='비추'?'불호':x);if(![...FS.tags].some(x=>t.includes(x)))return false}
+  if(FS.state.size&&!FS.state.has(r.state))return false;
+  if(FS.price.size){const w=won(r);if(w==null)return false;if(![...FS.price].some(i=>w>=PRB[i][1]&&w<PRB[i][2]))return false}
+  const ing=FS.ing.trim();
+  if(ing){const k=ingKey((r.inci||{}).text);if(!k)return false;
+    for(const tok of ing.split(/[\s,]+/).filter(Boolean)){const neg=/^[-−–!]/.test(tok),w=ingKey(tok.replace(/^[-−–!]+/,''));if(!w)continue;if(neg?k.includes(w):!k.includes(w))return false}}
+  return true;
+}
+function fBar(){
+  const chip=(k,v,t)=>'<button type="button" data-f="'+k+'" data-v="'+esc(v)+'" aria-pressed="false">'+esc(t)+'</button>';
+  const hasSt=D.reviews.some(r=>STN[r.state]);
+  return '<div class="fl"><p class="flr"><span>평가</span>'+['강추','추천','애매','불호'].map(t=>chip('tags',t,t)).join('')+'</p>'
+    +(hasSt?'<p class="flr"><span>상태</span>'+Object.keys(STN).map(k=>chip('state',k,STN[k])).join('')+'</p>':'')
+    +'<p class="flr"><span>정가</span>'+PRB.map((b,i)=>chip('price',i,b[0])).join('')+'</p>'
+    +'<p class="flr fli"><label for="qi">성분</label><input id="qi" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="나이아신아마이드 -향료"></p>'
+    +'<p class="fln">성분은 띄어 쓴 말이 모두 든 글, 앞에 -를 붙인 말은 없는 글. 정가·성분은 적어 둔 글에서만 찾음</p></div><div id="fres"></div>';
+}
+function fSync(f){f.querySelectorAll('[data-f]').forEach(b=>{const k=b.dataset.f,v=k==='price'?+b.dataset.v:b.dataset.v;b.setAttribute('aria-pressed',FS[k].has(v))})}
 function renderFind(){
   buildIndex();
-  const old=document.getElementById('find'),wasOpen=old&&old.classList.contains('open');if(old)old.remove();
-  const q=qEl.value.trim();qx.hidden=!q;qr.hidden=true;
-  if(!q){if(wasOpen)show(lastId,false);return}
-  const res=search(q);
-  const body=res.length?'<div class="vl">'+res.map(tile).join('')+'</div>':'<p class="empty">맞는 리뷰 없음</p>';
-  stack.insertAdjacentHTML('beforeend','<section class="folder" id="find" style="'+PAL('#C0B9BC').css+';--x:30%;z-index:'+(D.categories.length+1)+'">\n<h2 class="th"><button class="tab" type="button" aria-expanded="false" aria-controls="find-sheet" aria-label="검색 결과">search<i>'+String(res.length).padStart(2,'0')+'</i></button></h2>\n<div class="sheet" id="find-sheet"><div class="in">'+body+'</div></div>\n</section>');
-  show('find',false);
-  qr.hidden=false;qr.textContent=res.length?'결과 '+res.length+'개 보기 ↓':'맞는 리뷰 없음';qr.disabled=!res.length;
+  const q=qEl.value.trim(),act=fActive();
+  let f=document.getElementById('find');
+  qx.hidden=!(q||findOn||act);
+  if(!q&&!findOn&&!act){if(f){const o=f.classList.contains('open');f.remove();if(o)show(lastId,false)}qr.hidden=true;return}
+  const res=(q?search(q):act?D.reviews.slice():[]).filter(fPass);
+  if(!f){
+    stack.insertAdjacentHTML('beforeend','<section class="folder" id="find" style="'+PAL('#C0B9BC').css+';--x:30%;z-index:'+(D.categories.length+1)+'">\n<h2 class="th"><button class="tab" type="button" aria-expanded="false" aria-controls="find-sheet" aria-label="검색 결과">search<i>00</i></button></h2>\n<div class="sheet" id="find-sheet"><div class="in">'+fBar()+'</div></div>\n</section>');
+    f=document.getElementById('find');
+    f.querySelector('.fl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const k=b.dataset.f,v=k==='price'?+b.dataset.v:b.dataset.v;if(FS[k].has(v))FS[k].delete(v);else FS[k].add(v);renderFind()});
+    const qi=f.querySelector('#qi');qi.value=FS.ing;let it=0;qi.addEventListener('input',()=>{FS.ing=qi.value;clearTimeout(it);it=setTimeout(renderFind,160)});qi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qi.blur()}});
+    show('find',false);
+  }
+  fSync(f);
+  f.querySelector('#fres').innerHTML=res.length?'<div class="vl">'+res.map(tile).join('')+'</div>':'<p class="empty">'+(q||act?'맞는 리뷰 없음':'검색어를 넣거나 위에서 골라 보기')+'</p>';
+  f.querySelector('.tab i').textContent=String(res.length).padStart(2,'0');
+  qr.hidden=false;qr.disabled=false;qr.textContent=res.length?'결과 '+res.length+'개 보기 ↓':(q||act?'맞는 리뷰 없음 · 고르기 ↓':'평가·정가·성분으로 고르기 ↓');
 }
 let qt=0;
 qEl.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(renderFind,140)});
 qEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(qt);renderFind();qEl.blur();if(qEl.value.trim())stack.scrollIntoView({block:'start',behavior:'smooth'})}});
-qx.addEventListener('click',()=>{qEl.value='';renderFind();openFind(false)});
+qx.addEventListener('click',()=>{qEl.value='';fReset();findOn=false;renderFind();openFind(false)});
+qb.addEventListener('click',()=>{findOn=!qEl.hidden||fActive();renderFind()});
 /* 첫 화면: 제목 + 닫힌 파일철이 화면 높이에 맞게 */
 const head=document.querySelector('header');
 let fitW=0;
@@ -835,7 +872,7 @@ new MutationObserver(function(){requestAnimationFrame(lock)}).observe(st,{subtre
 addEventListener('resize',function(){setTimeout(lock,60)});addEventListener('load',function(){setTimeout(lock,60)});setTimeout(lock,400)})();
 </script><script>
 let PMX={list:[],i:0,pushed:false,ret:null};
-function pmOthers(on){[...document.body.children].forEach(el=>{if(el.id!=='pm'&&!/^(SCRIPT|STYLE)$/.test(el.tagName))el.inert=on})}
+function pmOthers(on){[...document.body.children].forEach(el=>{if(el.id!=='pm'&&el.id!=='cmpbar'&&el.id!=='cmp'&&!/^(SCRIPT|STYLE)$/.test(el.tagName))el.inert=on})}
 function pmClose(fromHistory){
   const pm=document.getElementById('pm');if(!pm||pm.hidden)return;
   const id=PMX.list[PMX.i];pm.hidden=true;pmOthers(false);
@@ -956,6 +993,105 @@ header h1{text-shadow:none}
 .find #qr[hidden]{display:none}
 .pick select,.pick select option{background-color:var(--c);color:var(--fg);border-color:var(--fg)}
 .pmn:disabled,#pm .pmh .pmk .pmn:disabled{opacity:1;color:var(--alt)}
+</style>
+<script>
+/* ---------- 나란히 비교: 글 창에서 담고(최대 3개) 아래 띠에서 열기. 이 탭을 닫으면 비워짐 ---------- */
+var CMP=[];try{CMP=JSON.parse(sessionStorage.getItem('yc-cmp')||'[]').filter(x=>typeof x==='string').slice(0,3)}catch(e){}
+function cmpSave(){try{sessionStorage.setItem('yc-cmp',JSON.stringify(CMP))}catch(e){}}
+function cmpBar(msg){
+  let b=document.getElementById('cmpbar');
+  if(!b){b=document.createElement('div');b.id='cmpbar';b.setAttribute('role','region');b.setAttribute('aria-label','비교 목록');document.body.appendChild(b)}
+  CMP=CMP.filter(id=>D.reviews.some(r=>r.id===id));
+  b.hidden=!CMP.length;
+  b.innerHTML='<span aria-live="polite">'+(msg||'비교 '+CMP.length+'/3')+'</span><button type="button" data-cmpgo'+(CMP.length<2?' disabled':'')+'>나란히 보기</button><button type="button" data-cmpclr>비우기</button>';
+  document.querySelectorAll('[data-cmp]').forEach(x=>{const on=CMP.includes(x.dataset.cmp);x.setAttribute('aria-pressed',on);x.textContent=on?'비교에서 빼기':'비교에 담기'});
+}
+function cmpList(r){const t=String((r.inci||{}).text||'').split(/\[[^\]]*\]/).map(x=>x.trim()).filter(x=>x.length>20)[0]||String((r.inci||{}).text||'');
+  return t.replace(/\([^)]*\)/g,'').replace(/(\d),(\d)/g,'$1\u201a$2').split(/[,，、\n]+/).map(x=>x.replace(/\u201a/g,',').replace(/\s+/g,' ').trim()).filter(Boolean)}
+function cmpOpen(){
+  const rs=CMP.map(id=>D.reviews.find(r=>r.id===id)).filter(Boolean);if(rs.length<2)return;
+  const n=rs.length,cell=(v,c)=>'<div class="cc'+(c?' '+c:'')+'">'+(v||'<i>–</i>')+'</div>',row=(lab,vals,c)=>vals.some(Boolean)?'<p class="cl">'+lab+'</p>'+vals.map(v=>cell(v,c)).join(''):'';
+  const main=r=>(r.tags||[]).filter(t=>['강추','추천','애매','불호','비추','재구매','정착','단종'].includes(t)).map(esc).join(' · ');
+  const lists=rs.map(cmpList),keys=lists.map(l=>l.map(x=>x.toLowerCase().replace(/\s+/g,''))),withI=keys.filter(k=>k.length>2).length;
+  let ing='';
+  if(withI>=2){const have=keys.filter(k=>k.length>2),common=have[0].filter(k=>have.every(h=>h.includes(k)));
+    ing='<p class="cl">성분 <i>전성분이 있는 '+withI+'개에 공통으로 든 성분 '+common.length+'개</i></p>'+rs.map((r,i)=>{if(keys[i].length<=2)return cell('');const own=lists[i].filter((x,j)=>!have.some(h=>h!==keys[i]&&h.includes(keys[i][j])));return cell(own.length?'<b>이 제품에만</b> '+own.slice(0,6).map(esc).join(', ')+(own.length>6?' 외 '+(own.length-6)+'개':''):'<b>이 제품에만</b> 없음','cs')}).join('')}
+  const h='<div class="cmpw" role="dialog" aria-modal="true" aria-label="나란히 비교" tabindex="-1"><div class="cmph"><b>나란히 비교</b><button type="button" class="cmpx" aria-label="닫기">×</button></div><div class="cmpg" style="--n:'+n+'">'
+    +rs.map(r=>'<a class="cc ct" href="#r-'+esc(r.id)+'"><span class="ti">'+(r.img?'<img src="'+esc(r.img)+'" alt="" referrerpolicy="no-referrer">':'')+'</span>'+(r.brand?'<span class="tb">'+esc(r.brand)+'</span>':'')+'<span class="tn">'+esc(r.name)+'</span></a>').join('')
+    +row('평가',rs.map(main))
+    +row('구분',rs.map(r=>[r.provided&&'제품제공',r.bought&&'직접구매'].filter(Boolean).join(' · ')))
+    +row('상태',rs.map(r=>STN[r.state]||''))
+    +row('정가',rs.map(r=>esc(r.price||'')))
+    +row('특성',rs.map(r=>esc(r.summary||'')),'cs')
+    +row('향조',rs.map(r=>r.scent&&r.scent.acc?r.scent.acc.slice(0,5).map(a=>esc(a[0])).join(' · '):''),'cs')
+    +ing
+    +rs.map(r=>'<div class="cc cr2"><button type="button" data-cmp="'+esc(r.id)+'" aria-pressed="true">비교에서 빼기</button></div>').join('')
+    +'</div></div>';
+  let o=document.getElementById('cmp');if(!o){o=document.createElement('div');o.id='cmp';document.body.appendChild(o)}
+  o.innerHTML=h;o.hidden=false;document.documentElement.classList.add('cmpon');o.querySelector('.cmpx').focus();
+}
+function cmpClose(){const o=document.getElementById('cmp');if(o&&!o.hidden){o.hidden=true;o.innerHTML='';document.documentElement.classList.remove('cmpon');const g=document.querySelector('#cmpbar [data-cmpgo]');if(g&&!g.disabled)g.focus()}}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-cmp]');
+  if(t){const id=t.dataset.cmp,i=CMP.indexOf(id);let msg='';
+    if(i>=0)CMP.splice(i,1);else if(CMP.length>=3)msg='비교는 3개까지';else CMP.push(id);
+    cmpSave();cmpBar(msg);const o=document.getElementById('cmp');if(o&&!o.hidden){if(CMP.length>=2)cmpOpen();else cmpClose()}return}
+  if(e.target.closest('[data-cmpgo]')){cmpOpen();return}
+  if(e.target.closest('[data-cmpclr]')){CMP=[];cmpSave();cmpBar();cmpClose();return}
+  const o=document.getElementById('cmp');if(o&&!o.hidden&&(e.target===o||e.target.closest('.cmpx')||e.target.closest('.ct')))cmpClose();
+});
+document.addEventListener('keydown',e=>{const o=document.getElementById('cmp');if(!o||o.hidden)return;
+  if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();cmpClose()}
+  else if(e.key==='Tab'){const fs=[...o.querySelectorAll('a[href],button:not([disabled])')];if(!fs.length)return;const a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+},true);
+(function wait(){if(typeof D!=='undefined'&&D.reviews&&D.reviews.length&&document.querySelector('.folder'))cmpBar();else setTimeout(wait,300)})();
+</script>
+<style>
+/* 고르기 줄 */
+.fl{margin:0 0 16px;display:grid;gap:8px}
+.flr{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.flr::-webkit-scrollbar{display:none}
+.flr>span,.flr>label{flex:0 0 34px;font:700 11px/1 Pretendard,sans-serif;color:var(--fg)}
+.flr button{flex:0 0 auto;border:0;border-radius:0;background:var(--alt);color:var(--fg);font:500 12.5px/1 Pretendard,sans-serif;padding:9px 14px 8px;min-height:34px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);cursor:pointer;white-space:nowrap}
+.flr button[aria-pressed="true"]{background:var(--fg);color:var(--c)}
+.flr button:focus-visible{outline:2px solid var(--fg);outline-offset:-3px}
+.fli{overflow:visible}
+.fli input{flex:1 1 auto;min-width:0;font:400 16px/1.2 Pretendard,sans-serif;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--fg);border-radius:0;padding:7px 2px;outline:0;-webkit-appearance:none;appearance:none}
+.fli input:focus{border-bottom-width:2px;padding-bottom:6px}
+.fli input::placeholder{color:#6F2E49}
+.fln{margin:0;font:400 11px/1.5 Pretendard,sans-serif;color:var(--fg)}
+/* 글 창의 비교 단추와 상태 */
+#pm .cmpb{margin:14px 0 0}
+#pm .cmpb button,.cr2 button{border:1px solid #432437;border-radius:0;background:transparent;color:#432437;font:500 12.5px/1 Pretendard,sans-serif;padding:9px 12px;min-height:36px;cursor:pointer}
+#pm .cmpb button[aria-pressed="true"]{background:#432437;color:#C0B9BC}
+/* 아래 띠 */
+#cmpbar{position:fixed;left:14px;bottom:14px;z-index:80;display:flex;align-items:center;gap:2px;background:#432437;color:#C0B9BC;font:500 12.5px/1 Pretendard,sans-serif;padding:0 4px 0 14px;box-shadow:0 4px 12px rgba(67,36,55,.3);max-width:calc(100vw - 80px)}
+#cmpbar[hidden]{display:none}
+#cmpbar span{margin-right:6px;white-space:nowrap}
+#cmpbar button{border:0;background:transparent;color:#C0B9BC;font:inherit;min-height:44px;padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#cmpbar button:disabled{text-decoration:none;color:#708B9C;cursor:default}
+#cmpbar button:focus-visible,.cmpx:focus-visible,.ct:focus-visible,.cr2 button:focus-visible,#pm .cmpb button:focus-visible{outline:2px solid #A6BAC6;outline-offset:-3px}
+/* 비교 창 */
+#cmp{position:fixed;inset:0;z-index:90;background:rgba(67,36,55,.62);display:flex;align-items:flex-end;justify-content:center}
+#cmp[hidden]{display:none}
+html.cmpon{overflow:hidden}
+.cmpw{width:100%;max-width:720px;max-height:92svh;overflow:auto;background:#FFFFFF;color:#432437;overscroll-behavior:contain;outline:0}
+.cmph{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#432437;color:#C0B9BC;padding:0 4px 0 16px;font:700 13px/1 Pretendard,sans-serif}
+.cmpx{width:44px;height:44px;border:0;background:transparent;color:#C0B9BC;font:400 24px/1 Pretendard,sans-serif;cursor:pointer}
+.cmpg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 10px;padding:14px 14px 22px}
+.cmpg .cl{grid-column:1/-1;margin:14px 0 5px;padding-top:9px;border-top:1px solid #708B9C;font:700 11px/1.3 Pretendard,sans-serif;color:#6F2E49}
+.cmpg .cl i{font-style:normal;font-weight:400;color:#432437;margin-left:6px}
+.cc{font:500 12.5px/1.5 Pretendard,sans-serif;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+.cc i{font-style:normal}
+.cc.cs{font-weight:400;font-size:12px;line-height:1.6;word-break:break-all}
+.cc.cs b{display:block;font-weight:700;font-size:11px}
+.ct{display:flex;flex-direction:column;gap:4px;color:#432437;text-decoration:none}
+.ct .ti{display:block;aspect-ratio:1;background:#FFFFFF;outline:1px solid #708B9C;overflow:hidden}
+.ct .ti img{width:100%;height:100%;object-fit:contain;display:block}
+.ct .tb{font:700 10.5px/1.2 Pretendard,sans-serif;letter-spacing:.02em}
+.ct .tn{font:600 13px/1.35 Pretendard,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.cr2{margin-top:18px}
+@media(min-width:720px){#cmp{align-items:center}}
 </style>
 </body>
 </html>

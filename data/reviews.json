@@ -2931,28 +2931,6 @@
    "provided": true
   },
   {
-   "id": "p078",
-   "cat": "skincare",
-   "group": "",
-   "sub": "보습",
-   "label": "보습 · SKINFOOD",
-   "brand": "SKINFOOD",
-   "name": "스킨푸드 미나리 라인",
-   "url": "",
-   "img": "",
-   "comment": "생각보다 리치함. 지성 추천 라인 같지 않음",
-   "inci": {
-    "text": ""
-   },
-   "summary": "",
-   "tags": [
-    "불호"
-   ],
-   "price": "",
-   "created": "2026-12-28T16:01:17Z",
-   "bought": true
-  },
-  {
    "id": "p079",
    "cat": "skincare",
    "group": "",

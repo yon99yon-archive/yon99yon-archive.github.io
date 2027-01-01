@@ -2224,18 +2224,23 @@
    "brand": "ETAT PUR",
    "name": "에타퓨르 나이아신아마이드 5%",
    "url": "https://naosmall.kr/product/detail.html?product_no=1302",
-   "img": "img/p044.jpg",
-   "comment": "쓰면 다른 걸로 못 돌아감",
+   "img": "img/p044-mydhytd4.jpg",
+   "comment": "쓰면 다른 걸로 못 돌아감. 이런 제형의 단독 나이아신아마이드 고함량은 존재하지 않음.",
    "inci": {
     "text": "정제수, 에탄올, 나이아신아마이드(5%), 프로판다이올, 카프릴로일글라이신, 소듐락테이트, 잔탄검, 소듐하이드록사이드, 락틱애씨드"
    },
-   "summary": "",
+   "summary": "나이아신아마이드 중심 톤. 각질 케어(AHA) 보조. 유분 없는 수분 제형. 알코올 포함. 칙칙한 톤, 각질·결 추천.",
    "tags": [
-    "추천"
+    "강추",
+    "재구매"
    ],
    "price": "34,000원",
    "created": "2026-12-28T16:00:43Z",
-   "provided": true
+   "provided": true,
+   "state": "now",
+   "showDate": false,
+   "bought": true,
+   "updated": "2027-01-01T21:20:49.602Z"
   },
   {
    "id": "p045",

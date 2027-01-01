@@ -2819,18 +2819,22 @@
    "brand": "BIODERMA",
    "name": "바이오더마 하이드라비오 토너",
    "url": "https://naosmall.kr/product/detail.html?product_no=1305",
-   "img": "img/p069.jpg",
-   "comment": "마무리감이 너무 찐득",
+   "img": "img/p069-mydlrntj.png",
+   "comment": "마무리감이 너무 찐득함.",
    "inci": {
     "text": "정제수, 글리세린, 폴리솔베이트20, 다이소듐이디티에이, 세트리모늄브로마이드, 나이아신아마이드, 자일리톨, 알란토인, 프룩토올리고사카라이드, 만니톨, 헥실데칸올, 소듐하이드록사이드, 시트릭애씨드, 람노오스, 사과씨추출물, 유채스테롤, 토코페롤, 향료"
    },
-   "summary": "",
+   "summary": "글리세린·자일리톨 중심 보습. 톤(나이아신아마이드), 진정(알란토인) 보조. 유분 없는 수분 제형. 향료 포함. 수분 부족, 칙칙한 톤 추천.",
    "tags": [
     "불호"
    ],
    "price": "29,500원",
    "created": "2026-12-28T16:01:08Z",
-   "bought": true
+   "bought": true,
+   "state": "done",
+   "showDate": false,
+   "provided": false,
+   "updated": "2027-01-01T23:07:14.606Z"
   },
   {
    "id": "p072",

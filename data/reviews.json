@@ -6162,6 +6162,31 @@
    "bought": true,
    "updated": "2027-01-01T19:36:10.034Z",
    "created": "2027-01-01T19:35:51.810Z"
+  },
+  {
+   "id": "rmydedogy",
+   "cat": "skincare",
+   "group": "",
+   "label": "보습 · MINIMALIST",
+   "name": "미니멀리스트 비타민 B5 10% 모이스처라이저",
+   "url": "https://a.co/d/06Es1vVz",
+   "img": "img/rmydedogy-mydedogy.png",
+   "comment": "굳이 싶음. 진정도 보습도 잘 모르겠음. 오클루시브가 안 돼서 다른 보습제 따로 덮어야 함. 진짜 너~무 지성이면 고려할만한데… @비제로 크림 있는데 굳이?",
+   "inci": {
+    "text": "Water/ Aqua, Cyclopentasiloxane, Panthenol, PEG/PPG-18/18 Dimethicone, Glycerin, Hydrogenated Polyisobutene, Betaine, Sodium Hyaluronate, Allantoin, Copper Gluconate, Dimethicone Crosspolymer, Xylitylglucoside, Anhydroxylitol, Xylitol, Magnesium Aspartate, Zinc Gluconate, Pentylene Glycol, Magnesium Sulphate Heptahydrate, Phenoxyethanol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Carbomer, Ethylhexylglycerin"
+   },
+   "summary": "Panthenol·Glycerin 중심 보습. 진정(Panthenol), 밀폐(PEG/PPG-18/18 Dimethicone) 보조. 유분 가벼운 제형. 향료·알코올 없음. 수분 부족, 민감·붉은기 추천.",
+   "sub": "보습",
+   "brand": "MINIMALIST",
+   "price": "8.99$",
+   "tags": [
+    "애매"
+   ],
+   "showDate": false,
+   "provided": false,
+   "bought": true,
+   "updated": "2027-01-01T19:40:25.355Z",
+   "created": "2027-01-01T19:40:25.355Z"
   }
  ],
  "settings": {}

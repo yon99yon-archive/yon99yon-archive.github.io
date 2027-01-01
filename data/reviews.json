@@ -122,13 +122,15 @@
    "created": "2026-12-27T03:00:00.000Z",
    "tags": [
     "강추",
+    "재구매",
     "단종"
    ],
    "bought": true,
-   "price": "",
+   "price": "26,000",
    "showDate": true,
    "provided": true,
-   "updated": "2026-12-30T15:31:59.112Z"
+   "updated": "2027-01-01T20:30:38.979Z",
+   "state": "now"
   },
   {
    "id": "r02",

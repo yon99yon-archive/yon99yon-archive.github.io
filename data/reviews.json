@@ -6229,6 +6229,33 @@
    "bought": true,
    "updated": "2027-01-01T20:59:32.580Z",
    "created": "2027-01-01T20:59:32.580Z"
+  },
+  {
+   "id": "rmydhb8d3",
+   "cat": "etc",
+   "group": "",
+   "label": "나머지 · WISELY",
+   "name": "와이즐리 깨끗한 등을 위한 바디 브러쉬",
+   "url": "https://shop.wisely.store/products/2895?utm_source=product_share",
+   "img": "img/rmydhb8d3-mydhb8d3.png",
+   "comment": "등을 박박 긁어주는데 관리도 쉬움.",
+   "inci": {
+    "text": ""
+   },
+   "summary": "",
+   "sub": "나머지",
+   "brand": "WISELY",
+   "price": "3,790원",
+   "state": "",
+   "tags": [
+    "추천",
+    "정착"
+   ],
+   "showDate": false,
+   "provided": false,
+   "bought": true,
+   "updated": "2027-01-01T21:02:29.538Z",
+   "created": "2027-01-01T21:02:29.539Z"
   }
  ],
  "settings": {}

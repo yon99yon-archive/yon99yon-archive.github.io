@@ -861,7 +861,7 @@ const MK={
   vol:/사이클로(펜타|헥사)실록세인|^사이클로메티콘$|^아이소도데케인$|아이소헥사데케인|메틸트라이메티콘|트라이실록세인|cyclo(penta|hexa)siloxane|^isododecane$|isohexadecane|methyltrimethicone/,
   sil:/^다이메티콘$|페닐트라이메티콘|트라이메티콘$|카프릴릴메티콘|다이메티콘올|^dimethicone$|phenyltrimethicone|caprylylmethicone/,
   wsi:/피이지-?\d+다이메티콘|피이지\/피피지.*다이메티콘|폴리글리세릴.*다이메티콘|peg-?\d+dimethicone|peg\/ppg.*dimethicone/,
-  film:/트라이메틸실록시실리케이트|폴리(프로필|메틸)실세스퀴옥세인|아크릴레이트.*코폴리머|아크릴레이츠.*코폴리머|폴리우레탄|^브이피\/|비닐피롤리돈|브이피코폴리머|스타이렌\/아크릴|폴리비닐알코올|에틸셀룰로오스|글리세릴로지네이트|trimethylsiloxysilicate|silsesquioxane$|acrylates.*copolymer|polyurethane|^vp\/|ethylcellulose/,
+  film:/폴리에스터-?\d|^피브이피$|^pvp$|브이피\/브이에이|에이엠피-?아크릴|^풀루란$|polyester-?\d|vp\/va|^pullulan$|트라이메틸실록시실리케이트|폴리(프로필|메틸)실세스퀴옥세인|아크릴레이트.*코폴리머|아크릴레이츠.*코폴리머|폴리우레탄|^브이피\/|비닐피롤리돈|브이피코폴리머|스타이렌\/아크릴|폴리비닐알코올|에틸셀룰로오스|글리세릴로지네이트|trimethylsiloxysilicate|silsesquioxane$|acrylates.*copolymer|polyurethane|^vp\/|ethylcellulose/,
   wax:/하이드로제네이티드.*오일$|왁스$|왁스\)|^세레신$|오조케라이트|^폴리에틸렌$|^파라핀$|마이크로크리스탈린|칸데릴라|카나우바|밀랍|wax$|^ceresin$|ozokerite|^polyethylene$|candelilla|carnauba/,
   gloss:/폴리부텐|폴리아이소부텐|다이아이소스테아릴말레이트|^(?!.*티타늄).*트라이아이소스테아레이트|폴리아실아디페이트|테트라아이소스테아레이트|polybutene|polyisobutene|diisostearylmalate|triisostearate/,
   oil:/오일$|스쿠알란|트라이글리세라이[드즈]|에틸헥사노에이트|아이소노나노에이트|옥틸도데칸올|팔미테이트$|미리스테이트$|네오펜타노에이트|다이카프릴릴카보네이트|트라이에틸헥사노인|버터$|oil$|squalane|triglyceride|octyldodecanol|ethylhexanoate|butter$/,
@@ -876,17 +876,29 @@ const MK={
   uv:/징크옥사이드|메톡시신나메이트|트라이아진|트라이아존|에틸헥실살리실레이트|호모살레이트|옥토크릴렌|다이벤조일메탄|zincoxide|methoxycinnamate|triazine|triazone|homosalate|octocrylene|avobenzone/,
   fiber:/나일론-?66?$|레이온|nylon-?66?$|rayon/
 };
-function summarizeMakeup(text,sub){
+function summarizeMakeup(text,sub,name){
   /* 호수별로 나뉜 전성분은 첫 호수만 읽고, [1호] 같은 머리표는 뗌 */
   const blocks=String(text||'').split(/\[[^\]]*\]/).map(x=>x.trim()).filter(x=>x.length>20);
   const list=sumList(blocks.length?blocks[0]:String(text||'').replace(/\[[^\]]*\]/g,' '));if(list.length<3)return '';
   const keys=list.map(s=>s.toLowerCase().replace(/\s+/g,''));
   const w=i=>i<5?3:i<12?2:1;
   const G={};for(const k in MK){G[k]={sum:0,first:-1,reps:[]}}
-  keys.forEach((k,i)=>{for(const g in MK){if(!MK[g].test(k))continue;if(g==='oil'&&(MK.gloss.test(k)||MK.wax.test(k)||/티타늄|아스코빌|레티닐/.test(k)))continue;const o=G[g];o.sum+=w(i);if(o.first<0)o.first=i;if(o.reps.length<3&&!o.reps.includes(list[i]))o.reps.push(list[i])}});
+  keys.forEach((k,i)=>{for(const g in MK){if(!MK[g].test(k))continue;if(g==='film'&&/타우레이트|크로스폴리머|카보머|taurate|crosspolymer|carbomer/.test(k))continue;if(g==='oil'&&(MK.gloss.test(k)||MK.wax.test(k)||/티타늄|아스코빌|레티닐/.test(k)))continue;const o=G[g];o.sum+=w(i);if(o.first<0)o.first=i;if(o.reps.length<3&&!o.reps.includes(list[i]))o.reps.push(list[i])}});
   const has=g=>G[g].sum>0,top=(g,n)=>G[g].first>=0&&G[g].first<n;
   const dry=G.pow.sum+G.mica.sum,wet=G.oil.sum+G.gloss.sum+G.hum.sum-(G.film.sum>0&&G.vol.sum>0?3:0);
   const topPow=keys.slice(0,5).filter(k=>MK.pow.test(k)||MK.mica.test(k)||MK.pearl.test(k)).length;
+  /* 픽서·세팅 스프레이: 색조가 아니라 물·알코올에 녹인 필름 형성 폴리머를 봄 */
+  const color=keys.some(k=>MK.tio.test(k)||/아이언옥사이드|산화철|^씨아이\d|^ci\d|[적황청등]색\d/.test(k));
+  if(/픽서|픽사|세팅\s*(스프레이|미스트)|fixer|setting\s*(spray|mist)|fixing/i.test(String(name||''))||(!color&&top('water',2)&&has('film')&&G.pow.sum+G.mica.sum+G.wax.sum===0&&G.oil.sum<=2)){
+    const alcTop=top('alc',5),oily=G.oil.sum+G.sil.sum+G.vol.sum>=4;
+    const ftype=(oily?'오일 섞인 ':'')+(alcTop?'알코올 함유 수분 베이스 픽서':has('alc')?'알코올 소량 든 수분 베이스 픽서':'무알코올 수분 베이스 픽서');
+    const fhold=has('film')?'필름 형성 폴리머('+G.film.reps.slice(0,2).join('·')+')가 막을 씌워 고정':'필름 형성 폴리머가 안 보여 보습 미스트에 가까움';
+    const ffin=G.pow.sum>0?'파우더 성분으로 보송하게 마름':alcTop?'빨리 마르는 타입':G.hum.sum>=5?'촉촉하게 남는 타입':'가볍게 마르는 타입';
+    const fhum=has('hum')?'보습제('+G.hum.reps.slice(0,2).join('·')+') 보조':'';
+    const fb=o=>[ftype+'.',fhold+'.',ffin+'.',o.hum&&fhum?fhum+'.':'',o.warn?(has('frag')?'향료 포함.':'향료 없음.'):''].filter(Boolean).join(' ');
+    for(const o of [{hum:1,warn:1},{hum:0,warn:1},{hum:0,warn:0}]){const s=fb(o);if(s.length<=140)return s}
+    return fb({hum:0,warn:0}).slice(0,140);
+  }
   /* 1) 제형 유형 */
   let type,lead=[];
   if(topPow>=2&&!top('water',3)){type='파우더 제형';lead=G.pearl.sum>=3?[...G.mica.reps,...G.pearl.reps,...G.pow.reps]:[...G.pow.reps,...G.mica.reps,...G.pearl.reps]}
@@ -1029,7 +1041,7 @@ $('f-summary').addEventListener('input',count);
 $('f-sum').addEventListener('click',async()=>{
   const t=$('f-inci').value.trim();
   if(!t){say('전성분을 먼저 넣기',true);$('f-inci').focus();return}
-  const mk=$('f-cat').value==='makeup',out=mk?summarizeMakeup(t,$('f-sub').value):summarize(t);
+  const mk=$('f-cat').value==='makeup',out=mk?summarizeMakeup(t,$('f-sub').value,$('f-name').value):summarize(t);
   if(!out){const n=sumList(t).length;say('전성분이 '+n+'개로만 읽힘. 성분 사이가 쉼표(,)로 나뉘어 있는지 확인',true);return}
   if($('f-summary').value.trim()&&!await ask('지금 적힌 특성 글을 새 초안으로 바꿀까요?'))return;
   $('f-summary').value=out;count();say(mk?'제형 분석 초안을 채움. 직접 수정':'초안을 채움. 직접 수정');

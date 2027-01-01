@@ -568,10 +568,16 @@ function hx(c,rs,v){
   if(rest.length)h+='<h3 class="rh">그 밖 <i>'+rest.length+'</i></h3>'+row(rest);
   return h;
 }
+function nowRow(c){
+  if(c.id!=='routine')return '';
+  const rs=D.reviews.filter(r=>r.now);if(!rs.length)return '';
+  const d=(D.settings&&D.settings.nowUpdated)?stamp(D.settings.nowUpdated).slice(0,10):'';
+  return '<h3 class="rh nowh">요즘 쓰는 것 <i>'+rs.length+'</i>'+(d?'<span class="nowd">'+esc(d)+' 기준</span>':'')+'</h3><div class="hxw"><div class="hx row">'+rs.map(tile).join('')+'</div><button type="button" class="hxa" data-hxa aria-label="옆으로 더 보기">›</button></div>';
+}
 function folderBody(c){
   const all=D.reviews.filter(r=>r.cat===c.id),v=view(c.id),subs=c.subs||[];
-  if(!all.length&&!subs.length)return '<p class="empty">아직 넣은 리뷰 없음</p>'+NOTE;
-  let h='';
+  if(!all.length&&!subs.length)return (nowRow(c)||'<p class="empty">아직 넣은 리뷰 없음</p>')+NOTE;
+  let h=nowRow(c);
   if(!subs.includes(v.sub))v.sub='';
   if(subs.length)h+='<div class="subs" role="group" aria-label="세부 분류">'+['',...subs].map(x=>'<button type="button" data-sub="'+esc(x)+'" aria-pressed="'+(v.sub===x)+'">'+esc(x||'전체보기')+'</button>').join('')+'</div>';
   const brands=[...new Set(all.map(r=>r.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
@@ -1048,6 +1054,8 @@ document.addEventListener('keydown',e=>{const o=document.getElementById('cmp');i
 (function wait(){if(typeof D!=='undefined'&&D.reviews&&D.reviews.length&&document.querySelector('.folder'))cmpBar();else setTimeout(wait,300)})();
 </script>
 <style>
+.rh .nowd{margin-left:auto;font:400 11px/1 Pretendard,sans-serif;color:var(--fg)}
+.rh.nowh{display:flex;align-items:baseline;gap:6px}
 /* 고르기 줄 */
 .fl{margin:0 0 16px;display:grid;gap:8px}
 .flr{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:none;margin:0 -18px;padding:0 18px}

@@ -2305,18 +2305,22 @@
    "brand": "ETAT PUR",
    "name": "에타퓨르 비타민C 10%",
    "url": "https://naosmall.kr/product/detail.html?product_no=1438",
-   "img": "img/p047.jpg",
-   "comment": "노랗게 변질 안 됨. 냄새 적고 열오름 없음. 점성 있는데 흡수 잘 됨",
+   "img": "img/p047-mydi7nuh.jpg",
+   "comment": "노랗게 변질 안 됨. 냄새 적고 열오름 없음. 점성 있는데 흡수 잘 됨.",
    "inci": {
-    "text": ""
+    "text": "글리세린, 프로판다이올, L-아스코빅애씨드(10%)"
    },
-   "summary": "",
+   "summary": "비타민C 중심 톤. 보습(글리세린) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 칙칙한 톤, 수분 부족 추천.",
    "tags": [
     "추천"
    ],
    "price": "48,000원",
    "created": "2026-12-28T16:00:46Z",
-   "provided": true
+   "provided": true,
+   "state": "",
+   "showDate": false,
+   "bought": false,
+   "updated": "2027-01-01T21:27:42.644Z"
   },
   {
    "id": "p048",
@@ -6225,5 +6229,7 @@
    "created": "2027-01-01T21:02:29.539Z"
   }
  ],
- "settings": {}
+ "settings": {
+  "nowUpdated": "2027-01-01T21:25:16.876Z"
+ }
 }

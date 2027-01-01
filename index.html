@@ -687,9 +687,10 @@ const onStack=e=>{
 stack.addEventListener('change',e=>{const sl=e.target.closest('select[data-view]');if(!sl)return;const f=sl.closest('.folder');view(f.id)[sl.dataset.view]=sl.value;view(f.id).n=20;refresh(f.id)});
 function route(){
   const id=decodeURIComponent(location.hash.slice(1));
-  if(!id.startsWith('r-'))pmClose(true);
+  const _fo=document.getElementById('find'),keepFind=PMX.from==='find'&&!!_fo;
+  if(!id.startsWith('r-')){pmClose(true);PMX.from=null}
   if(id.startsWith('r-')&&goReview(id.slice(2)))return true;
-  if(folders().some(f=>f.id===id)){show(id,false);return true}
+  if(folders().some(f=>f.id===id)){if(!keepFind)show(id,false);return true}
   return false;
 }
 addEventListener('hashchange',()=>{const ok=route();if(ok&&location.hash.startsWith('#r-'))PMX.pushed=true;const t=PMX.refocus;PMX.refocus=null;if(t&&t.isConnected)try{t.focus({preventScroll:true})}catch(e){}});
@@ -929,7 +930,7 @@ function openCard(r,t){
     const ha=e.target.closest('[data-hxa]');
     if(ha){const x=ha.previousElementSibling;x.scrollBy({left:Math.max(160,x.clientWidth*.8),behavior:'smooth'});return}
     const t=e.target.closest('[data-open]');
-    if(t){const r=D.reviews.find(z=>z.id===t.dataset.open);if(r){openCard(r,t);try{history.pushState({pm:1},'','#r-'+r.id);PMX.pushed=true}catch(x){}}return}
+    if(t){const r=D.reviews.find(z=>z.id===t.dataset.open);if(r){PMX.from=(document.querySelector('.folder.open')||{}).id||null;openCard(r,t);try{history.pushState({pm:1},'','#r-'+r.id);PMX.pushed=true}catch(x){}}return}
     const tab=e.target.closest('.tab');if(tab){ORD={};nudged=false;setTimeout(redo,0)}
   },true);
   addEventListener('keydown',e=>{if(e.key==='Escape')pmClose()});

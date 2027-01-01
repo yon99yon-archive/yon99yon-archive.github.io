@@ -2063,20 +2063,23 @@
    "sub": "필링",
    "label": "필링 · MINIMALIST",
    "brand": "MINIMALIST",
-   "name": "미니멀리스트 아하바하 10%",
-   "url": "",
-   "img": "",
-   "comment": "애플민트보다 제형감·보습감 있음. 특장점은 모르겠음",
+   "name": "미니멀리스트 아하바하 10% 페이스 익스폴리에이트",
+   "url": "https://a.co/d/0eTu41ym",
+   "img": "img/p037-myde3p2r.png",
+   "comment": "애플민트보다 제형감·보습감 있음. 특장점은 모르겠음. 무난하고 평범.",
    "inci": {
-    "text": ""
+    "text": "Aqua, Methylpropanediol, Lactic Acid, Dimethyl Isosorbide, Glycolic Acid, Ethoxydiglycol, Mandelic Acid, Sodium Hydroxide, 3-O-Ethyl Ascorbic Acid, Glycerin, Sodium Hyaluronate, Salicylic Acid, Pentylene Glycol, Phenoxyethanol, Pullulan, Ethylhexylglycerin, PEG/PPG-17/6 Copolymer, Xanthan Gum, Hydroxyethylcellulose, Sclerotium Gum, Curcuma Longa (Turmeric) Root Extract, Lecithin, Trisodium Ethylenediamine Disuccinate"
    },
-   "summary": "",
+   "summary": "Lactic Acid·Glycolic Acid 중심 각질 케어(AHA·BHA). 보습(Glycerin), 톤(비타민C) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 각질·결, 수분 부족 추천.",
    "tags": [
     "애매"
    ],
-   "price": "",
+   "price": "11.99$",
    "created": "2026-12-28T16:00:36Z",
-   "bought": true
+   "bought": true,
+   "showDate": false,
+   "provided": false,
+   "updated": "2027-01-01T19:32:39.785Z"
   },
   {
    "id": "p038",

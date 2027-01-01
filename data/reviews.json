@@ -6137,6 +6137,31 @@
    "bought": true,
    "updated": "2027-01-01T07:11:41.340Z",
    "created": "2027-01-01T07:11:00.692Z"
+  },
+  {
+   "id": "rmyde7tqz",
+   "cat": "skincare",
+   "group": "",
+   "label": "액티브",
+   "name": "미니멀리스트 알파 알부틴 2% 페이스 세럼",
+   "url": "https://a.co/d/093rR664",
+   "img": "img/rmyde7tqz-myde7tqz.png",
+   "comment": "약간 끈덕이는 표면 때문에 잘 안 쓰게 됨.",
+   "inci": {
+    "text": "Water/Aqua, Dimethyl Isosorbide, Alpha Arbutin, Ethoxydiglycol, Pentylene Glycol, PEG-40 Hydrogenated Castor Oil, Ferulic Acid, Sodium Hyaluronate, 4-Butylresorcinol, Hydroxyethylcellulose, Hydrolyzed Hyaluronic Acid, PEG/PPG-17/6 Copolymer, Xanthan Gum, Lecithin, Sclerotium Gum, Pullulan, Phenoxyethanol, Ethylhexylglycerin, Trisodium Ethylenediamine Disuccinate"
+   },
+   "summary": "Alpha Arbutin 중심 톤. 보습(히알루론산), 항산화(Ferulic Acid) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 칙칙한 톤, 수분 부족 추천.",
+   "sub": "액티브",
+   "brand": "",
+   "price": "10.99$",
+   "tags": [
+    "애매"
+   ],
+   "showDate": false,
+   "provided": false,
+   "bought": true,
+   "updated": "2027-01-01T19:35:51.809Z",
+   "created": "2027-01-01T19:35:51.810Z"
   }
  ],
  "settings": {}

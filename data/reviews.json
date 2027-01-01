@@ -6260,6 +6260,32 @@
    "bought": true,
    "updated": "2027-01-01T21:02:29.538Z",
    "created": "2027-01-01T21:02:29.539Z"
+  },
+  {
+   "id": "rmydj56i6",
+   "cat": "skincare",
+   "group": "",
+   "label": "액티브 · DERMA FACTORY",
+   "name": "더마팩토리 퓨어 비타민 C E 페룰릭 앰플",
+   "url": "https://app.shopping.naver.com/bridge/s/GtYCqVXH",
+   "img": "img/rmydj56i6-mydj56i7.png",
+   "comment": "진짜 철봉 2시간 잡고 떼어낸 손에서 날법한 냄새가 남. 그만큼의 효과가 있으면 쓸 텐데 그것도 아님. 영원히 겉도는 오일 제형…",
+   "inci": {
+    "text": "정제수, 프로판다이올, 에톡시다이글라이콜, 아스코빅애씨드, 페룰릭애씨드, 에칠아스코빌에텔, 1,2-헥산다이올, 라우레스-23, 소듐시트레이트, 피브이피, 토코페롤, 에틸헥실글리세린, 다이소듐이디티에이"
+   },
+   "summary": "비타민C 중심 톤. 항산화(페룰릭애씨드) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 칙칙한 톤 추천.",
+   "sub": "액티브",
+   "brand": "DERMA FACTORY",
+   "price": "10,000원",
+   "state": "",
+   "tags": [
+    "불호"
+   ],
+   "showDate": false,
+   "provided": false,
+   "bought": true,
+   "updated": "2027-01-01T21:53:46.595Z",
+   "created": "2027-01-01T21:53:46.595Z"
   }
  ],
  "settings": {

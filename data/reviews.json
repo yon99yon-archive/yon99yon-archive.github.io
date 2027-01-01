@@ -4102,28 +4102,6 @@
    "updated": "2027-01-01T19:09:50.454Z"
   },
   {
-   "id": "p131",
-   "cat": "makeup",
-   "group": "",
-   "sub": "베이스",
-   "label": "베이스 · DERMA FACTORY",
-   "brand": "DERMA FACTORY",
-   "name": "더마팩토리 쿠션",
-   "url": "",
-   "img": "",
-   "comment": "컬러 밝고 퍼프 찍찍거리고 밀착력 안 좋음",
-   "inci": {
-    "text": ""
-   },
-   "summary": "",
-   "tags": [
-    "불호"
-   ],
-   "price": "",
-   "created": "2026-12-28T16:02:10Z",
-   "bought": true
-  },
-  {
    "id": "p132",
    "cat": "makeup",
    "group": "",

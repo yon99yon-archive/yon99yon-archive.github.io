@@ -89,6 +89,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 #adm .dlg>div{background:#fff;border:1px solid #111;padding:18px;width:100%;max-width:420px}
 #adm .dlg p{margin:0 0 12px}
 #adm .dlg .row{margin-top:12px;justify-content:flex-end}
+.item .t .mis{display:block;color:#B3261E;font-size:11.5px;margin-top:2px}
 </style>
 </head>
 <body id="adm">
@@ -104,6 +105,9 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 
 <section class="view" id="v-list">
 <div class="row"><select id="filter" aria-label="카테고리 고르기"></select></div>
+<div class="row" style="margin-top:6px"><input type="search" id="lq" autocomplete="off" enterkeyhint="search" placeholder="글 검색: 제품명·브랜드·분류·평" aria-label="글 검색"><button type="button" id="lqx" hidden>지우기</button></div>
+<div class="row" style="margin-top:6px"><select id="miss" aria-label="빠진 것 모아 보기"></select></div>
+<p class="note" id="lqn" hidden></p>
 <div id="list"></div>
 </section>
 
@@ -312,39 +316,74 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
   if(v==='form')openForm(null);else view(v);
 }));
 const catOf=id=>data.categories.find(c=>c.id===id);
-function renderAll(){renderFilter();renderList();renderCats()}
+function renderAll(){renderFilter();renderMiss();renderList();renderCats()}
 /* 글 목록에서 그 글이 화면 위쪽에 오게 */
 function showItem(id){
   if(!id)return;
   let el=[...$('list').querySelectorAll('.item')].find(x=>x.dataset.id===id);
-  if(!el&&$('filter').value){$('filter').value='';renderList();el=[...$('list').querySelectorAll('.item')].find(x=>x.dataset.id===id)}
+  if(!el&&($('filter').value||$('lq').value||$('miss').value)){$('filter').value='';$('lq').value='';$('miss').value='';renderList();el=[...$('list').querySelectorAll('.item')].find(x=>x.dataset.id===id)}
   if(!el)return;
   const go=()=>el.scrollIntoView({block:'start'});go();requestAnimationFrame(go);setTimeout(go,350);
   el.classList.add('here');setTimeout(()=>el.classList.remove('here'),2500);
+}
+/* 글 목록 검색: 띄어 쓴 말이 모두 들어 있는 글. 띄어쓰기·대소문자 무시, 초성만 쳐도 제품명·브랜드에서 찾음 */
+const lqNorm=t=>String(t||'').toLowerCase().replace(/[·,./()\[\]&+_-]+/g,' ').replace(/\s+/g,' ').trim();
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const lqCho=t=>[...String(t||'')].map(ch=>{const c=ch.charCodeAt(0)-44032;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
+function lqHit(r,c,qs){
+  const hay=lqNorm([r.name,r.brand,r.label,r.sub,r.group,c.name,(r.tags||[]).join(' '),r.provided?'제품제공':'',r.bought?'직접구매':'',r.comment,r.summary,r.price,r.id].join(' ')),flat=hay.replace(/ /g,''),
+    cho=lqCho(lqNorm([r.name,r.brand].join(' '))).replace(/ /g,'');
+  return qs.every(q=>flat.includes(q)||(/^[ㄱ-ㅎ]+$/.test(q)&&cho.includes(q)));
+}
+/* 빠진 것 모아 보기 */
+const NOINCI=['perfume','articles','routine','motd'];
+const MISS=[
+  ['img','사진',r=>!r.img],
+  ['url','구매처 링크',r=>!r.url],
+  ['comment','평',r=>!String(r.comment||'').trim()],
+  ['tag','평가 딱지',r=>!(r.tags||[]).some(t=>['강추','추천','애매','불호','비추'].includes(t))],
+  ['sub','세부 분류',r=>{const c=catOf(r.cat);return !!(c&&c.subs&&c.subs.length)&&!r.sub}],
+  ['brand','브랜드',r=>!r.brand],
+  ['src','제품제공·직접구매 표시',r=>!r.provided&&!r.bought],
+  ['inci','전성분',r=>!NOINCI.includes(r.cat)&&!String((r.inci||{}).text||'').trim()],
+  ['summary','전성분 요약',r=>!NOINCI.includes(r.cat)&&!!String((r.inci||{}).text||'').trim()&&!String(r.summary||'').trim()],
+  ['price','정가',r=>!r.price],
+  ['created','작성일',r=>!r.created],
+  ['scent','향조',r=>r.cat==='perfume'&&!(r.scent&&r.scent.acc&&r.scent.acc.length)]
+];
+const missOf=r=>MISS.filter(m=>m[2](r)).map(m=>m[1]);
+function renderMiss(){
+  const f=$('miss'),keep=f.value;
+  f.replaceChildren(h('option',{value:'',text:'빠진 것 모아 보기: 끔'}),...MISS.map(m=>h('option',{value:m[0],text:m[1]+' 없음 ('+data.reviews.filter(m[2]).length+')'})));
+  f.value=[...f.options].some(o=>o.value===keep)?keep:'';
 }
 function renderFilter(){
   const f=$('filter'),keep=f.value;
   f.replaceChildren(h('option',{value:'',text:'전체 ('+data.reviews.length+')'}),...data.categories.map(c=>h('option',{value:c.id,text:c.name+' ('+data.reviews.filter(r=>r.cat===c.id).length+')'})));
   f.value=[...f.options].some(o=>o.value===keep)?keep:'';
 }
-$('filter').addEventListener('change',renderList);
+$('filter').addEventListener('change',renderList);$('miss').addEventListener('change',renderList);$('lq').addEventListener('input',renderList);$('lqx').addEventListener('click',()=>{$('lq').value='';renderList();$('lq').focus()});
 function thumb(r){return r.img?h('img',{src:r.img,alt:'',loading:'lazy',referrerpolicy:'no-referrer'}):h('div',{class:'noimg'})}
 function renderList(){
   const fv=$('filter').value,box=$('list');box.replaceChildren();
+  const qs=lqNorm($('lq').value).split(' ').filter(Boolean),mv=$('miss').value,mf=MISS.find(m=>m[0]===mv),Q=qs.length>0||!!mf;let hit=0;
+  $('lqx').hidden=!qs.length;
   data.categories.filter(c=>!fv||c.id===fv).forEach(c=>{
-    const rs=data.reviews.filter(r=>r.cat===c.id);
-    box.append(h('p',{class:'hd',text:c.name+' '+rs.length}));
+    const all=data.reviews.filter(r=>r.cat===c.id),rs=Q?all.filter(r=>(!qs.length||lqHit(r,c,qs))&&(!mf||mf[2](r))):all;hit+=rs.length;
+    if(Q&&!rs.length)return;
+    box.append(h('p',{class:'hd',text:c.name+' '+rs.length+(Q?' / '+all.length:'')}));
     if(!rs.length)box.append(h('p',{class:'note',text:'아직 넣은 리뷰 없음'}));
     rs.forEach((r,i)=>box.append(h('div',{class:'item','data-id':r.id},thumb(r),
-      h('div',{class:'t'},h('b',{text:r.name}),h('span',{text:[r.sub,r.group,r.label,r.provided&&'제품제공',r.bought&&'직접구매'].filter(Boolean).join(' · ')})),
+      h('div',{class:'t'},h('b',{text:r.name}),h('span',{text:[r.sub,r.group,r.label,r.provided&&'제품제공',r.bought&&'직접구매'].filter(Boolean).join(' · ')}),missOf(r).length?h('span',{class:'mis',text:'빠짐: '+missOf(r).join(' · ')}):''),
       h('div',{class:'b'},
-        h('button',{type:'button',class:'sm',text:'↑','aria-label':r.name+' 위로',disabled:i===0,onclick:()=>move(r,-1)}),
-        h('button',{type:'button',class:'sm',text:'↓','aria-label':r.name+' 아래로',disabled:i===rs.length-1,onclick:()=>move(r,1)}),
+        h('button',{type:'button',class:'sm',text:'↑','aria-label':r.name+' 위로',disabled:Q||i===0,onclick:()=>move(r,-1)}),
+        h('button',{type:'button',class:'sm',text:'↓','aria-label':r.name+' 아래로',disabled:Q||i===rs.length-1,onclick:()=>move(r,1)}),
         h('button',{type:'button',class:'sm',text:'수정',onclick:()=>openForm(r.id)}),
         h('button',{type:'button',class:'sm del',text:'삭제',onclick:()=>removeReview(r)})))));
   });
+  const n=$('lqn');n.hidden=!Q;if(Q)n.textContent=hit?'찾은 글 '+hit+'개. 검색·모아 보기 중에는 순서 바꾸기(↑↓)를 쓸 수 없음':'찾은 글 없음';
   const orphans=data.reviews.filter(r=>!catOf(r.cat));
-  if(orphans.length&&!fv){box.append(h('p',{class:'hd',text:'카테고리 없음 '+orphans.length}));orphans.forEach(r=>box.append(h('div',{class:'item'},thumb(r),h('div',{class:'t'},h('b',{text:r.name})),h('div',{class:'b'},h('button',{type:'button',class:'sm',text:'수정',onclick:()=>openForm(r.id)})))))}
+  if(orphans.length&&!fv&&!Q){box.append(h('p',{class:'hd',text:'카테고리 없음 '+orphans.length}));orphans.forEach(r=>box.append(h('div',{class:'item'},thumb(r),h('div',{class:'t'},h('b',{text:r.name})),h('div',{class:'b'},h('button',{type:'button',class:'sm',text:'수정',onclick:()=>openForm(r.id)})))))}
 }
 function move(r,d){
   const same=data.reviews.filter(x=>x.cat===r.cat),o=same[same.indexOf(r)+d];if(!o)return;

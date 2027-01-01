@@ -2197,18 +2197,23 @@
    "brand": "ETAT PUR",
    "name": "에타퓨르 펩티드4 프로콜라겐",
    "url": "https://naosmall.kr/product/detail.html?product_no=1343",
-   "img": "img/p043.jpg",
+   "img": "img/p043-mydhvrry.jpg",
    "comment": "EGF·펩타이드 제품 중 가장 가볍고 흡수 좋음. 땅땅해짐. 2통째",
    "inci": {
     "text": "정제수, 에탄올, 프로판다이올, 다이소듐포스페이트, 글리세린, 카프릴로일글라이신, 포타슘포스페이트, 소듐락테이트, 류코노스톡/무발효여과물, 잔탄검, 블랙윌로우나무껍질추출물, 소듐하이드록사이드, 카프로익애씨드, 덱스트란, 올리고펩타이드-1(0.0005%)"
    },
-   "summary": "",
+   "summary": "글리세린 중심 보습. 탄력(펩타이드) 보조. 유분 없는 수분 제형. 알코올 포함. 수분 부족, 탄력·잔주름 추천.",
    "tags": [
-    "추천"
+    "강추",
+    "정착"
    ],
    "price": "41,000원",
    "created": "2026-12-28T16:00:42Z",
-   "provided": true
+   "provided": true,
+   "state": "",
+   "showDate": false,
+   "bought": false,
+   "updated": "2027-01-01T21:18:27.555Z"
   },
   {
    "id": "p044",

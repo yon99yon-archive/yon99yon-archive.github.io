@@ -2837,28 +2837,6 @@
    "updated": "2027-01-01T23:07:14.606Z"
   },
   {
-   "id": "p072",
-   "cat": "skincare",
-   "group": "",
-   "sub": "보습",
-   "label": "보습 · EUCERIN",
-   "brand": "EUCERIN",
-   "name": "유세린 울트라 센서티브 리페어 크림",
-   "url": "",
-   "img": "",
-   "comment": "피부 뒤집어졌을 때. 두 번 레이어링",
-   "inci": {
-    "text": ""
-   },
-   "summary": "",
-   "tags": [
-    "추천"
-   ],
-   "price": "",
-   "created": "2026-12-28T16:01:11Z",
-   "bought": true
-  },
-  {
    "id": "p073",
    "cat": "skincare",
    "group": "",

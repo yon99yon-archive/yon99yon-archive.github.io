@@ -1189,5 +1189,14 @@ $('s-zipfile').addEventListener('change',e=>{
 fillSet();
 if(cfg.token&&cfg.owner&&cfg.repo){view('list');run('불러오는 중…',load).then(()=>{if(!data)view('set')})}else{view('set');say('토큰을 넣고 연결')}
 </script>
+<p class="note" id="ver" style="margin:18px 0 90px;text-align:center"></p>
+<script>
+/* 버전 표시: 브라우저가 예전 관리 페이지를 붙들고 있으면 알려 줌 */
+const ADMIN_VER='2027-01-01 15:32';
+(function(){const v=document.getElementById('ver');v.textContent='관리 페이지 버전 '+ADMIN_VER;
+  const chk=()=>fetch('admin.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const ADMIN_VER='([^']+)'/.exec(t);if(m&&m[1]!==ADMIN_VER){v.textContent='';const b=document.createElement('button');b.type='button';b.textContent='새 버전('+m[1]+') 있음 · 눌러서 받기';b.onclick=()=>{location.href='admin.html?v='+Date.now()};v.append('지금 버전 '+ADMIN_VER+' ',b);if(typeof say==='function')say('관리 페이지 새 버전 있음. 맨 아래 버튼으로 받기',true)}}).catch(()=>{});
+  chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+})();
+</script>
 </body>
 </html>

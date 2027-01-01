@@ -2525,19 +2525,24 @@
    "label": "액티브 · PANOXYL",
    "brand": "PANOXYL",
    "name": "판옥실 아다팔렌 겔",
-   "url": "",
-   "img": "",
-   "comment": "발림성 좋음",
+   "url": "https://iherb.co/Eh3fRZy7?rcode=MEX2691&utm_medium=appshare",
+   "img": "img/p057-mydlbfdj.jpg",
+   "comment": "발림성 좋음, 목에 바르면 죽음",
    "inci": {
-    "text": ""
+    "text": "아다팔렌USP, 0.1%(레티노이드)* 카보머 호모폴리머 C형, EDTA 다이소듐, 페녹시에탄올, 폴록사머 182, 프로필렌글라이콜, 정제수, 소듐하이드록사이드."
    },
-   "summary": "",
+   "summary": "아다팔렌USP·0.1%* 카보머 호모폴리머 C형·EDTA 다이소듐 중심 제형. 향료·알코올 없음.",
    "tags": [
-    "추천"
+    "추천",
+    "재구매"
    ],
-   "price": "",
+   "price": "18,502원",
    "created": "2026-12-28T16:00:56Z",
-   "bought": true
+   "bought": true,
+   "state": "now",
+   "showDate": false,
+   "provided": false,
+   "updated": "2027-01-01T22:54:36.529Z"
   },
   {
    "id": "p058",

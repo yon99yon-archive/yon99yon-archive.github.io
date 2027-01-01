@@ -151,7 +151,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 <textarea id="f-inci"></textarea>
 <p class="note" id="f-incisrc" hidden></p>
 <div class="row" style="margin-top:6px"><button type="button" id="f-sum">전성분으로 특성 정리</button></div>
-<label for="f-summary">특성 · 추천 대상 <small>140자 이내. 위 버튼이 초안을 채움. 메이크업은 세부 분류에 맞춘 제형 분석으로 채움. 직접 수정</small></label>
+<label for="f-summary">특성 · 추천 대상 <small>140자 이내. 위 버튼이 초안을 채움. 카테고리·세부 분류에 맞춰 보는 항목이 달라짐(클렌징·필링·액티브·선케어·메이크업·헤어·바디). 직접 수정</small></label>
 <textarea id="f-summary" maxlength="140" style="min-height:120px"></textarea>
 <p class="note" id="f-count">0/140</p>
 <div id="f-scentbox" hidden>
@@ -792,7 +792,7 @@ const SUM_CATS=[
   ['emo','유분','건조·당김',/씨오일$|열매오일$|커넬오일$|^카놀라오일$|호호바|버터$|스쿠알란|트라이글리세라이드|에틸헥사노에이트|아이소노나노에이트|옥틸도데칸올|폴리데센|트라이에틸헥사노인|카프릴릴에터|팔미테이트$|미리스테이트$|에스터$|식물성오일$|^(세틸|스테아릴|세테아릴|베헤닐|미리스틸)알코올$|seedoil$|kerneloil$|fruitoil$|jojoba|butter$|squalane|triglyceride|octyldodecanol|dicaprylylether|^(cetyl|stearyl|cetearyl|behenyl|myristyl)alcohol$/],
   ['occ','밀폐','건조·당김',/미네랄오일|페트롤라툼|바세린|메티콘$|왁스$|라놀린|파라핀|폴리아이소부텐|mineraloil|petrolatum|methicone$|wax$|lanolin|paraffin/],
   ['bar','장벽','장벽 약한 피부',/세라마이드|콜레스테롤|피토스핑고신|피토스테롤|ceramide|cholesterol|phytosphingosine|phytosterol/],
-  ['soo','진정','민감·붉은기',/병풀|마데카소사이드|아시아티코사이드|마데카식|아시아틱|알란토인|글리시리제이트|비사보롤|약모밀|캐모마일꽃(수|추출물)|알로에|구아이아줄렌|글루칸|판테놀|징크글루코네이트|센텔라|감초|황금(뿌리)?추출물|centella|glycyrrhizaglabra|scutellaria|madecassoside|asiaticoside|allantoin|glycyrrhizate|bisabolol|aloe|guaiazulene|glucan|panthenol|zincgluconate|thermalspringwater/],
+  ['soo','진정','민감·붉은기',/병풀|마데카소사이드|아시아티코사이드|마데카식|아시아틱|알란토인|글리시리제이트|비사보롤|약모밀|캐모마일꽃(수|추출물)|알로에|구아이아줄렌|글루칸|판테놀|징크글루코네이트|센텔라|감초|에녹솔론|글리시레티닉|enoxolone|glycyrrhetinic|황금(뿌리)?추출물|centella|glycyrrhizaglabra|scutellaria|madecassoside|asiaticoside|allantoin|glycyrrhizate|bisabolol|aloe|guaiazulene|glucan|panthenol|zincgluconate|thermalspringwater/],
   ['exf','각질 케어','각질·결',/글라이콜릭애씨드|락틱애씨드|만델릭애씨드|^시트릭애씨드$|^citricacid$|^살리실릭애씨드$|베타인살리실레이트|카프릴로일살리실릭|글루코노락톤|락토바이오닉|glycolicacid|lacticacid|mandelicacid|^salicylicacid$|gluconolactone|lactobionic/],
   ['bri','톤','칙칙한 톤',/나이아신아?마이드|아스코빅|아스코빌|알부틴|트라넥사믹|글루타티온|niacinamide|ascorb|arbutin|tranexamic|glutathione/],
   ['acne','트러블 케어','트러블·붉은기',/아젤라익|아젤레익|아젤라산|아젤로일|^설퍼$|^황$|콜로이달설퍼|azelaic|azeloyl|^sulfur$|colloidalsulfur/],
@@ -818,7 +818,8 @@ function sumList(text){
   if(list.length<3)list=fix(t.split(/[,，、;；|\n\t·ㆍ•∙]+|\s{2,}|\s\/\s/));
   return list;
 }
-function summarize(text){
+function summarize(text,opt){
+  opt=opt||{};const boost=opt.boost||[];
   const list=sumList(text);
   if(list.length<3)return '';
   const keys=list.map(s=>s.toLowerCase().replace(/\s+/g,'')),line=keys.findIndex(k=>/페녹시에탄올|phenoxyethanol/.test(k));
@@ -829,16 +830,17 @@ function summarize(text){
     SUM_CATS.forEach(([id,name,who,re])=>{
       if(!re.test(k))return;
       if(id==='emo'&&(isWarn(k)||/미네랄오일|mineraloil/.test(k)))return;
-      if(id==='exf'&&i>=8&&!/살리실|salicyl/.test(k))return;
+      if(id==='exf'&&i>=8&&!boost.includes('exf')&&!/살리실|salicyl/.test(k))return;
       if(id==='exf'&&/^시트릭애씨드$|^citricacid$/.test(k)&&!(i<4||citPct>=3))return;
       if(id==='surf'&&i>=8)return;
       const f=found[id]||(found[id]={id:id,name:name,who:who,score:0,sum:0,reps:[],keys:[]});
-      f.n=(f.n||0)+1;f.max=Math.max(f.max||0,w(i));if(/\d\s*%/.test(list[i]))f.pct=1;f.score=f.max+Math.min(.6,.3*(f.n-1))+(f.pct?1:0);f.sum+=w(i);f.keys.push(k);const n=sumName(list[i],k);if(!f.reps.includes(n))f.reps.push(n);
+      f.n=(f.n||0)+1;f.max=Math.max(f.max||0,w(i));if(/\d\s*%/.test(list[i]))f.pct=1;f.score=f.max+Math.min(.6,.3*(f.n-1))+(f.pct?1:0)+(boost.includes(id)?1.5:0);f.sum+=w(i);f.keys.push(k);const n=sumName(list[i],k);if(!f.reps.includes(n))f.reps.push(n);
     });
   });
   if(found.surf&&found.surf.reps.length<2)delete found.surf;
   if(found.exf){const k=found.exf.keys.join(',');const t=[/글루코노락톤|락토바이오닉|gluconolactone|lactobionic/.test(k)&&'PHA',/글라이콜릭|락틱애씨드|만델릭|시트릭애씨드|glycolic|lacticacid|mandelic|citricacid/.test(k)&&'AHA',/살리실|salicyl/.test(k)&&'BHA'].filter(Boolean);if(t.length)found.exf.name='각질 케어('+t.join('·')+')'}
-  const cats=Object.values(found).sort((a,b)=>b.score-a.score);
+  let cats=Object.values(found).sort((a,b)=>b.score-a.score);
+  if(boost.length){const act=cats.filter(c=>boost.includes(c.id));if(act.length)cats=[act[0],...cats.filter(c=>c!==act[0])]}
   if(!cats.length){
     const top=list.filter((x,i)=>!/^(정제수|물|water|aqua|eau)$/.test(keys[i])&&!/water.*aqua/.test(keys[i])).slice(0,3),w0=SUM_WARN.filter(x=>keys.some(k=>x[1].test(k))).map(x=>x[0]);
     return (top.join('·')+' 중심 제형. '+(w0.length?w0.join('·')+' 포함.':'향료·알코올 없음.')).slice(0,140);
@@ -858,6 +860,127 @@ function summarize(text){
   const tries=[{reps:2,aux:3,auxRep:1,tex:1},{reps:2,aux:2,auxRep:1,tex:1},{reps:2,aux:2,auxRep:0,tex:1},{reps:2,aux:2,auxRep:0,tex:0},{reps:1,aux:1,auxRep:0,tex:0},{reps:1,aux:0,auxRep:0,tex:0}];
   for(const o of tries){const s=build(o);if(s.length<=140)return s}
   return build(tries[5]).slice(0,140);
+}
+/* ---------- 분류별 전성분 분석: 클렌징·필링·액티브·선케어·헤어·바디는 각자 보는 항목이 다름 ---------- */
+const SX={
+  water:/^정제수$|^물$|^water|^aqua|^eau$/,
+  soap:/^(포타슘|소듐)(미리스테이트|라우레이트|스테아레이트|팔미테이트|코코에이트|올리베이트)$|^(미리스틱|라우릭|스테아릭|팔미틱)애씨드$|^(myristic|lauric|stearic|palmitic)acid$/,
+  koh:/(포타슘|소듐)하이드록사이드|(potassium|sodium)hydroxide/,
+  sulf:/라우레스설페이트|라우릴설페이트|올레핀설포네이트|파레스설페이트|laureth-?\d*sulfate|laurylsulfate|olefinsulfonate/,
+  amino:/^(?!.*(코폴리머|크로스폴리머)).*((코코일|라우로일|미리스토일)(글루타메이트|글라이시네이트|알라니네이트|아스파테이트)|메틸타우레이트|사코시네이트|(cocoyl|lauroyl)(glutamate|glycinate|alaninate)|methyltaurate|sarcosinate)/,
+  mild:/^(?!.*(코폴리머|크로스폴리머)).*(글루코사이드$|폴리글리세릴-?\d+(카프릴레이트|라우레이트|카프레이트|미리스테이트)|코카미도프로필|코코일애플|올리브오일피이지|.+베타인$|암포(다이)?아세테이트|이세티오네이트|하이드록시설테인|설포석시네이트|glucoside$|.+betaine$|ampho(di)?acetate|isethionate|sultaine|sulfosuccinate|cocamidopropyl)/,
+  oilemu:/피이지-?\d+글리세릴(트라이)?아이소스테아레이트|폴리소르베이트|솔베스-?\d+테트라올리에이트|폴리글리세릴-?\d+(다이|세스퀴|트라이)?(올리에이트|카프릴레이트|라우레이트|카프레이트)|peg-?\d+glyceryl(tri)?isostearate|polysorbate|sorbeth-?\d+tetraoleate/,
+  micel:/폴록사머|피이지-?6카프릴릭|poloxamer|peg-?6caprylic/,
+  enzyme:/파파인|프로테아제|프로테아제|서브틸리신|리파아제|브로멜라인|papain|protease|subtilisin|lipase|bromelain/,
+  starch:/전분|스타치|starch/,
+  oil:/오일$|스쿠알란|트라이글리세라이드|에틸헥사노에이트|아이소노나노에이트|팔미테이트$|미리스테이트$|트라이에틸헥사노인|미네랄오일|oil$|squalane|triglyceride|ethylhexanoate/,
+  waxy:/^폴리에틸렌$|왁스$|^polyethylene$|wax$/,
+  clay:/카올린|벤토나이트|일라이트|머드|kaolin|bentonite|illite|mud$/,
+  aha:/글라이콜릭애씨드|락틱애씨드|만델릭애씨드|말릭애씨드|타타릭애씨드|glycolicacid|lacticacid|mandelicacid|malicacid|tartaricacid/,
+  cit:/^시트릭애씨드|^citricacid/,
+  bha:/살리실릭애씨드|베타인살리실레이트|salicylicacid|betainesalicylate/,
+  lha:/카프릴로일살리실릭|capryloylsalicylic/,
+  pha:/글루코노락톤|락토바이오닉|gluconolactone|lactobionic/,
+  scrubp:/^셀룰로오스$|마이크로크리스탈린셀룰로오스|^슈크로오스$|^설탕|씨솔트|^소금$|소듐클로라이드알갱이|껍질가루|씨가루|^cellulose$|microcrystallinecellulose|^sucrose$|seasalt|shellpowder|seedpowder/,
+  inorg:/징크옥사이드|티타늄디옥사이드|zincoxide|titaniumdioxide/,
+  org:/메톡시신나메이트|트라이아진|트리아진|트라이아존|트리아존|에칠헥실살리실레이트|디벤조일메탄|테트라메칠부틸페놀|드로메트리졸|에틸헥실살리실레이트|호모살레이트|옥토크릴렌|다이벤조일메탄|벤조에이트$|테트라메틸부틸페놀|테레프탈릴리덴|폴리실리콘-?15|methoxycinnamate|triazine|triazone|ethylhexylsalicylate|homosalate|octocrylene|avobenzone|dibenzoylmethane|tetramethylbutylphenol/,
+  tint:/아이언옥사이드|산화철|씨아이774|ci774|ironoxide/,
+  sil:/다이메티콘|아모다이메티콘|사이클로(펜타|헥사)실록세인|^사이클로메티콘$|트라이메티콘|dimethicone|amodimethicone|cyclo(penta|hexa)siloxane|trimethicone/,
+  cation:/트라이모늄|세트리모늄|스테아라미도프로필|폴리쿼터늄|구아하이드록시프로필|쿼터늄-?\d|trimonium|amidopropyldimethylamine|polyquaternium|guarhydroxypropyl|quaternium-?\d/,
+  prot:/하이드롤라이즈드.*(케라틴|실크|단백질|콜라겐|프로틴)|^케라틴$|^아르지닌$|^시스테인$|^세린$|^프롤린$|^글라이신$|다이말리에이트|hydrolyzed.*(keratin|silk|protein|collagen)|^keratin$|^arginine$|dimaleate/,
+  scalp:/피록톤올아민|징크피리치온|클림바졸|살리실릭애씨드|piroctoneolamine|zincpyrithione|climbazole|salicylicacid/,
+  loss:/^카페인$|^비오틴$|덱스판테놀|^나이아신아마이드$|^caffeine$|^biotin$|dexpanthenol|^niacinamide$/,
+  cool:/멘톨|멘틸락테이트|멘탄카복사마이드|페퍼민트|박하|menthol|menthyllactate|peppermint/,
+  film:/^피브이피$|브이피\/브이에이|아크릴레이츠.*코폴리머|폴리쿼터늄-?(11|4|16)$|폴리우레탄|^pvp$|vp\/va|acrylates.*copolymer|polyurethane/,
+  urea:/^유레아$|^urea$/
+};
+function sx(text){
+  const blocks=String(text||'').split(/\[[^\]]*\]/).map(x=>x.trim()).filter(x=>x.length>20);
+  const list=sumList(blocks.length?blocks[0]:String(text||'').replace(/\[[^\]]*\]/g,' ')),keys=list.map(s=>s.toLowerCase().replace(/\s+/g,''));
+  const line=keys.findIndex(k=>/페녹시에탄올|phenoxyethanol/.test(k)),w=i=>(line>=0&&i>line)?1:i<5?3:i<15?2:1;
+  const g=re=>{const o={sum:0,first:-1,reps:[],n:0,pct:''};keys.forEach((k,i)=>{if(!re.test(k))return;o.sum+=w(i);o.n++;if(o.first<0)o.first=i;const m=/(\d+(?:\.\d+)?)\s*%/.exec(list[i]);if(m&&!o.pct)o.pct=m[1]+'%';const nm=sumName(list[i].replace(/\s*\d+(?:\.\d+)?\s*%/,''),k.replace(/\d+(\.\d+)?%/,''));if(o.reps.length<3&&!o.reps.includes(nm))o.reps.push(nm)});return o};
+  const c=id=>g(SUM_CATS.find(x=>x[0]===id)[3]),warns=SUM_WARN.filter(x=>keys.some(k=>x[1].test(k))).map(x=>x[0]);
+  const G={};for(const k in SX)G[k]=g(SX[k]);
+  return {list,keys,g,c,G,warns,warnText:warns.length?warns.join('·')+' 포함.':'향료·알코올 없음.',top:(k,n)=>G[k].first>=0&&G[k].first<n,has:k=>G[k].sum>0};
+}
+/* 우선순위 숫자가 큰 조각부터 빼서 140자에 맞춤 */
+function sxFit(parts){let p=parts.filter(x=>x&&x[0]);for(;;){const s=p.map(x=>x[0]).join(' ');if(s.length<=140||p.length<=1)return s.slice(0,140);const mx=Math.max(...p.map(x=>x[1]));p.splice(p.map(x=>x[1]).lastIndexOf(mx),1)}}
+const sxAux=(S,ids,names)=>{const seen=new Set(),a=[];ids.forEach((id,i)=>{const c=S.c(id);if(!c.sum||a.length>=2)return;const r=c.reps.find(x=>!seen.has(x));if(!r)return;seen.add(r);a.push(names[i]+'('+r+')')});return a.length?a.join(', ')+' 보조.':''};
+/* 세정제(얼굴·몸 공통) */
+function sxWash(S,label,name){
+  const G=S.G,nm=String(name||'').replace(/팩토리|팩트/g,''),emo=S.c('emo'),milk=/밀크|로션|milk|lotion/i.test(nm)&&!S.has('sulf')&&!S.has('amino'),anySurf=!milk&&(S.has('sulf')||S.has('amino')||S.has('mild')),salt=S.keys.some(k=>/^(포타슘|소듐)(미리스테이트|라우레이트|스테아레이트|팔미테이트|코코에이트|올리베이트)$/.test(k)),soapy=!milk&&((G.soap.n>=2&&S.has('koh')&&G.soap.first<6)||salt)&&!S.top('clay',8);const body=label==='바디워시';
+  const pack=/마스크|팩(?!트)|mask|pack/i.test(nm);let type='',power='',who='';
+  const surfLine=()=>S.has('sulf')?['설페이트계('+G.sulf.reps[0]+')','세정력 강한 편',body?'지성 피부, 땀 많은 날':'지성, 메이크업 후']:soapy?['비누 베이스('+G.soap.reps.slice(0,2).join('·')+')','세정력 강한 편','지성, 뽀득한 마무리 선호']:S.has('amino')?['아미노산계('+G.amino.reps[0]+')','세정력 순한 편',body?'건조·민감 피부':'건조·민감, 아침 세안']:S.has('mild')?['순한 계면활성제('+G.mild.reps.slice(0,2).join('·')+')','세정력 순한 편',body?'건조·민감 피부':'건조·민감, 아침 세안']:null;
+  if(/리무버|remover/i.test(nm)){type='포인트 메이크업 리무버';power=S.has('sil')?'실리콘('+G.sil.reps[0]+')으로 색조를 녹임':emo.sum?'오일('+emo.reps[0]+')로 색조를 녹임':anySurf?'계면활성제로 닦아냄':'';who='눈·입술 색조 지울 때'}
+  else if(S.has('enzyme')&&!S.top('water',3)){type='효소 파우더 '+label+'('+G.enzyme.reps[0]+')';const l=surfLine();power=l?'세정은 '+l[0]:'';who='각질·피지 정리용'}
+  else if(/스크럽|scrub/i.test(nm)||S.top('scrubp',5)){type='물리 스크럽 '+(pack?'워시오프 팩':label)+(S.has('scrubp')?'('+G.scrubp.reps[0]+')':'');const l=surfLine();power=l?'세정은 '+l[0]:emo.sum>=3?'오일('+emo.reps[0]+') 베이스':'';who='각질·결 정리용'}
+  else if(S.top('clay',8)){type='클레이 '+(pack?'워시오프 팩':label)+'('+G.clay.reps.slice(0,2).join('·')+')';power='피지 흡착';who='지성·모공'}
+  else if((!S.top('water',2)&&S.top('oil',3)&&S.has('oilemu'))||(/오일|밤|oil|balm/i.test(nm)&&!S.top('water',1)&&emo.sum>=3)){type=(S.has('waxy')||/밤|balm/i.test(nm)?'밤 타입 ':'오일 타입 ')+label;power=S.has('oilemu')?'유화제('+G.oilemu.reps[0]+')가 있어 물에 씻김':'오일('+emo.reps[0]+')로 녹임';who='메이크업·선크림 지울 때'}
+  else if(pack&&!anySurf&&!soapy){type='워시오프 팩';power=emo.sum>=4?'크림 베이스('+emo.reps[0]+')':'수분 베이스';who=''}
+  else if(anySurf||soapy){const l=surfLine();type=l[0]+' '+(pack?'팩 겸용 '+label:label);power=l[1]+(S.has('sulf')&&S.has('mild')?', 순한 보조 세정제('+G.mild.reps[0]+') 병용':'');who=l[2]}
+  else if(milk||(S.top('water',2)&&emo.sum>=5)){type='밀크 타입 '+label;power='오일('+(emo.reps[0]||'유화 성분')+')로 녹여 닦아냄';who='건조·민감, 가벼운 메이크업'}
+  else if(S.top('water',2)||/워터|water/i.test(nm)){type='워터 타입 '+label;power=S.has('micel')?'미셀 성분('+G.micel.reps[0]+')으로 닦아냄':'계면활성제가 안 보임';who='가벼운 세안, 닦아내는 용도'}
+  else return '';
+  const acid=[S.has('aha')&&'AHA',S.has('bha')&&'BHA',S.has('pha')&&'PHA'].filter(Boolean);
+  return sxFit([[type+'.',0],[power?power+'.':'',1],[acid.length?'각질 성분('+acid.join('·')+') 포함.':'',3],[sxAux(S,['hum','soo','bar'],['보습','진정','장벽']),4],[S.warnText,2],[who?who+' 추천.':'',5]]);
+}
+function summarizeCleanser(text,name){const S=sx(text);if(S.list.length<3)return '';return sxWash(S,'클렌저',name)||summarize(text)}
+function summarizePeel(text,name){
+  const S=sx(text),G=S.G;if(S.list.length<3)return '';
+  const citOn=S.has('cit')&&(G.cit.first<4||G.cit.pct);
+  const ac=[[S.has('aha')||citOn,'AHA',S.has('aha')?G.aha:G.cit],[S.has('bha'),'BHA',G.bha],[S.has('lha'),'LHA',G.lha],[S.has('pha'),'PHA',G.pha]].filter(x=>x[0]);
+  const enz=S.has('enzyme'),scr=S.top('scrubp',10);
+  if(!ac.length&&!enz&&!scr)return summarize(text,{boost:['exf','acne']});
+  const head=ac.length?ac.map(x=>x[1]).join('·')+' 각질 케어('+ac.map(x=>x[2].reps[0]+(x[2].pct?' '+x[2].pct:'')).slice(0,3).join('·')+')':enz?'효소 각질 케어('+G.enzyme.reps[0]+')':'물리 각질 케어('+G.scrubp.reps[0]+')';
+  const pct=ac.some(x=>x[2].pct)||/\d\s*%/.test(String(name||''));
+  const who=[ac.some(x=>x[1]==='BHA'||x[1]==='LHA')&&'모공·피지',(ac.some(x=>x[1]==='AHA')||enz||scr)&&'각질·결',ac.length&&ac.every(x=>x[1]==='PHA')&&'자극 적게 시작할 때'].filter(Boolean).slice(0,2);
+  return sxFit([[head+'.',0],[ac.length&&(enz||scr)?(enz?'효소':'물리 스크럽')+' 병행.':'',3],[ac.length&&!pct?'산 함량 표기 없음.':'',4],[sxAux(S,['soo','hum','bar'],['진정','보습','장벽']),3],[S.warnText,2],[who.length?who.join(', ')+' 추천.':'',5]]);
+}
+function summarizeSun(text){
+  const S=sx(text),G=S.G;if(S.list.length<3)return '';
+  if(!S.has('inorg')&&!S.has('org'))return summarize(text);
+  const kind=S.has('inorg')&&S.has('org')?'혼합자차':S.has('inorg')?'무기자차':'유기자차',fl=[...G.inorg.reps,...G.org.reps].slice(0,3);
+  const base=S.top('sil',5)&&(!S.top('water',1))?'실리콘 베이스':S.top('water',2)?(S.top('sil',6)?'수분+실리콘 베이스':'수분 베이스'):S.top('oil',3)?'오일 베이스':'';
+  const tone=S.has('tint')?'색소 들어 톤 보정됨':G.inorg.first>=0&&G.inorg.first<6?'백탁·톤업 있을 수 있음':'';
+  return sxFit([[kind+'('+fl.join('·')+').',0],[base?base+' 제형.':'',2],[tone?tone+'.':'',3],[sxAux(S,['soo','hum','bar'],['진정','보습','장벽']),4],[S.warnText,1]]);
+}
+function summarizeHair(text,name){
+  const S=sx(text),G=S.G,nm=String(name||'');if(S.list.length<3)return '';
+  const surfTop=S.top('sulf',8)||S.top('amino',8)||S.top('mild',8);
+  const byName=/샴푸|shampoo|스케일러|스케일링/i.test(nm)?'sh':/트리트먼트|컨디셔너|린스|헤어\s*팩|마스크|treatment|conditioner/i.test(nm)?'tr':/왁스|스프레이|젤|포마드|무스|컬|픽서|wax|spray|curl/i.test(nm)?'st':/토닉|두피|scalp|tonic/i.test(nm)?'sc':/오일|에센스|세럼|미스트|밀크|oil|serum|essence/i.test(nm)?'lv':'';
+  const kind=byName||(surfTop?'sh':S.top('cation',8)?'tr':S.has('film')?'st':'lv');
+  const silTxt=S.has('sil')?'실리콘('+G.sil.reps[0]+') 코팅':'실리콘 없음';
+  const sAll=[...new Set([...G.loss.reps,...G.scalp.reps])],scalpTxt=sAll.length>=2&&G.loss.n>=1?'두피 기능성 성분('+sAll.slice(0,3).join('·')+')':S.has('scalp')?'두피 성분('+G.scalp.reps.slice(0,2).join('·')+')':'',lossTxt='',coolTxt=S.has('cool')?'쿨링감 있음':'';
+  const hoil=S.g(/오일$|버터$|스쿠알란|oil$|butter$|squalane/),protTxt=S.has('prot')?'단백질·아미노산('+G.prot.reps[0]+') 보수':'',oilTxt=hoil.sum>=2?'오일('+hoil.reps[0]+') 윤기':'';
+  if(kind==='sh'){
+    const t=S.top('sulf',8)?['설페이트계 샴푸('+G.sulf.reps[0]+')','세정력 강한 편','지성 두피']:S.top('amino',8)?['아미노산계 샴푸('+G.amino.reps[0]+')','세정력 순한 편','건조·민감 두피']:['순한 계면활성제 샴푸('+(G.mild.reps[0]||'')+')','세정력 순한 편','건조·민감 두피'];
+    return sxFit([[t[0]+'.',0],[t[1]+'.',1],[S.has('cation')?'컨디셔닝제('+G.cation.reps[0]+')로 뻣뻣함 완화.':'',3],[silTxt+'.',3],[(scalpTxt||lossTxt)?(scalpTxt||lossTxt)+'.':'',2],[coolTxt?coolTxt+'.':'',4],[S.warns.includes('향료')?'향료 포함.':'향료 없음.',4],[t[2]+' 추천.',5]]);
+  }
+  if(kind==='tr')return sxFit([[(S.has('cation')?'양이온 컨디셔닝('+G.cation.reps.slice(0,2).join('·')+')':'컨디셔닝')+' 트리트먼트.',0],[silTxt+'.',1],[protTxt?protTxt+'.':'',2],[oilTxt?oilTxt+'.':'',3],[S.warns.includes('향료')?'향료 포함.':'향료 없음.',4],[(protTxt?'손상모':'엉킴·부스스함')+' 추천.',5]]);
+  if(kind==='st')return sxFit([[(S.has('film')?'필름 형성 폴리머('+G.film.reps[0]+') 고정':S.has('waxy')?'왁스('+G.waxy.reps[0]+') 고정':'스타일링')+' 제품.',0],[S.top('water',2)?'수분 베이스.':S.has('sil')?'실리콘 베이스.':'',2],[silTxt+'.',3],[S.warnText,1]]);
+  if(kind==='sc')return sxFit([['두피용.',0],[(scalpTxt||lossTxt||'두피 전용 성분 안 보임')+'.',0],[coolTxt?coolTxt+'.':'',2],[sxAux(S,['soo','hum'],['진정','보습']),3],[S.warnText,1]]);
+  const base=S.top('sil',3)&&!S.top('water',2)?'실리콘 베이스 리브인('+G.sil.reps.slice(0,2).join('·')+')':!S.top('water',2)&&S.top('oil',4)?'오일 베이스 리브인('+hoil.reps.slice(0,2).join('·')+')':'수분 베이스 리브인';
+  return sxFit([[base+'.',0],[S.has('cation')?'컨디셔닝제('+G.cation.reps[0]+').':'',2],[base.indexOf('실리콘')<0?silTxt+'.':'',2],[protTxt?protTxt+'.':'',3],[oilTxt&&base.indexOf('오일')<0?oilTxt+'.':'',3],[S.warnText,1],[(S.top('sil',3)||S.top('oil',4)?'끝 갈라짐·부스스함':'가는 모발, 가벼운 마무리')+' 추천.',5]]);
+}
+function summarizeBody(text,name){
+  const S=sx(text),G=S.G,nm=String(name||'');if(S.list.length<3)return '';
+  const wash=/워시|클렌저|샤워|비누|wash|soap/i.test(nm)||S.top('sulf',8)||S.top('amino',8)||S.top('mild',8)||(G.soap.n>=2&&S.has('koh'));
+  if(/스크럽|scrub/i.test(nm)||S.top('scrubp',4)){const o=S.c('emo');return sxFit([['물리 스크럽('+(G.scrubp.reps[0]||'입자')+').',0],[o.sum>=3?'오일('+o.reps[0]+') 베이스라 씻은 뒤 유분 남음.':wash?'세정 겸용.':'',1],[S.has('aha')||S.has('bha')?'산 각질 성분 병행.':'',2],[S.warnText,1],['팔꿈치·무릎·발 각질 추천.',5]])}
+  if(wash){const r=sxWash(S,'바디워시',nm);if(r)return r}
+  const acid=[S.has('aha')&&'AHA',S.has('bha')&&'BHA',S.has('pha')&&'PHA',S.has('urea')&&'유레아'].filter(Boolean);
+  if(acid.length&&(S.top('aha',10)||S.top('bha',12)||S.top('urea',8)||S.top('pha',10))){const o=S.c('emo'),oc=S.c('occ');return sxFit([['각질 케어 바디 제품('+acid.join('·')+').',0],[sxAux(S,['hum','bar','soo'],['보습','장벽','진정']),2],[o.sum+oc.sum>=6?'유분감 있는 제형.':'가벼운 제형.',3],[S.warnText,1],['닭살·거친 결 추천.',5]])}
+  return summarize(text);
+}
+function summarizeFor(text,cat,sub,name){
+  if(cat==='makeup')return summarizeMakeup(text,sub,name);
+  if(cat==='hair-body')return (sub==='헤어'||(!sub&&/샴푸|트리트먼트|컨디셔너|헤어|두피|모발/.test(name||'')))?summarizeHair(text,name):summarizeBody(text,name);
+  if(cat==='skincare'){
+    if(sub==='클렌징')return summarizeCleanser(text,name);
+    if(sub==='필링')return summarizePeel(text,name);
+    if(sub==='선케어')return summarizeSun(text);
+    if(sub==='액티브')return summarize(text,{boost:['bri','firm','acne','aox','exf','soo']});
+  }
+  return summarize(text);
 }
 /* ---------- 메이크업: 전성분 → 제형 분석 초안 (세부 분류별, 140자 이내) ---------- */
 const MK={
@@ -1045,7 +1168,7 @@ $('f-summary').addEventListener('input',count);
 $('f-sum').addEventListener('click',async()=>{
   const t=$('f-inci').value.trim();
   if(!t){say('전성분을 먼저 넣기',true);$('f-inci').focus();return}
-  const mk=$('f-cat').value==='makeup',out=mk?summarizeMakeup(t,$('f-sub').value,$('f-name').value):summarize(t);
+  const mk=$('f-cat').value==='makeup',out=summarizeFor(t,$('f-cat').value,$('f-sub').value,$('f-name').value);
   if(!out){const n=sumList(t).length;say('전성분이 '+n+'개로만 읽힘. 성분 사이가 쉼표(,)로 나뉘어 있는지 확인',true);return}
   if($('f-summary').value.trim()&&!await ask('지금 적힌 특성 글을 새 초안으로 바꿀까요?'))return;
   $('f-summary').value=out;count();say(mk?'제형 분석 초안을 채움. 직접 수정':'초안을 채움. 직접 수정');
@@ -1196,7 +1319,7 @@ if(cfg.token&&cfg.owner&&cfg.repo){view('list');run('불러오는 중…',load).
 <p class="note" id="ver" style="margin:18px 0 90px;text-align:center"></p>
 <script>
 /* 버전 표시: 브라우저가 예전 관리 페이지를 붙들고 있으면 알려 줌 */
-const ADMIN_VER='2027-01-02 04:58';
+const ADMIN_VER='2027-01-02 05:50';
 (function(){const v=document.getElementById('ver');v.textContent='관리 페이지 버전 '+ADMIN_VER;
   const chk=()=>fetch('admin.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const ADMIN_VER='([^']+)'/.exec(t);if(m&&m[1]!==ADMIN_VER){v.textContent='';const b=document.createElement('button');b.type='button';b.textContent='새 버전('+m[1]+') 있음 · 눌러서 받기';b.onclick=()=>{location.href='admin.html?v='+Date.now()};v.append('지금 버전 '+ADMIN_VER+' ',b);if(typeof say==='function')say('관리 페이지 새 버전 있음. 맨 아래 버튼으로 받기',true)}}).catch(()=>{});
   chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});

@@ -2592,10 +2592,10 @@
    "price": "27,000원",
    "created": "2026-12-28T16:00:58Z",
    "provided": true,
-   "state": "",
+   "state": "done",
    "showDate": false,
    "bought": false,
-   "updated": "2027-01-01T22:59:29.988Z"
+   "updated": "2027-01-01T22:59:44.638Z"
   },
   {
    "id": "p060",

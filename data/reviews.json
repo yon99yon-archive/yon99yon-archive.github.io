@@ -2616,22 +2616,25 @@
    "cat": "skincare",
    "group": "",
    "sub": "액티브",
-   "label": "액티브 · 에이오비비",
-   "brand": "에이오비비",
+   "label": "액티브 · AOBBIY",
+   "brand": "AOBBIY",
    "name": "에이오비비 아젤라익애씨드 크림",
-   "url": "",
-   "img": "",
-   "comment": "유분이 하나도 안 올라올 만큼 건조해짐",
+   "url": "https://a.co/d/0blwTCgp",
+   "img": "img/p062-mydersym.png",
+   "comment": "유분이 하나도 안 올라올 만큼 건조해짐. 생각보다 꾸덕해서 화장 전엔 별로. 여름 저녁용 액티브.",
    "inci": {
-    "text": ""
+    "text": "Water, Azelaic Acid 14%, Niacinamide, Tranexamic Acid, Hyaluronic Acid, Salicylic Acid, Centella Asiatica Extract, Rosa Damascena Flower Extract, Pelargonium Graveolens Extract, Scutellaria Baicalensis Root Extract, Camellia Sinensis Leaf Extract, Glycyrrhiza Glabra Root Extract"
    },
-   "summary": "",
+   "summary": "Niacinamide·Tranexamic Acid 중심 톤. 보습(히알루론산), 각질 케어(BHA), 진정(Centella Asiatica Extract) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 칙칙한 톤, 수분 부족 추천.",
    "tags": [
     "애매"
    ],
-   "price": "",
+   "price": "17.97$",
    "created": "2026-12-28T16:01:01Z",
-   "bought": true
+   "bought": true,
+   "showDate": false,
+   "provided": false,
+   "updated": "2027-01-01T19:51:24.383Z"
   },
   {
    "id": "p063",

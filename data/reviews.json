@@ -2276,20 +2276,25 @@
    "sub": "액티브",
    "label": "액티브 · ETAT PUR",
    "brand": "ETAT PUR",
-   "name": "에타퓨르 D-판테놀",
+   "name": "에타퓨르 D-판테놀 5%",
    "url": "https://naosmall.kr/product/detail.html?product_no=1417",
-   "img": "img/p046.jpg",
-   "comment": "장벽 케어 기본. 볼과 입가 위주",
+   "img": "img/p046-mydi3kqk.jpg",
+   "comment": "장벽 케어 기본. 볼과 입가 위주. 여름 아침에 써도 괜찮은 질감과 흡수력.",
    "inci": {
     "text": "정제수, 판테놀(5%), 프로판다이올, 에탄올, 카프릴로일글라이신, 잔탄검, 소듐하이드록사이드"
    },
-   "summary": "",
+   "summary": "판테놀 중심 진정. 보습(판테놀) 보조. 유분 없는 수분 제형. 알코올 포함. 민감·붉은기, 수분 부족 추천.",
    "tags": [
-    "추천"
+    "강추",
+    "재구매"
    ],
    "price": "34,000원",
    "created": "2026-12-28T16:00:45Z",
-   "provided": true
+   "provided": true,
+   "state": "",
+   "showDate": false,
+   "bought": true,
+   "updated": "2027-01-01T21:24:31.822Z"
   },
   {
    "id": "p047",

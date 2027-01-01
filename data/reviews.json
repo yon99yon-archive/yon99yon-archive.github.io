@@ -2123,20 +2123,24 @@
    "sub": "필링",
    "label": "필링 · MAMONDE",
    "brand": "MAMONDE",
-   "name": "마몽드 로즈 파하 리퀴드",
-   "url": "",
-   "img": "",
+   "name": "마몽드 플로라 글로우 로즈 리퀴드 마스크",
+   "url": "https://www.amoremall.com/kr/ko/product/detail?onlineProdSn=60774&onlineProdCode=110650001161&utm_source=share&utm_medium=share&utm_campaign=share_prd_60774",
+   "img": "img/p039-mydjehs2.png",
    "comment": "너무 끈적거림. 불리고 닦아내야 할 정도",
    "inci": {
-    "text": ""
+    "text": "정제수, 부틸렌글라이콜, 글루코노락톤, 글리세린, 다이프로필렌 글라이콜, 프로판다이올, 트로메타민, 판테놀, 1,2-산다이올, 피 피지-13-데실테트라데세스-24, 폴리솔베이트80, 에틸헥실글리세 린, 소듐메타포스페이트, 덱스트린, 카카오추출물, 다마스크장미 꽃추출물(120 ppm), 소듐하이알루로네이트, 하이알루로닉애씨 드, 하이드롤라이즈드식물성단백질(100 ppm), 프로필렌글라이 코, 토코페롤, 하이드롤라이즈드하이알루로닉애씨드, 소듐하이알 루로네이트크로스폴리머, 소듐아세틸레이티드하이알루로네이트"
    },
-   "summary": "",
+   "summary": "PHA 각질 케어(글루코노락톤). 산 함량 표기 없음. 진정(판테놀), 보습(글리세린) 보조. 향료·알코올 없음. 자극 적게 시작할 때 추천.",
    "tags": [
     "불호"
    ],
-   "price": "",
+   "price": "30,000원",
    "created": "2026-12-28T16:00:38Z",
-   "bought": true
+   "bought": true,
+   "state": "done",
+   "showDate": false,
+   "provided": false,
+   "updated": "2027-01-01T22:01:01.372Z"
   },
   {
    "id": "p040",

@@ -2149,20 +2149,24 @@
    "sub": "필링",
    "label": "필링 · COSRX",
    "brand": "COSRX",
-   "name": "코스알엑스 바하 리퀴드",
-   "url": "",
-   "img": "",
-   "comment": "너무 축축함",
+   "name": "코스알엑스 아하 7 파워 리퀴드",
+   "url": "https://cosrx.co.kr/product/%EC%95%84%ED%95%98-7-%ED%99%94%EC%9D%B4%ED%8A%B8%ED%97%A4%EB%93%9C-%ED%8C%8C%EC%9B%8C-%EB%A6%AC%ED%80%B4%EB%93%9C-100ml/171/category/57/display/1/",
+   "img": "img/p040-mydjn7rz.png",
+   "comment": "너무 축축하고… 아하 7만큼의 효과가 없음",
    "inci": {
-    "text": ""
+    "text": "사과수, 부틸렌글라이콜, 글라이콜릭애씨드, 나이아신아마이드, 소듐하이드록사이드, 1,2-헥산다이올, 판테놀, 소듐하이알루로네이트, 잔탄검, 에틸헥산다이올"
    },
-   "summary": "",
+   "summary": "AHA 각질 케어(글라이콜릭애씨드). 산 함량 표기 없음. 진정(판테놀), 보습(히알루론산) 보조. 향료·알코올 없음. 각질·결 추천.",
    "tags": [
     "불호"
    ],
-   "price": "",
+   "price": "15,600원",
    "created": "2026-12-28T16:00:39Z",
-   "bought": true
+   "bought": true,
+   "state": "done",
+   "showDate": false,
+   "provided": false,
+   "updated": "2027-01-01T22:07:48.090Z"
   },
   {
    "id": "p041",

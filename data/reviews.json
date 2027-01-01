@@ -6202,6 +6202,33 @@
    "bought": true,
    "updated": "2027-01-01T20:56:27.050Z",
    "created": "2027-01-01T20:56:10.495Z"
+  },
+  {
+   "id": "rmydh7g40",
+   "cat": "skincare",
+   "group": "",
+   "label": "보습 · WISELY",
+   "name": "와이즐리 갈락토미세스 발효 에센스",
+   "url": "https://shop.wisely.store/products/335?utm_source=product_share",
+   "img": "img/rmydh7g40-mydh7g40.jpg",
+   "comment": "보습 굿 근데 제형이 가벼워서 언제든 잘 씀.",
+   "inci": {
+    "text": "정제수, 프로판다이올, 글리세린, 나이아 신아마이드, 갈락토미세스발효여과물(10,000 p pm), 카프릴릭/카프릭트라이글리세라이드, 하 이드록시아세토페논, 스쿠알란, 폴리글리세릴-1\n0올리에이트, 아데노신, 1,2-산다이올, 진세노 사이드, 토코페롤"
+   },
+   "summary": "글리세린 중심 보습. 톤(나이아신아마이드), 유분(MCT), 탄력(아데노신) 보조. 유분 가벼운 제형. 향료·알코올 없음. 수분 부족, 칙칙한 톤 추천.",
+   "sub": "보습",
+   "brand": "WISELY",
+   "price": "5,990원",
+   "state": "done",
+   "tags": [
+    "추천",
+    "재구매"
+   ],
+   "showDate": false,
+   "provided": false,
+   "bought": true,
+   "updated": "2027-01-01T20:59:32.580Z",
+   "created": "2027-01-01T20:59:32.580Z"
   }
  ],
  "settings": {}

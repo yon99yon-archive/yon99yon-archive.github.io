@@ -802,7 +802,7 @@ const SUM_CATS=[
   ['emo','유분','건조·당김',/씨오일$|열매오일$|커넬오일$|^카놀라오일$|호호바|버터$|스쿠알란|트라이글리세라이드|에틸헥사노에이트|아이소노나노에이트|옥틸도데칸올|폴리데센|트라이에틸헥사노인|카프릴릴에터|팔미테이트$|미리스테이트$|에스터$|식물성오일$|^(세틸|스테아릴|세테아릴|베헤닐|미리스틸)알코올$|seedoil$|kerneloil$|fruitoil$|jojoba|butter$|squalane|triglyceride|octyldodecanol|dicaprylylether|^(cetyl|stearyl|cetearyl|behenyl|myristyl)alcohol$/],
   ['occ','밀폐','건조·당김',/미네랄오일|페트롤라툼|바세린|메티콘$|왁스$|라놀린|파라핀|폴리아이소부텐|mineraloil|petrolatum|methicone$|wax$|lanolin|paraffin/],
   ['bar','장벽','장벽 약한 피부',/세라마이드|콜레스테롤|피토스핑고신|피토스테롤|ceramide|cholesterol|phytosphingosine|phytosterol/],
-  ['soo','진정','민감·붉은기',/병풀|마데카소사이드|아시아티코사이드|마데카식|아시아틱|알란토인|글리시리제이트|비사보롤|약모밀|캐모마일꽃(수|추출물)|알로에|구아이아줄렌|글루칸|판테놀|징크글루코네이트|센텔라|감초|에녹솔론|글리시레티닉|enoxolone|glycyrrhetinic|황금(뿌리)?추출물|centella|glycyrrhizaglabra|scutellaria|madecassoside|asiaticoside|allantoin|glycyrrhizate|bisabolol|aloe|guaiazulene|glucan|panthenol|zincgluconate|thermalspringwater/],
+  ['soo','진정','민감·붉은기',/병풀|쑥(잎|추출물|수)|개똥쑥|artemisia|마데카소사이드|아시아티코사이드|마데카식|아시아틱|알란토인|글리시리제이트|비사보롤|약모밀|캐모마일꽃(수|추출물)|알로에|구아이아줄렌|글루칸|판테놀|징크글루코네이트|센텔라|감초|에녹솔론|글리시레티닉|enoxolone|glycyrrhetinic|황금(뿌리)?추출물|centella|glycyrrhizaglabra|scutellaria|madecassoside|asiaticoside|allantoin|glycyrrhizate|bisabolol|aloe|guaiazulene|glucan|panthenol|zincgluconate|thermalspringwater/],
   ['exf','각질 케어','각질·결',/글라이콜릭애씨드|락틱애씨드|만델릭애씨드|^시트릭애씨드$|^citricacid$|^살리실릭애씨드$|베타인살리실레이트|카프릴로일살리실릭|글루코노락톤|락토바이오닉|glycolicacid|lacticacid|mandelicacid|^salicylicacid$|gluconolactone|lactobionic/],
   ['bri','톤','칙칙한 톤',/나이아신아?마이드|아스코빅|아스코빌|알부틴|트라넥사믹|글루타티온|niacinamide|ascorb|arbutin|tranexamic|glutathione/],
   ['acne','트러블 케어','트러블·붉은기',/아젤라익|아젤레익|아젤라산|아젤로일|^설퍼$|^황$|콜로이달설퍼|azelaic|azeloyl|^sulfur$|colloidalsulfur/],
@@ -991,7 +991,22 @@ function summarizeBody(text,name){
   if(acid.length&&(S.top('aha',10)||S.top('bha',12)||S.top('urea',8)||S.top('pha',10))){const o=S.c('emo'),oc=S.c('occ');return sxFit([['각질 케어 바디 제품('+acid.join('·')+').',0],[sxAux(S,['hum','bar','soo'],['보습','장벽','진정']),2],[o.sum+oc.sum>=6?'유분감 있는 제형.':'가벼운 제형.',3],[S.warnText,1],['닭살·거친 결 추천.',5]])}
   return summarize(text);
 }
+/* 성분이 한두 개뿐인 제품(원액, 100% 추출물, 단일 오일) */
+function summarizeSingle(text){
+  const raw=String(text||'').replace(/(\d),(\d)/g,'$1\u201a$2').split(/[,，、\n]+/).map(x=>x.replace(/\u201a/g,',').trim()).filter(Boolean);
+  if(!raw.length||raw.length>2)return '';
+  const it=raw.map(x=>{const m=/(\d+(?:\.\d+)?)\s*%/.exec(x),nm=x.replace(/\(?\s*\d+(?:\.\d+)?\s*%\s*\)?/,'').replace(/\([^)]*\)/g,'').trim(),k=nm.toLowerCase().replace(/\s+/g,'');
+    const c=SUM_CATS.find(c=>c[3].test(k));return {nm,pct:m?m[1]+'%':'',k,cat:c}});
+  const water=it.filter(x=>/^정제수$|^물$|^water$|^aqua$/.test(x.k)),act=it.filter(x=>!water.includes(x));
+  if(!act.length)return '';
+  const head=act.length===1?act[0].nm+(act[0].pct?' '+act[0].pct:'')+(water.length?' 수용액.':' 단일 성분.'):act.map(x=>x.nm+(x.pct?' '+x.pct:'')).join('·')+' 두 성분만.';
+  const cats=[...new Map(act.filter(x=>x.cat).map(x=>[x.cat[0],x.cat])).values()];
+  const warns=SUM_WARN.filter(w=>act.some(x=>w[1].test(x.k))).map(w=>w[0]);
+  const ext=act.some(x=>/추출물|수$|extract|water$/.test(x.k)),oil=act.every(x=>/오일$|oil$|스쿠알란|squalane/.test(x.k));
+  return sxFit([[head,0],[cats.length?cats.map(c=>c[1]).join('·')+' 쪽 성분.':'',1],[oil?'물 없는 오일 제형.':ext&&!water.length&&raw.length===1?'다른 성분을 섞지 않은 원액.':'',2],[warns.length?warns.join('·')+' 해당.':raw.length===1?'향료·알코올·보존제 따로 없음.':'향료·알코올 없음.',3],[cats.map(c=>c[2]).filter(Boolean).length?cats.map(c=>c[2]).filter(Boolean).slice(0,2).join(', ')+' 추천.':'',4]]);
+}
 function summarizeFor(text,cat,sub,name){
+  if(sumList(text).length<3){const one=summarizeSingle(text);if(one)return one}
   if(cat==='makeup')return summarizeMakeup(text,sub,name);
   if(cat==='hair-body')return (sub==='헤어'||(!sub&&/샴푸|트리트먼트|컨디셔너|헤어|두피|모발/.test(name||'')))?summarizeHair(text,name):summarizeBody(text,name);
   if(cat==='skincare'){
@@ -1339,7 +1354,7 @@ if(cfg.token&&cfg.owner&&cfg.repo){view('list');run('불러오는 중…',load).
 <p class="note" id="ver" style="margin:18px 0 90px;text-align:center"></p>
 <script>
 /* 버전 표시: 브라우저가 예전 관리 페이지를 붙들고 있으면 알려 줌 */
-const ADMIN_VER='2027-01-02 06:48';
+const ADMIN_VER='2027-01-02 09:10';
 (function(){const v=document.getElementById('ver');v.textContent='관리 페이지 버전 '+ADMIN_VER;
   const chk=()=>fetch('admin.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const ADMIN_VER='([^']+)'/.exec(t);if(m&&m[1]!==ADMIN_VER){v.textContent='';const b=document.createElement('button');b.type='button';b.textContent='새 버전('+m[1]+') 있음 · 눌러서 받기';b.onclick=()=>{location.href='admin.html?v='+Date.now()};v.append('지금 버전 '+ADMIN_VER+' ',b);if(typeof say==='function')say('관리 페이지 새 버전 있음. 맨 아래 버튼으로 받기',true)}}).catch(()=>{});
   chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});

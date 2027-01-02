@@ -5969,22 +5969,28 @@
    "cat": "etc",
    "group": "",
    "sub": "나머지",
-   "label": "나머지 · 펠드아포테케",
-   "brand": "펠드아포테케",
-   "name": "펠드아포테케 화장솜",
-   "url": "",
-   "img": "",
-   "comment": "부드럽고 제형을 잘 뱉어냄. 팩토용. 이거 아니면 못 씀",
+   "label": "나머지 · FELD APOTHEKE",
+   "brand": "FELD APOTHEKE",
+   "name": "펠드아포테케 프리미엄 5겹 무표백 무형광 순면 화장솜",
+   "url": "https://app.shopping.naver.com/bridge/s/5MvnAt4I",
+   "img": "img/p214-mydom4hv.png",
+   "comment": "무표백 순면 화장솜 중 가장 좋음. 아니 화장솜 중 가장 좋음. 그냥 두면 제형을 잘 머금고 있고 닦아내면 제형을 잘 뱉어냄. 클렌징 팩토 등등 이거 아니면 못 씀.",
    "inci": {
     "text": ""
    },
    "summary": "",
    "tags": [
-    "추천"
+    "강추",
+    "정착",
+    "재구매"
    ],
-   "price": "",
+   "price": "80매 1박스 7,000원",
    "created": "2026-12-28T16:03:33Z",
-   "bought": true
+   "bought": true,
+   "state": "now",
+   "showDate": false,
+   "provided": false,
+   "updated": "2027-01-02T00:26:55.619Z"
   },
   {
    "id": "p215",

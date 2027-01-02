@@ -3314,28 +3314,6 @@
    "updated": "2027-01-02T00:38:58.816Z"
   },
   {
-   "id": "p095",
-   "cat": "skincare",
-   "group": "",
-   "sub": "보습",
-   "label": "보습 · KLAIRS",
-   "brand": "KLAIRS",
-   "name": "클레어스 블루 드롭·블루 크림",
-   "url": "",
-   "img": "",
-   "comment": "겉돎",
-   "inci": {
-    "text": ""
-   },
-   "summary": "",
-   "tags": [
-    "불호"
-   ],
-   "price": "",
-   "created": "2026-12-28T16:01:34Z",
-   "bought": true
-  },
-  {
    "id": "p096",
    "cat": "skincare",
    "group": "",

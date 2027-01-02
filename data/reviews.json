@@ -1115,26 +1115,6 @@
    "updated": "2027-01-02T12:14:00.372Z"
   },
   {
-   "id": "n15",
-   "cat": "makeup",
-   "group": "",
-   "label": "BBIA",
-   "name": "삐아 초코무스",
-   "url": "",
-   "img": "",
-   "comment": "겨울쿨톤 추천 색조 목록에 넣은 제품",
-   "inci": {
-    "text": ""
-   },
-   "summary": "",
-   "provided": false,
-   "bought": true,
-   "sub": "",
-   "brand": "BBIA",
-   "created": "2026-12-28T06:34:00.000Z",
-   "tags": []
-  },
-  {
    "id": "n16",
    "cat": "makeup",
    "group": "",

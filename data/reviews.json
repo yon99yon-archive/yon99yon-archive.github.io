@@ -4431,28 +4431,6 @@
    "bought": true
   },
   {
-   "id": "p150",
-   "cat": "makeup",
-   "group": "",
-   "sub": "아이",
-   "label": "아이 · ROM&ND",
-   "brand": "ROM&ND",
-   "name": "롬앤 팔레트",
-   "url": "",
-   "img": "",
-   "comment": "팔레트가 구림",
-   "inci": {
-    "text": ""
-   },
-   "summary": "",
-   "tags": [
-    "불호"
-   ],
-   "price": "",
-   "created": "2026-12-28T16:02:29Z",
-   "bought": true
-  },
-  {
    "id": "p151",
    "cat": "makeup",
    "group": "",

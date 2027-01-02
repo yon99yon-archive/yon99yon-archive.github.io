@@ -3110,19 +3110,23 @@
    "label": "보습 · MISSHA",
    "brand": "MISSHA",
    "name": "미샤 개똥쑥 진정 앰플 패드",
-   "url": "",
-   "img": "",
-   "comment": "사용감은 좋음. 케이스가 불편해서 추천하기 어려움",
+   "url": "https://app.shopping.naver.com/bridge/s/5IfryNfs",
+   "img": "img/p085-mydntuf3.png",
+   "comment": "패드가 도톰한데 밀착력이 좋고 앰플의 진정 효과가 좋아 사용감은 좋음. 케이스가 불편해서 추천하기 어려움",
    "inci": {
-    "text": ""
+    "text": "개똥쑥추출물(70%), 정제수, 글리세린, 알란토인, 트레할로오스, 베타인, 하이드록시아세토페논"
    },
-   "summary": "",
+   "summary": "글리세린·트레할로오스 중심 보습. 진정(개똥쑥) 보조. 유분 없는 수분 제형. 향료·알코올 없음. 수분 부족, 민감·붉은기 추천.",
    "tags": [
     "애매"
    ],
-   "price": "",
+   "price": "28,000원",
    "created": "2026-12-28T16:01:24Z",
-   "provided": true
+   "provided": true,
+   "state": "",
+   "showDate": false,
+   "bought": false,
+   "updated": "2027-01-02T00:04:55.915Z"
   },
   {
    "id": "p086",
